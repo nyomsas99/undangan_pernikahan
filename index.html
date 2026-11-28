@@ -151,7 +151,7 @@
     }
 
     /* =========================================
-       FLOATING LIQUID THEME SWITCHER
+       FLOATING LIQUID THEME SWITCHER (BUKA-TUTUP DI HP)
        ========================================= */
     .theme-switcher-pill {
       position: fixed;
@@ -162,7 +162,7 @@
       align-items: center;
       gap: 0.45rem;
       padding: 0.45rem 0.7rem;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1.5px solid rgba(255, 255, 255, 0.92);
@@ -170,6 +170,12 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
       transform: translateZ(0);
       backface-visibility: hidden;
+    }
+
+    .theme-orbs-list {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .theme-orb {
@@ -186,6 +192,18 @@
     .theme-orb.active {
       transform: scale(1.22);
       box-shadow: 0 0 0 2.5px var(--accent-primary), 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .theme-switcher-pill {
+        top: 12px;
+        right: 12px;
+        padding: 0.4rem 0.5rem;
+      }
+
+      .theme-switcher-pill:not(.expanded) .theme-orbs-list {
+        display: none;
+      }
     }
 
     /* =========================================
@@ -389,7 +407,7 @@
       position: fixed;
       inset: 0;
       height: 100dvh;
-      z-index: 1080;
+      z-index: 2147483646;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -551,13 +569,13 @@
       bottom: 16px;
       left: 50%;
       transform: translate3d(-50%, 0, 0);
-      z-index: 1040;
+      z-index: 2147483647;
       padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: clamp(2px, 0.8vw, 6px);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(18px) saturate(170%);
       -webkit-backdrop-filter: blur(18px) saturate(170%);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
@@ -566,6 +584,16 @@
       width: max-content;
       max-width: calc(100vw - 20px);
       backface-visibility: hidden;
+    }
+
+    /* Sembunyikan badge bawaan Netlify jika disuntikkan ke halaman */
+    #netlify-drawer,
+    [data-netlify-badge],
+    iframe[src*="netlify.com"],
+    a[href*="netlify.com"][style*="fixed"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     .dock-link {
@@ -643,16 +671,20 @@
 <body class="locked">
 
   <!-- Audio Latar Belakang (Letakkan file musik.mp3 di folder yang sama, atau otomatis memakai melodi bawaan) -->
-  <audio id="bgMusic" src="musik.aac" loop preload="auto"></audio>
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
 
-  <!-- Floating Liquid Glass Theme Switcher (5 Tema) -->
-  <div class="theme-switcher-pill" title="Ganti Tema Warna Liquid Glass">
-    <i class="bi bi-palette2 small accent-text me-1"></i>
-    <button type="button" class="theme-orb active" data-set-theme="default" style="background: linear-gradient(135deg, #f472b6, #a855f7);" title="Blush Lavender"></button>
-    <button type="button" class="theme-orb" data-set-theme="ocean" style="background: linear-gradient(135deg, #38bdf8, #2563eb);" title="Ocean Sapphire (Biru)"></button>
-    <button type="button" class="theme-orb" data-set-theme="ruby" style="background: linear-gradient(135deg, #fb7185, #be123c);" title="Velvet Ruby (Merah)"></button>
-    <button type="button" class="theme-orb" data-set-theme="emerald" style="background: linear-gradient(135deg, #34d399, #059669);" title="Emerald Sage (Hijau)"></button>
-    <button type="button" class="theme-orb" data-set-theme="gold" style="background: linear-gradient(135deg, #fbbf24, #b45309);" title="Champagne Gold (Emas)"></button>
+  <!-- Floating Liquid Glass Theme Switcher (Buka-Tutup di Layar HP) -->
+  <div class="theme-switcher-pill" id="themeSwitcherPill" title="Ganti Tema Warna Liquid Glass">
+    <button type="button" id="themeToggleBtn" class="border-0 bg-transparent p-0 d-flex align-items-center justify-content-center" style="width: 26px; height: 26px;" aria-label="Pilih Tema">
+      <i class="bi bi-palette2 accent-text fs-6"></i>
+    </button>
+    <div class="theme-orbs-list">
+      <button type="button" class="theme-orb active" data-set-theme="default" style="background: linear-gradient(135deg, #f472b6, #a855f7);" title="Blush Lavender"></button>
+      <button type="button" class="theme-orb" data-set-theme="ocean" style="background: linear-gradient(135deg, #38bdf8, #2563eb);" title="Ocean Sapphire (Biru)"></button>
+      <button type="button" class="theme-orb" data-set-theme="ruby" style="background: linear-gradient(135deg, #fb7185, #be123c);" title="Velvet Ruby (Merah)"></button>
+      <button type="button" class="theme-orb" data-set-theme="emerald" style="background: linear-gradient(135deg, #34d399, #059669);" title="Emerald Sage (Hijau)"></button>
+      <button type="button" class="theme-orb" data-set-theme="gold" style="background: linear-gradient(135deg, #fbbf24, #b45309);" title="Champagne Gold (Emas)"></button>
+    </div>
   </div>
 
   <!-- Animated Liquid Glass Background -->
@@ -1084,29 +1116,29 @@
 
       <div class="col-12 col-lg-7">
         <div class="liquid-glass p-4 h-100">
-          <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
             <h4 class="fw-bold mb-0">Doa &amp; Harapan</h4>
-            <span class="liquid-pill px-3 py-1 small fw-semibold" id="wishCount">0 Ucapan</span>
+            <span class="liquid-pill px-3 py-1 small fw-semibold text-nowrap flex-shrink-0" id="wishCount">0 Ucapan</span>
           </div>
 
-          <!-- Ringkasan Jumlah Tamu Hadir & Berhalangan -->
+          <!-- Ringkasan Jumlah Tamu Hadir & Berhalangan (Responsif Layar HP) -->
           <div class="row g-2 mb-3">
             <div class="col-6">
-              <div class="p-2 px-3 rounded-4 d-flex align-items-center justify-content-between" style="background: rgba(25, 135, 84, 0.12); border: 1px solid rgba(25, 135, 84, 0.28);">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-check-circle-fill text-success"></i>
-                  <span class="small fw-medium">Hadir</span>
+              <div class="py-2 px-2 px-sm-3 rounded-4 d-flex align-items-center justify-content-between gap-1" style="background: rgba(25, 135, 84, 0.12); border: 1px solid rgba(25, 135, 84, 0.28);">
+                <div class="d-flex align-items-center gap-1 gap-sm-2 overflow-hidden">
+                  <i class="bi bi-check-circle-fill text-success flex-shrink-0" style="font-size: 0.85rem;"></i>
+                  <span class="fw-medium text-truncate" style="font-size: 0.78rem;">Hadir</span>
                 </div>
-                <span class="fw-bold text-success" id="hadirCount">0</span>
+                <span class="fw-bold text-success flex-shrink-0" style="font-size: 0.85rem;" id="hadirCount">0</span>
               </div>
             </div>
             <div class="col-6">
-              <div class="p-2 px-3 rounded-4 d-flex align-items-center justify-content-between" style="background: rgba(108, 117, 125, 0.12); border: 1px solid rgba(108, 117, 125, 0.28);">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-x-circle-fill text-secondary"></i>
-                  <span class="small fw-medium">Berhalangan</span>
+              <div class="py-2 px-2 px-sm-3 rounded-4 d-flex align-items-center justify-content-between gap-1" style="background: rgba(108, 117, 125, 0.12); border: 1px solid rgba(108, 117, 125, 0.28);">
+                <div class="d-flex align-items-center gap-1 gap-sm-2 overflow-hidden">
+                  <i class="bi bi-x-circle-fill text-secondary flex-shrink-0" style="font-size: 0.85rem;"></i>
+                  <span class="fw-medium text-truncate" style="font-size: 0.78rem;">Berhalangan</span>
                 </div>
-                <span class="fw-bold text-secondary" id="berhalanganCount">0</span>
+                <span class="fw-bold text-secondary flex-shrink-0" style="font-size: 0.85rem;" id="berhalanganCount">0</span>
               </div>
             </div>
           </div>
@@ -1118,7 +1150,6 @@
       </div>
     </div>
   </section>
-  
 
   <!-- Footer -->
   <footer class="text-center py-4 mt-3">
@@ -1167,8 +1198,11 @@
       document.getElementById('senderName').value = guestParam;
     }
 
-    // 2. Pengatur 5 Tema Liquid Glass
+    // 2. Pengatur 5 Tema Liquid Glass (Buka-Tutup di Mobile)
     const themeOrbs = document.querySelectorAll('.theme-orb');
+    const themePill = document.getElementById('themeSwitcherPill');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
     function applyGlassTheme(themeName) {
       if (themeName === 'default') {
         document.documentElement.removeAttribute('data-theme');
@@ -1187,8 +1221,21 @@
     themeOrbs.forEach((orb) => {
       orb.addEventListener('click', () => {
         applyGlassTheme(orb.getAttribute('data-set-theme'));
+        if (themePill) themePill.classList.remove('expanded');
       });
     });
+
+    if (themeToggleBtn && themePill) {
+      themeToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        themePill.classList.toggle('expanded');
+      });
+      document.addEventListener('click', (e) => {
+        if (!themePill.contains(e.target)) {
+          themePill.classList.remove('expanded');
+        }
+      });
+    }
 
     // 3. Efek Kilau Specular + Kemiringan 3D (Khusus Perangkat Bermouse, Bebas Flicker di HP)
     const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1476,7 +1523,6 @@
 
       await sendViaIframe(`${baseUrl}?${queryParams.toString()}`);
 
-      // Simpan tanda bahwa perangkat ini sudah mengirim ucapan
       localStorage.setItem(RSVP_LOCK_KEY, JSON.stringify({ nama, kehadiran }));
       applySubmissionLock();
 
@@ -1488,6 +1534,7 @@
 
     applySubmissionLock();
     loadWishes();
+
     // 11. Animasi Scroll Reveal & Active Dock Indicator
     const observer = new IntersectionObserver(
       (entries) => {
