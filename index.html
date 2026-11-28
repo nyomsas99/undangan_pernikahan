@@ -407,7 +407,7 @@
       position: fixed;
       inset: 0;
       height: 100dvh;
-      z-index: 2147483646;
+      z-index: 2147483647;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -419,12 +419,20 @@
         transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0.75s;
     }
+
+    #coverOverlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
     .floating-dock {
       position: fixed;
       bottom: 16px;
       left: 50%;
       transform: translate3d(-50%, 0, 0);
-      z-index: 2147483645;
+      z-index: 2147483647 !important;
       padding: 6px 8px;
       display: flex;
       align-items: center;
@@ -439,21 +447,12 @@
       width: max-content;
       max-width: calc(100vw - 20px);
       backface-visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     body.locked .floating-dock {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      display: none !important;
     }
 
-    #coverOverlay.opened {
-      opacity: 0;
-      transform: scale(1.06);
-      visibility: hidden;
-      pointer-events: none;
-    }
 
     /* =========================================
        FLOATING & PORTRAIT ANIMATIONS
@@ -1585,6 +1584,27 @@
         link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
       });
     });
+    // 12. Sembunyikan otomatis badge bawaan Netlify yang menutupi navbar
+    function hideInjectedBadge() {
+      const allowedFixed = ['themeSwitcherPill', 'coverOverlay', 'galleryModal'];
+      document.querySelectorAll('body > *').forEach((el) => {
+        if (
+          allowedFixed.includes(el.id) ||
+          el.classList.contains('liquid-canvas') ||
+          el.classList.contains('floating-dock') ||
+          el.classList.contains('modal-backdrop')
+        ) {
+          return;
+        }
+        const pos = window.getComputedStyle(el).position;
+        const raw = `${el.tagName} ${el.id} ${el.className} ${el.textContent} ${el.shadowRoot ? el.shadowRoot.textContent : ''}`.toLowerCase();
+        if (pos === 'fixed' || raw.includes('netlify')) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+    hideInjectedBadge();
+    new MutationObserver(hideInjectedBadge).observe(document.body, { childList: true });
   </script>
 </body>
 </html>
