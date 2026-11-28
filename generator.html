@@ -3,166 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Link Tamu Undangan</title>
+  <title>Generator Link Tamu Undangan — Raka &amp; Nadya</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 48%, #e0f2fe 100%);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       color: #231f2e;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 48%, #e3edf7 100%);
+      padding-bottom: 3rem;
     }
-    .glass-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.35));
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+
+    h1, h2, .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
       border-radius: 24px;
-      box-shadow: 0 18px 40px rgba(48, 32, 74, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 36px rgba(157, 92, 140, 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
     }
-    .form-control, .form-select {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 14px;
+
+    .form-control-glass, .form-select-glass {
+      background: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      border-radius: 14px !important;
+      color: #231f2e !important;
+    }
+
+    .form-control-glass:focus, .form-select-glass:focus {
+      background: #fff !important;
+      box-shadow: 0 0 0 0.25rem rgba(157, 92, 140, 0.2) !important;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #9d5c8c 0%, #743d67 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(157, 92, 140, 0.3);
+    }
+
+    .btn-accent:hover {
+      color: #fff;
+      opacity: 0.94;
+    }
+
+    .guest-row {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      transition: opacity 0.25s ease;
+    }
+
+    .guest-row.sent {
+      opacity: 0.65;
+      background: rgba(235, 250, 240, 0.72);
     }
   </style>
 </head>
-<body class="py-4">
-  <div class="container" style="max-width: 960px;">
-    <div class="glass-card p-4 p-md-5 mb-4">
-      <h2 class="fw-bold mb-1"><i class="bi bi-send-check-fill text-primary me-2"></i>Generator Link &amp; Kirim WA Tamu</h2>
-      <p class="text-muted small mb-4">Masukkan link undangan online Anda dan daftar nama tamu (1 baris untuk 1 tamu).</p>
+<body>
+  <div class="container py-4" style="max-width: 980px;">
+    <div class="text-center mb-4">
+      <span class="badge rounded-pill px-3 py-2 mb-2" style="background: rgba(255,255,255,0.8); color: #9d5c8c;">
+        Alat Bantu Sebar Undangan
+      </span>
+      <h1 class="display-5 fw-bold mb-1">Generator Link Nama Tamu</h1>
+      <p class="text-muted small mb-0">Buat tautan undangan khusus per tamu secara massal dan kirim langsung ke WhatsApp</p>
+    </div>
 
-      <div class="row g-3">
-        <div class="col-12 col-md-8">
-          <label class="form-label fw-semibold small">1. URL Website Undangan Utama</label>
-          <input type="url" id="baseUrl" class="form-control" value="https://namadomainkamu.com/" placeholder="https://namadomainkamu.com/" />
-        </div>
+    <div class="row g-4">
+      <!-- Panel Input -->
+      <div class="col-12 col-lg-5">
+        <div class="liquid-glass p-4">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">1. Link Website Undangan</label>
+            <input type="url" id="baseUrlInput" class="form-control form-control-glass" value="https://raka-nadya.netlify.app" placeholder="https://nama-undangan.netlify.app" />
+          </div>
 
-        <div class="col-12 col-md-4">
-          <label class="form-label fw-semibold small">2. Tema Warna Default</label>
-          <select id="themeSelect" class="form-select">
-            <option value="">Bawaan (Blush Lavender)</option>
-            <option value="ocean">Ocean Sapphire (Biru)</option>
-            <option value="ruby">Velvet Ruby (Merah)</option>
-            <option value="emerald">Emerald Sage (Hijau)</option>
-            <option value="gold">Champagne Gold (Emas)</option>
-          </select>
-        </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">2. Tema Warna Default (Opsional)</label>
+            <select id="themeSelect" class="form-select form-select-glass">
+              <option value="">Default (Blush Lavender)</option>
+              <option value="ocean">Ocean Sapphire (Biru)</option>
+              <option value="ruby">Velvet Ruby (Merah)</option>
+              <option value="emerald">Emerald Sage (Hijau)</option>
+              <option value="gold">Champagne Gold (Emas)</option>
+            </select>
+          </div>
 
-        <div class="col-12 col-md-5">
-          <label class="form-label fw-semibold small">3. Daftar Nama Tamu (1 baris = 1 tamu)</label>
-          <textarea id="guestList" rows="7" class="form-control" placeholder="Budi Santoso&#10;Keluarga Bapak Hendra&#10;Siti Aminah &amp; Pasangan">Budi Santoso
-Keluarga Bapak Hendra
-Siti Aminah &amp; Pasangan</textarea>
-        </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label small fw-semibold mb-0">3. Daftar Nama Tamu (1 baris = 1 tamu)</label>
+              <button type="button" id="clearGuestsBtn" class="btn btn-link btn-sm text-danger text-decoration-none p-0">Kosongkan</button>
+            </div>
+            <textarea id="guestNamesInput" rows="6" class="form-control form-control-glass" placeholder="Contoh:&#10;Budi Santoso &amp; Keluarga&#10;Aldo Ratmawan&#10;Farhan Isawanto&#10;Ibu Dewi Kartika"></textarea>
+          </div>
 
-        <div class="col-12 col-md-7">
-          <label class="form-label fw-semibold small">4. Template Pesan WhatsApp (Gunakan <code>{nama}</code> dan <code>{link}</code>)</label>
-          <textarea id="waTemplate" rows="7" class="form-control">Kepada Yth.
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">4. Template Pesan WhatsApp</label>
+            <textarea id="waTemplateInput" rows="6" class="form-control form-control-glass small">Kepada Yth.
 Bapak/Ibu/Saudara/i *{nama}*
 
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Anda untuk hadir dan memberikan doa restu pada acara pernikahan kami:
 
-*Raka &amp; Nadya*
+*Raka & Nadya*
+Sabtu, 19 Desember 2026
 
-Info lengkap acara, lokasi peta, dan konfirmasi kehadiran dapat diakses melalui tautan berikut:
+Info lengkap acara & konfirmasi kehadiran dapat diakses melalui tautan berikut:
 {link}
 
 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir. Terima kasih.</textarea>
-        </div>
+            <small class="text-muted d-block mt-1" style="font-size: 0.74rem;">
+              Gunakan <code>{nama}</code> untuk nama tamu dan <code>{link}</code> untuk tautan otomatis.
+            </small>
+          </div>
 
-        <div class="col-12">
-          <button type="button" id="generateBtn" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
-            <i class="bi bi-magic me-1"></i>Buat Daftar Link Tamu
+          <button type="button" id="generateBtn" class="btn btn-accent w-100 py-2">
+            <i class="bi bi-magic me-1"></i>Buat Daftar Link Undangan
           </button>
         </div>
       </div>
-    </div>
 
-    <!-- Hasil Daftar Link -->
-    <div class="glass-card p-4" id="resultCard" style="display: none;">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">Daftar Link Siap Kirim (<span id="totalGuests">0</span> Tamu)</h5>
+      <!-- Panel Hasil -->
+      <div class="col-12 col-lg-7">
+        <div class="liquid-glass p-4 h-100">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0">Daftar Link Siap Kirim</h5>
+              <small class="text-muted" id="totalCounter">0 tamu dibuat</small>
+            </div>
+            <button type="button" id="copyAllLinksBtn" class="btn btn-sm btn-light rounded-pill px-3 border" disabled>
+              <i class="bi bi-clipboard-check me-1"></i>Salin Semua Link
+            </button>
+          </div>
+
+          <div id="resultList" class="d-flex flex-column gap-3" style="max-height: 680px; overflow-y: auto;">
+            <div class="text-center text-muted small py-5">
+              Masukkan daftar nama tamu di sebelah kiri lalu klik <strong>Buat Daftar Link Undangan</strong>.
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="outputContainer" class="d-flex flex-column gap-3"></div>
     </div>
   </div>
 
   <script>
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+    const STORAGE_KEY = 'wedding_link_generator_v1';
+    const baseUrlInput = document.getElementById('baseUrlInput');
+    const themeSelect = document.getElementById('themeSelect');
+    const guestNamesInput = document.getElementById('guestNamesInput');
+    const waTemplateInput = document.getElementById('waTemplateInput');
+    const resultList = document.getElementById('resultList');
+    const totalCounter = document.getElementById('totalCounter');
+    const copyAllLinksBtn = document.getElementById('copyAllLinksBtn');
+
+    let generatedItems = [];
+    let sentMap = {};
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    document.getElementById('generateBtn').addEventListener('click', () => {
-      const rawUrl = document.getElementById('baseUrl').value.trim();
-      const theme = document.getElementById('themeSelect').value;
-      const guests = document.getElementById('guestList').value
-        .split('\n')
-        .map(name => name.trim())
-        .filter(name => name.length > 0);
-      const template = document.getElementById('waTemplate').value;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        baseUrl: baseUrlInput.value,
+        theme: themeSelect.value,
+        guests: guestNamesInput.value,
+        template: waTemplateInput.value,
+        sentMap
+      }));
+    }
 
-      if (!rawUrl || guests.length === 0) {
-        alert('Pastikan URL website dan minimal 1 nama tamu sudah diisi.');
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data.baseUrl) baseUrlInput.value = data.baseUrl;
+        if (data.theme !== undefined) themeSelect.value = data.theme;
+        if (data.guests) guestNamesInput.value = data.guests;
+        if (data.template) waTemplateInput.value = data.template;
+        if (data.sentMap) sentMap = data.sentMap;
+      } catch (e) {}
+    }
+
+    function buildGuestUrl(baseStr, guestName, theme) {
+      let cleanBase = baseStr.trim();
+      if (!/^https?:\/\//i.test(cleanBase)) {
+        cleanBase = 'https://' + cleanBase;
+      }
+      const urlObj = new URL(cleanBase);
+      urlObj.searchParams.set('to', guestName);
+      if (theme) {
+        urlObj.searchParams.set('theme', theme);
+      }
+      return urlObj.toString();
+    }
+
+    function buildWaMessage(template, guestName, link) {
+      return template
+        .replace(/\{nama\}/gi, guestName)
+        .replace(/\{link\}/gi, link);
+    }
+
+    function renderResults() {
+      const names = guestNamesInput.value
+        .split('\n')
+        .map((n) => n.trim())
+        .filter((n) => n.length > 0);
+
+      generatedItems = [];
+      resultList.innerHTML = '';
+
+      if (names.length === 0) {
+        totalCounter.textContent = '0 tamu dibuat';
+        copyAllLinksBtn.disabled = true;
+        resultList.innerHTML = '<div class="text-center text-muted small py-5">Belum ada nama tamu yang dimasukkan.</div>';
+        saveState();
         return;
       }
 
-      const container = document.getElementById('outputContainer');
-      container.innerHTML = '';
+      let baseUrlValid = true;
+      try {
+        buildGuestUrl(baseUrlInput.value, 'Tes', '');
+      } catch (e) {
+        baseUrlValid = false;
+      }
 
-      guests.forEach((guest) => {
-        const urlObj = new URL(rawUrl);
-        urlObj.searchParams.set('to', guest);
-        if (theme) urlObj.searchParams.set('theme', theme);
-        const finalLink = urlObj.toString();
+      if (!baseUrlValid) {
+        alert('Format Link Website Undangan tidak valid. Pastikan diawali https://');
+        return;
+      }
 
-        const waMessage = template
-          .replace(/\{nama\}/g, guest)
-          .replace(/\{link\}/g, finalLink);
-        const waShareUrl = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+      names.forEach((name, idx) => {
+        const link = buildGuestUrl(baseUrlInput.value, name, themeSelect.value);
+        const waText = buildWaMessage(waTemplateInput.value, name, link);
+        const isSent = Boolean(sentMap[name]);
+        generatedItems.push({ name, link, waText });
 
-        const item = document.createElement('div');
-        item.className = 'p-3 rounded-4 bg-white bg-opacity-75 border d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3';
-        item.innerHTML = `
-          <div class="overflow-hidden">
-            <div class="fw-bold">${escapeHtml(guest)}</div>
-            <div class="small text-primary text-truncate">${escapeHtml(finalLink)}</div>
+        const card = document.createElement('div');
+        card.className = `guest-row p-3 ${isSent ? 'sent' : ''}`;
+        card.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <span class="badge rounded-pill text-bg-light border me-1">${idx + 1}</span>
+              <strong class="small">${escapeHtml(name)}</strong>
+              ${isSent ? '<span class="badge rounded-pill text-bg-success ms-1">Terkirim</span>' : ''}
+            </div>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input sent-toggle" type="checkbox" data-name="${escapeHtml(name)}" ${isSent ? 'checked' : ''} title="Tandai sudah dikirim" />
+            </div>
           </div>
-          <div class="d-flex gap-2 flex-shrink-0">
-            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill copy-link-btn">
+          <div class="text-truncate small text-muted mb-2" style="font-size: 0.76rem;">
+            <a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="text-decoration-none">${escapeHtml(link)}</a>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 copy-link-btn" data-idx="${idx}">
               <i class="bi bi-link-45deg me-1"></i>Salin Link
             </button>
-            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill copy-msg-btn">
-              <i class="bi bi-clipboard me-1"></i>Salin Teks
+            <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 copy-wa-btn" data-idx="${idx}">
+              <i class="bi bi-copy me-1"></i>Salin Teks WA
             </button>
-            <a href="${waShareUrl}" target="_blank" rel="noopener" class="btn btn-success btn-sm rounded-pill">
+            <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn btn-sm btn-success rounded-pill px-3 send-wa-btn" data-name="${escapeHtml(name)}">
               <i class="bi bi-whatsapp me-1"></i>Kirim WA
             </a>
           </div>
         `;
-
-        item.querySelector('.copy-link-btn').addEventListener('click', function () {
-          navigator.clipboard.writeText(finalLink);
-          this.innerHTML = '<i class="bi bi-check2 me-1"></i>Tersalin';
-          setTimeout(() => (this.innerHTML = '<i class="bi bi-link-45deg me-1"></i>Salin Link'), 1800);
-        });
-
-        item.querySelector('.copy-msg-btn').addEventListener('click', function () {
-          navigator.clipboard.writeText(waMessage);
-          this.innerHTML = '<i class="bi bi-check2 me-1"></i>Tersalin';
-          setTimeout(() => (this.innerHTML = '<i class="bi bi-clipboard me-1"></i>Salin Teks'), 1800);
-        });
-
-        container.appendChild(item);
+        resultList.appendChild(card);
       });
 
-      document.getElementById('totalGuests').textContent = guests.length;
-      document.getElementById('resultCard').style.display = 'block';
+      totalCounter.textContent = `${generatedItems.length} tamu dibuat`;
+      copyAllLinksBtn.disabled = false;
+      saveState();
+    }
+
+    resultList.addEventListener('click', (e) => {
+      const copyLinkBtn = e.target.closest('.copy-link-btn');
+      if (copyLinkBtn) {
+        const item = generatedItems[Number(copyLinkBtn.dataset.idx)];
+        navigator.clipboard.writeText(item.link);
+        const orig = copyLinkBtn.innerHTML;
+        copyLinkBtn.innerHTML = '<i class="bi bi-check2 me-1"></i>Tersalin';
+        setTimeout(() => (copyLinkBtn.innerHTML = orig), 1500);
+        return;
+      }
+
+      const copyWaBtn = e.target.closest('.copy-wa-btn');
+      if (copyWaBtn) {
+        const item = generatedItems[Number(copyWaBtn.dataset.idx)];
+        navigator.clipboard.writeText(item.waText);
+        const orig = copyWaBtn.innerHTML;
+        copyWaBtn.innerHTML = '<i class="bi bi-check2 me-1"></i>Teks Tersalin';
+        setTimeout(() => (copyWaBtn.innerHTML = orig), 1500);
+        return;
+      }
+
+      const sendWaBtn = e.target.closest('.send-wa-btn');
+      if (sendWaBtn) {
+        sentMap[sendWaBtn.dataset.name] = true;
+        saveState();
+        setTimeout(renderResults, 300);
+      }
     });
+
+    resultList.addEventListener('change', (e) => {
+      if (e.target.classList.contains('sent-toggle')) {
+        const guestName = e.target.dataset.name;
+        if (e.target.checked) {
+          sentMap[guestName] = true;
+        } else {
+          delete sentMap[guestName];
+        }
+        saveState();
+        renderResults();
+      }
+    });
+
+    copyAllLinksBtn.addEventListener('click', () => {
+      const allText = generatedItems.map((i) => `${i.name}: ${i.link}`).join('\n');
+      navigator.clipboard.writeText(allText);
+      const orig = copyAllLinksBtn.innerHTML;
+      copyAllLinksBtn.innerHTML = '<i class="bi bi-check2-all me-1"></i>Semua Link Tersalin!';
+      setTimeout(() => (copyAllLinksBtn.innerHTML = orig), 2000);
+    });
+
+    document.getElementById('clearGuestsBtn').addEventListener('click', () => {
+      guestNamesInput.value = '';
+      sentMap = {};
+      renderResults();
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', renderResults);
+
+    loadState();
+    if (guestNamesInput.value.trim()) {
+      renderResults();
+    }
   </script>
 </body>
 </html>
