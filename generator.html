@@ -208,7 +208,8 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       if (theme) {
         urlObj.searchParams.set('theme', theme);
       }
-      return urlObj.toString();
+      // Ubah titik di ujung parameter menjadi %2E agar tidak terpotong oleh WhatsApp
+      return urlObj.toString().replace(/\.+(?=(&|$))/g, (m) => '%2E'.repeat(m.length));
     }
 
     function buildWaMessage(template, guestName, link) {
