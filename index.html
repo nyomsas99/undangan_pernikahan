@@ -552,23 +552,26 @@
       left: 50%;
       transform: translate3d(-50%, 0, 0);
       z-index: 1040;
-      padding: 0.45rem 0.7rem;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
-      gap: 0.28rem;
+      justify-content: center;
+      gap: clamp(2px, 0.8vw, 6px);
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px) saturate(170%);
       -webkit-backdrop-filter: blur(18px) saturate(170%);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
       border-radius: 999px;
       box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
-      max-width: 95vw;
+      width: max-content;
+      max-width: calc(100vw - 20px);
       backface-visibility: hidden;
     }
 
     .dock-link {
-      width: 40px;
-      height: 40px;
+      width: clamp(32px, 8.8vw, 40px);
+      height: clamp(32px, 8.8vw, 40px);
+      font-size: clamp(0.9rem, 3.8vw, 1.05rem);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -578,7 +581,7 @@
       transition: transform 0.25s ease, color 0.25s ease;
       border: none;
       background: transparent;
-      flex-shrink: 0;
+      padding: 0;
     }
 
     .dock-link:hover, .dock-link.active {
@@ -587,7 +590,7 @@
       transform: translateY(-3px);
       box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22);
     }
-    
+
     @keyframes spinDisc {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
