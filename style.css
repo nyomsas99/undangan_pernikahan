@@ -1,725 +1,886 @@
 :root {
-      /* Tema 1 (Default): Blush Lavender */
-      --bg-gradient: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 45%, #e3edf7 100%);
-      --text-main: #231f2e;
-      --text-muted: #58506b;
-      --accent-primary: #9d5c8c;
-      --accent-dark: #743d67;
-      --accent-rgb: 157, 92, 140;
-      --blob-1: radial-gradient(circle, rgba(246, 184, 208, 0.85) 0%, rgba(216, 180, 254, 0.45) 45%, transparent 72%);
-      --blob-2: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
-      --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(233, 213, 255, 0.45) 45%, transparent 72%);
-      --blob-4: radial-gradient(circle, rgba(251, 207, 232, 0.8) 0%, rgba(196, 181, 253, 0.4) 45%, transparent 72%);
-      --glass-tint: rgba(255, 255, 255, 0.62);
-      --glass-tint-low: rgba(255, 255, 255, 0.28);
-      --glass-border-top: rgba(255, 255, 255, 0.92);
-      --glass-border-bottom: rgba(255, 255, 255, 0.32);
-    }
+  /* Tema 1 (Default): Blush Lavender */
+  --bg-gradient: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 45%, #e3edf7 100%);
+  --text-main: #231f2e;
+  --text-muted: #58506b;
+  --accent-primary: #9d5c8c;
+  --accent-dark: #743d67;
+  --accent-rgb: 157, 92, 140;
+  --blob-1: radial-gradient(circle, rgba(246, 184, 208, 0.85) 0%, rgba(216, 180, 254, 0.45) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(233, 213, 255, 0.45) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(251, 207, 232, 0.8) 0%, rgba(196, 181, 253, 0.4) 45%, transparent 72%);
+  --glass-tint: rgba(255, 255, 255, 0.62);
+  --glass-tint-low: rgba(255, 255, 255, 0.28);
+  --glass-border-top: rgba(255, 255, 255, 0.92);
+  --glass-border-bottom: rgba(255, 255, 255, 0.32);
+}
+
+/* Tema 2: Ocean Sapphire (Kebiruan) */
+[data-theme="ocean"] {
+  --bg-gradient: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #dbeafe 48%, #e0e7ff 100%);
+  --text-main: #13253a;
+  --text-muted: #425b76;
+  --accent-primary: #0284c7;
+  --accent-dark: #0369a1;
+  --accent-rgb: 2, 132, 199;
+  --blob-1: radial-gradient(circle, rgba(125, 211, 252, 0.85) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(103, 232, 249, 0.85) 0%, rgba(129, 140, 248, 0.45) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(165, 243, 252, 0.45) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(56, 189, 248, 0.8) 0%, rgba(199, 210, 254, 0.4) 45%, transparent 72%);
+  --glass-tint: rgba(245, 251, 255, 0.64);
+}
+
+/* Tema 3: Velvet Ruby (Merah) */
+[data-theme="ruby"] {
+  --bg-gradient: radial-gradient(circle at 15% 15%, #ffe4e6 0%, #fecdd3 45%, #fce7f3 100%);
+  --text-main: #31151d;
+  --text-muted: #6b3d49;
+  --accent-primary: #be123c;
+  --accent-dark: #9f1239;
+  --accent-rgb: 190, 18, 60;
+  --blob-1: radial-gradient(circle, rgba(253, 164, 175, 0.85) 0%, rgba(251, 113, 133, 0.45) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.85) 0%, rgba(244, 63, 94, 0.45) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(251, 113, 133, 0.8) 0%, rgba(253, 230, 138, 0.4) 45%, transparent 72%);
+  --glass-tint: rgba(255, 246, 248, 0.64);
+}
+
+/* Tema 4: Emerald Sage (Hijau Segar) */
+[data-theme="emerald"] {
+  --bg-gradient: radial-gradient(circle at 15% 15%, #ecfdf5 0%, #d1fae5 48%, #e0f2fe 100%);
+  --text-main: #142c24;
+  --text-muted: #426358;
+  --accent-primary: #059669;
+  --accent-dark: #047857;
+  --accent-rgb: 5, 150, 105;
+  --blob-1: radial-gradient(circle, rgba(110, 231, 183, 0.85) 0%, rgba(94, 234, 212, 0.45) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.85) 0%, rgba(125, 211, 252, 0.45) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(153, 246, 228, 0.85) 0%, rgba(187, 247, 208, 0.45) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(52, 211, 153, 0.8) 0%, rgba(186, 230, 253, 0.4) 45%, transparent 72%);
+  --glass-tint: rgba(246, 255, 251, 0.64);
+}
+
+/* Tema 5: Champagne Gold (Emas Hangat) */
+[data-theme="gold"] {
+  --bg-gradient: radial-gradient(circle at 15% 15%, #fefce8 0%, #fef3c7 48%, #ffedd5 100%);
+  --text-main: #2e2315;
+  --text-muted: #69563d;
+  --accent-primary: #b45309;
+  --accent-dark: #92400e;
+  --accent-rgb: 180, 83, 9;
+  --blob-1: radial-gradient(circle, rgba(252, 211, 77, 0.85) 0%, rgba(253, 186, 116, 0.45) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 230, 138, 0.85) 0%, rgba(252, 165, 165, 0.45) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(254, 240, 138, 0.45) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.8) 0%, rgba(251, 207, 232, 0.4) 45%, transparent 72%);
+  --glass-tint: rgba(255, 252, 245, 0.66);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  overflow-x: hidden;
+  padding-bottom: 105px;
+  position: relative;
+  transition: color 0.45s ease;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.3px;
+}
+
+/* Tipografi Kaligrafi Manis untuk Nama Mempelai */
+.couple-name {
+  font-family: 'Great Vibes', 'Alex Brush', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  padding: 0.1em 0.15em;
+  background: linear-gradient(135deg, var(--text-main) 15%, var(--accent-dark) 65%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(var(--accent-rgb), 0.18));
+  transition: filter 0.45s ease;
+}
+
+.couple-name-hero {
+  font-size: clamp(3.3rem, 11vw, 5.2rem);
+}
+
+.couple-name-cover {
+  font-size: clamp(3.1rem, 10vw, 4.4rem);
+}
+
+.couple-name-detail {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.ornament-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  width: 38px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+}
+
+.accent-text {
+  color: var(--accent-primary) !important;
+  transition: color 0.45s ease;
+}
 
-    /* Tema 2: Ocean Sapphire (Kebiruan) */
-    [data-theme="ocean"] {
-      --bg-gradient: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #dbeafe 48%, #e0e7ff 100%);
-      --text-main: #13253a;
-      --text-muted: #425b76;
-      --accent-primary: #0284c7;
-      --accent-dark: #0369a1;
-      --accent-rgb: 2, 132, 199;
-      --blob-1: radial-gradient(circle, rgba(125, 211, 252, 0.85) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 72%);
-      --blob-2: radial-gradient(circle, rgba(103, 232, 249, 0.85) 0%, rgba(129, 140, 248, 0.45) 45%, transparent 72%);
-      --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(165, 243, 252, 0.45) 45%, transparent 72%);
-      --blob-4: radial-gradient(circle, rgba(56, 189, 248, 0.8) 0%, rgba(199, 210, 254, 0.4) 45%, transparent 72%);
-      --glass-tint: rgba(245, 251, 255, 0.64);
-    }
-
-    /* Tema 3: Velvet Ruby (Merah) */
-    [data-theme="ruby"] {
-      --bg-gradient: radial-gradient(circle at 15% 15%, #ffe4e6 0%, #fecdd3 45%, #fce7f3 100%);
-      --text-main: #31151d;
-      --text-muted: #6b3d49;
-      --accent-primary: #be123c;
-      --accent-dark: #9f1239;
-      --accent-rgb: 190, 18, 60;
-      --blob-1: radial-gradient(circle, rgba(253, 164, 175, 0.85) 0%, rgba(251, 113, 133, 0.45) 45%, transparent 72%);
-      --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.85) 0%, rgba(244, 63, 94, 0.45) 45%, transparent 72%);
-      --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
-      --blob-4: radial-gradient(circle, rgba(251, 113, 133, 0.8) 0%, rgba(253, 230, 138, 0.4) 45%, transparent 72%);
-      --glass-tint: rgba(255, 246, 248, 0.64);
-    }
-
-    /* Tema 4: Emerald Sage (Hijau Segar) */
-    [data-theme="emerald"] {
-      --bg-gradient: radial-gradient(circle at 15% 15%, #ecfdf5 0%, #d1fae5 48%, #e0f2fe 100%);
-      --text-main: #142c24;
-      --text-muted: #426358;
-      --accent-primary: #059669;
-      --accent-dark: #047857;
-      --accent-rgb: 5, 150, 105;
-      --blob-1: radial-gradient(circle, rgba(110, 231, 183, 0.85) 0%, rgba(94, 234, 212, 0.45) 45%, transparent 72%);
-      --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.85) 0%, rgba(125, 211, 252, 0.45) 45%, transparent 72%);
-      --blob-3: radial-gradient(circle, rgba(153, 246, 228, 0.85) 0%, rgba(187, 247, 208, 0.45) 45%, transparent 72%);
-      --blob-4: radial-gradient(circle, rgba(52, 211, 153, 0.8) 0%, rgba(186, 230, 253, 0.4) 45%, transparent 72%);
-      --glass-tint: rgba(246, 255, 251, 0.64);
-    }
-
-    /* Tema 5: Champagne Gold (Emas Hangat) */
-    [data-theme="gold"] {
-      --bg-gradient: radial-gradient(circle at 15% 15%, #fefce8 0%, #fef3c7 48%, #ffedd5 100%);
-      --text-main: #2e2315;
-      --text-muted: #69563d;
-      --accent-primary: #b45309;
-      --accent-dark: #92400e;
-      --accent-rgb: 180, 83, 9;
-      --blob-1: radial-gradient(circle, rgba(252, 211, 77, 0.85) 0%, rgba(253, 186, 116, 0.45) 45%, transparent 72%);
-      --blob-2: radial-gradient(circle, rgba(253, 230, 138, 0.85) 0%, rgba(252, 165, 165, 0.45) 45%, transparent 72%);
-      --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(254, 240, 138, 0.45) 45%, transparent 72%);
-      --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.8) 0%, rgba(251, 207, 232, 0.4) 45%, transparent 72%);
-      --glass-tint: rgba(255, 252, 245, 0.66);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overscroll-behavior-y: none;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-main);
-      overflow-x: hidden;
-      padding-bottom: 105px;
-      position: relative;
-      transition: color 0.4s ease;
-    }
-
-    body.locked {
-      overflow: hidden;
-      height: 100dvh;
-    }
-
-    h1, h2, h3, .font-serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    /* Font Khusus Nama Mempelai Gaya Mahabharata */
-    .couple-name {
-      font-family: 'Samarkan', 'Yatra One', 'Rozha One', serif;
-      letter-spacing: 1.5px;
-      font-weight: 400;
-      line-height: 1.25;
-      color: var(--text-main);
-      text-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.16);
-    }
-
-    .couple-name-detail {
-      font-family: 'Yatra One', 'Rozha One', serif;
-      letter-spacing: 0.5px;
-      font-weight: 400;
-      line-height: 1.3;
-    }
-
-    .accent-text {
-      color: var(--accent-primary) !important;
-      transition: color 0.4s ease;
-    }
-
-    /* =========================================
-       FLOATING LIQUID THEME SWITCHER (BUKA-TUTUP DI HP)
-       ========================================= */
-    .theme-switcher-pill {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 1055;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.7rem;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
-      transform: translateZ(0);
-      backface-visibility: hidden;
-    }
-
-    .theme-orbs-list {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .theme-orb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-      padding: 0;
-    }
-
-    .theme-orb.active {
-      transform: scale(1.22);
-      box-shadow: 0 0 0 2.5px var(--accent-primary), 0 6px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    @media (max-width: 768px) {
-      .theme-switcher-pill {
-        top: 12px;
-        right: 12px;
-        padding: 0.4rem 0.5rem;
-      }
-
-      .theme-switcher-pill:not(.expanded) .theme-orbs-list {
-        display: none;
-      }
-    }
-
-    /* =========================================
-       LIQUID BACKGROUND BLOBS (ANTI-FLICKER GPU)
-       ========================================= */
-    .liquid-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100dvh;
-      z-index: -1;
-      overflow: hidden;
-      background: var(--bg-gradient);
-      pointer-events: none;
-      transform: translateZ(0);
-    }
-
-    .liquid-blob {
-      position: absolute;
-      border-radius: 50%;
-      animation: liquidFloatGPU 14s ease-in-out infinite alternate;
-      will-change: transform;
-      backface-visibility: hidden;
-    }
-
-    .blob-1 {
-      width: 520px;
-      height: 520px;
-      top: -120px;
-      left: -120px;
-      background: var(--blob-1);
-    }
-
-    .blob-2 {
-      width: 560px;
-      height: 560px;
-      bottom: -80px;
-      right: -140px;
-      background: var(--blob-2);
-      animation-delay: -4s;
-      animation-duration: 17s;
-    }
-
-    .blob-3 {
-      width: 440px;
-      height: 440px;
-      top: 34%;
-      left: 10%;
-      background: var(--blob-3);
-      animation-delay: -7s;
-      animation-duration: 15s;
-    }
-
-    .blob-4 {
-      width: 380px;
-      height: 380px;
-      top: 14%;
-      right: 8%;
-      background: var(--blob-4);
-      animation-delay: -10s;
-      animation-duration: 19s;
-    }
-
-    @keyframes liquidFloatGPU {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(32px, -28px, 0) scale(1.08); }
-      100% { transform: translate3d(-24px, 26px, 0) scale(0.96); }
-    }
-
-    /* =========================================
-       LIQUID GLASS CARD (STABIL DI MOBILE)
-       ========================================= */
-    .liquid-glass {
-      position: relative;
-      isolation: isolate;
-      background: linear-gradient(135deg, var(--glass-tint) 0%, var(--glass-tint-low) 100%);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-radius: 28px;
-      border-top: 1.5px solid var(--glass-border-top);
-      border-left: 1.5px solid var(--glass-border-top);
-      border-right: 1px solid var(--glass-border-bottom);
-      border-bottom: 1px solid var(--glass-border-bottom);
-      box-shadow:
-        0 18px 40px rgba(var(--accent-rgb), 0.13),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -8px 20px rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      transform: translateZ(0);
-      backface-visibility: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-
-    .liquid-glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .liquid-glass::before {
-        background: radial-gradient(
-          450px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-          rgba(255, 255, 255, 0.6),
-          transparent 62%
-        );
-      }
-
-      .liquid-glass:hover {
-        box-shadow:
-          0 26px 55px rgba(var(--accent-rgb), 0.2),
-          inset 0 1.5px 2px rgba(255, 255, 255, 1);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .liquid-glass {
-        backdrop-filter: blur(14px) saturate(150%);
-        -webkit-backdrop-filter: blur(14px) saturate(150%);
-      }
-      .liquid-blob {
-        width: 340px;
-        height: 340px;
-      }
-    }
-
-    .liquid-glass > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .liquid-pill {
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(12px) saturate(150%);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
-      border: 1.2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
-      border-radius: 999px;
-      transform: translateZ(0);
-    }
-
-    /* =========================================
-       BUTTONS & FORM CONTROLS
-       ========================================= */
-    .btn-liquid-primary {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-dark) 100%);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 999px;
-      padding: 0.72rem 1.8rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn-liquid-primary:hover {
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .btn-liquid-primary:active {
-      transform: scale(0.97);
-    }
-
-    .btn-liquid-glass {
-      background: rgba(255, 255, 255, 0.58);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 999px;
-      padding: 0.55rem 1.35rem;
-      font-weight: 500;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn-liquid-glass:hover, .btn-liquid-glass.active {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--accent-primary);
-    }
-
-    .form-control-glass, .form-select-glass {
-      background: rgba(255, 255, 255, 0.62) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      border-radius: 16px !important;
-      color: var(--text-main) !important;
-      padding: 0.75rem 1rem;
-    }
-
-    .form-control-glass:focus, .form-select-glass:focus {
-      background: rgba(255, 255, 255, 0.88) !important;
-      box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.22) !important;
-    }
-
-    /* =========================================
-       COVER OVERLAY (SAMPUL UNDANGAN)
-       ========================================= */
-    #coverOverlay {
-      position: fixed;
-      inset: 0;
-      height: 100dvh;
-      z-index: 2147483647;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: var(--bg-gradient);
-      transform: translateZ(0);
-      transition:
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.75s;
-    }
-
-    #coverOverlay.opened {
-      opacity: 0;
-      transform: scale(1.06);
-      visibility: hidden;
-      pointer-events: none;
-      z-index: -1;
-    }
-    .floating-dock {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translate3d(-50%, 0, 0);
-      z-index: 2147483647 !important;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(2px, 0.8vw, 6px);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 999px;
-      box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
-      width: max-content;
-      max-width: calc(100vw - 20px);
-      backface-visibility: hidden;
-    }
-
-    body.locked .floating-dock {
-      display: none !important;
-    }
-
-
-    /* =========================================
-       FLOATING & PORTRAIT ANIMATIONS
-       ========================================= */
-    @keyframes floatGentle {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
-    }
-
-    .float-slow {
-      animation: floatGentle 4.8s ease-in-out infinite;
-    }
-
-    .avatar-ring {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      padding: 6px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.3));
-      box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.22);
-      margin: 0 auto 1.25rem;
-    }
-
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    /* =========================================
-       LOVE STORY TIMELINE
-       ========================================= */
-    .story-timeline {
-      position: relative;
-      padding-left: 2.25rem;
-    }
-
-    .story-timeline::before {
-      content: "";
-      position: absolute;
-      left: 11px;
-      top: 8px;
-      bottom: 8px;
-      width: 2.5px;
-      background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.3));
-      border-radius: 2px;
-    }
-
-    .story-step {
-      position: relative;
-    }
-
-    .story-dot {
-      position: absolute;
-      left: -2.25rem;
-      top: 1.35rem;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--accent-primary);
-      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .story-dot::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-    }
-
-    /* =========================================
-       EMBEDDED MAPS & GALLERY
-       ========================================= */
-    .map-glass-frame {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.12);
-      background: rgba(255, 255, 255, 0.6);
-    }
-
-    .map-glass-frame iframe {
-      display: block;
-      width: 100%;
-      height: 300px;
-      border: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .gallery-item {
-      border-radius: 22px;
-      overflow: hidden;
-      position: relative;
-      cursor: pointer;
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.1);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.06);
-    }
-
-    /* =========================================
-       COUNTDOWN & GIFT SUB-CARDS
-       ========================================= */
-    .countdown-box {
-      min-width: 74px;
-      padding: 0.85rem 0.5rem;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1.2px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
-      transform: translateZ(0);
-    }
-
-    .gift-subcard {
-      background: rgba(255, 255, 255, 0.6);
-      border: 1.2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 22px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    /* =========================================
-       FLOATING LIQUID DOCK & MUSIC SPINNER
-       ========================================= */
-    -dock {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translate3d(-50%, 0, 0);
-      z-index: 2147483647;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(2px, 0.8vw, 6px);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 999px;
-      box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
-      width: max-content;
-      max-width: calc(100vw - 20px);
-      backface-visibility: hidden;
-    }
-.floating
-    /* Sembunyikan badge bawaan Netlify jika disuntikkan ke halaman */
-    #netlify-drawer,
-    [data-netlify-badge],
-    iframe[src*="netlify.com"],
-    a[href*="netlify.com"][style*="fixed"] {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-
-    .dock-link {
-      width: clamp(32px, 8.8vw, 40px);
-      height: clamp(32px, 8.8vw, 40px);
-      font-size: clamp(0.9rem, 3.8vw, 1.05rem);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: transform 0.25s ease, color 0.25s ease;
-      border: none;
-      background: transparent;
-      padding: 0;
-    }
-
-    .dock-link:hover, .dock-link.active {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--accent-primary);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22);
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .music-spinning {
-      animation: spinDisc 3.5s linear infinite;
-      color: var(--accent-primary) !important;
-      background: rgba(255, 255, 255, 0.95) !important;
-    }
-
-    /* =========================================
-       STAGGERED REVEAL ANIMATION
-       ========================================= */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-      transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .reveal-delay-1 { transition-delay: 0.08s; }
-    .reveal-delay-2 { transition-delay: 0.16s; }
-    .reveal-delay-3 { transition-delay: 0.24s; }
-    .reveal-delay-4 { transition-delay: 0.32s; }
-
-    .wishes-list {
-      max-height: 360px;
-      overflow-y: auto;
-      padding-right: 4px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .wishes-list::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .wishes-list::-webkit-scrollbar-thumb {
-      background: rgba(var(--accent-rgb), 0.35);
-      border-radius: 10px;
-    }
 /* =========================================
-       ANIMASI KELOPAK BUNGA BERTABURAN (OPENING)
-       ========================================= */
-    .petal-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100dvh;
-      pointer-events: none;
-      z-index: 2147483646;
-      overflow: hidden;
-    }
+   FLOATING LIQUID THEME SWITCHER (BUKA-TUTUP DI HP)
+   ========================================= */
+.theme-switcher-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1055;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-    .petal-drop {
-      position: absolute;
-      top: -40px;
-      will-change: transform, opacity;
-      animation: petalDrop var(--fall-duration, 6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--fall-delay, 0s) forwards;
-    }
+.theme-orbs-list {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
 
-    .petal-sway {
-      display: block;
-      will-change: transform;
-      animation: petalSway var(--sway-duration, 3.2s) ease-in-out infinite alternate;
-    }
+.theme-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  padding: 0;
+}
 
-    @keyframes petalDrop {
-      0% {
-        transform: translate3d(0, -5vh, 0);
-        opacity: 0;
-      }
-      12% {
-        opacity: var(--petal-opacity, 0.92);
-      }
-      85% {
-        opacity: var(--petal-opacity, 0.85);
-      }
-      100% {
-        transform: translate3d(0, 112vh, 0);
-        opacity: 0;
-      }
-    }
+.theme-orb:hover {
+  transform: scale(1.15);
+}
 
-    @keyframes petalSway {
-      0% {
-        transform: translate3d(0, 0, 0) rotate3d(1, 0.6, 0.8, 0deg);
-      }
-      50% {
-        transform: translate3d(var(--sway-x, 42px), 0, 0) rotate3d(0.6, 1, 0.5, 180deg);
-      }
-      100% {
-        transform: translate3d(calc(var(--sway-x, 42px) * -0.7), 0, 0) rotate3d(0.8, 0.4, 1, 360deg);
-      }
-    }
+.theme-orb.active {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 2.5px var(--accent-primary), 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .theme-switcher-pill {
+    top: 12px;
+    right: 12px;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .theme-switcher-pill:not(.expanded) .theme-orbs-list {
+    display: none;
+  }
+}
+
+/* =========================================
+   LIQUID BACKGROUND BLOBS (ANTI-FLICKER GPU)
+   ========================================= */
+.liquid-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-gradient);
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: background 0.6s ease;
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 50%;
+  animation: liquidFloatGPU 14s ease-in-out infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.blob-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -120px;
+  background: var(--blob-1);
+}
+
+.blob-2 {
+  width: 560px;
+  height: 560px;
+  bottom: -80px;
+  right: -140px;
+  background: var(--blob-2);
+  animation-delay: -4s;
+  animation-duration: 17s;
+}
+
+.blob-3 {
+  width: 440px;
+  height: 440px;
+  top: 34%;
+  left: 10%;
+  background: var(--blob-3);
+  animation-delay: -7s;
+  animation-duration: 15s;
+}
+
+.blob-4 {
+  width: 380px;
+  height: 380px;
+  top: 14%;
+  right: 8%;
+  background: var(--blob-4);
+  animation-delay: -10s;
+  animation-duration: 19s;
+}
+
+@keyframes liquidFloatGPU {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(32px, -28px, 0) scale(1.08); }
+  100% { transform: translate3d(-24px, 26px, 0) scale(0.96); }
+}
+
+/* =========================================
+   LIQUID GLASS CARD (STABIL DI MOBILE)
+   ========================================= */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, var(--glass-tint) 0%, var(--glass-tint-low) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-radius: 28px;
+  border-top: 1.5px solid var(--glass-border-top);
+  border-left: 1.5px solid var(--glass-border-top);
+  border-right: 1px solid var(--glass-border-bottom);
+  border-bottom: 1px solid var(--glass-border-bottom);
+  box-shadow:
+    0 18px 40px rgba(var(--accent-rgb), 0.13),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    background 0.45s ease;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass::before {
+    background: radial-gradient(
+      450px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(255, 255, 255, 0.6),
+      transparent 62%
+    );
+  }
+
+  .liquid-glass:hover {
+    box-shadow:
+      0 26px 55px rgba(var(--accent-rgb), 0.2),
+      inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  }
+}
+
+@media (max-width: 768px) {
+  .liquid-glass {
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+  .liquid-blob {
+    width: 340px;
+    height: 340px;
+  }
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 2;
+}
+
+.liquid-pill {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1.2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  transform: translateZ(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* =========================================
+   BUTTONS & SHIMMER ANIMATION
+   ========================================= */
+.btn-liquid-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-dark) 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.72rem 1.8rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.45s ease;
+}
+
+.btn-liquid-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: rotate(25deg);
+  animation: btnShimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btnShimmer {
+  0%, 60% { left: -75%; }
+  100% { left: 135%; }
+}
+
+.btn-liquid-primary:hover {
+  color: #fff;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.42);
+}
+
+.btn-liquid-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-liquid-glass {
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  font-weight: 500;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.btn-liquid-glass:hover, .btn-liquid-glass.active {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.16);
+}
+
+.form-control-glass, .form-select-glass {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 16px !important;
+  color: var(--text-main) !important;
+  padding: 0.75rem 1rem;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-control-glass:focus, .form-select-glass:focus {
+  background: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.22) !important;
+}
+
+/* =========================================
+   COVER OVERLAY (SAMPUL UNDANGAN)
+   ========================================= */
+#coverOverlay {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--bg-gradient);
+  transform: translateZ(0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.85s;
+}
+
+#coverOverlay .cover-card {
+  animation: coverCardEnter 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes coverCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+#coverOverlay.opened {
+  opacity: 0;
+  transform: translate3d(0, -40px, 0) scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================================
+   HERO STAGGERED ENTRANCE CHOREOGRAPHY
+   ========================================= */
+.hero-stagger {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.97);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.invitation-ready .hero-stagger {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+body.invitation-ready .hero-delay-1 { transition-delay: 0.12s; }
+body.invitation-ready .hero-delay-2 { transition-delay: 0.26s; }
+body.invitation-ready .hero-delay-3 { transition-delay: 0.40s; }
+body.invitation-ready .hero-delay-4 { transition-delay: 0.54s; }
+body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
+
+/* =========================================
+   FLOATING & PORTRAIT AURA ANIMATIONS
+   ========================================= */
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+.float-slow {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+@keyframes avatarAura {
+  0%, 100% {
+    box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.22), 0 0 0 0 rgba(var(--accent-rgb), 0.22);
+  }
+  50% {
+    box-shadow: 0 16px 34px rgba(var(--accent-rgb), 0.3), 0 0 0 8px rgba(var(--accent-rgb), 0);
+  }
+}
+
+.avatar-ring {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.3));
+  animation: avatarAura 3.8s ease-in-out infinite;
+  margin: 0 auto 1.25rem;
+}
+
+.avatar-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass:hover .avatar-ring img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   LOVE STORY TIMELINE
+   ========================================= */
+.story-timeline {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.story-timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2.5px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.3));
+  border-radius: 2px;
+}
+
+.story-step {
+  position: relative;
+}
+
+.story-dot {
+  position: absolute;
+  left: -2.25rem;
+  top: 1.35rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.45s ease;
+}
+
+.story-step.visible .story-dot {
+  transform: scale(1.08);
+}
+
+.story-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  transition: background 0.45s ease;
+}
+
+/* =========================================
+   EMBEDDED MAPS & GALLERY
+   ========================================= */
+.map-glass-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.12);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.map-glass-frame iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item {
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.03);
+}
+
+/* =========================================
+   COUNTDOWN & GIFT SUB-CARDS
+   ========================================= */
+.countdown-box {
+  min-width: 74px;
+  padding: 0.85rem 0.5rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
+  transform: translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.countdown-box:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes digitTick {
+  0% { transform: scale(1.16); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.digit-pop {
+  display: inline-block;
+  animation: digitTick 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gift-subcard {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.gift-subcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.14);
+}
+
+/* =========================================
+   FLOATING LIQUID DOCK & MUSIC SPINNER
+   ========================================= */
+.floating-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 2147483647 !important;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 0.8vw, 6px);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  backface-visibility: hidden;
+  animation: dockSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dockSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+body.locked .floating-dock {
+  display: none !important;
+}
+
+/* Sembunyikan badge bawaan Netlify jika disuntikkan ke halaman */
+#netlify-drawer,
+[data-netlify-badge],
+iframe[src*="netlify.com"],
+a[href*="netlify.com"][style*="fixed"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.dock-link {
+  width: clamp(32px, 8.8vw, 40px);
+  height: clamp(32px, 8.8vw, 40px);
+  font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.dock-link:hover, .dock-link.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-primary);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22);
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-spinning {
+  animation: spinDisc 3.5s linear infinite;
+  color: var(--accent-primary) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* =========================================
+   MULTI-DIRECTIONAL SCROLL REVEAL ANIMATIONS
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-28px, 12px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(28px, 12px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-zoom {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-zoom.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* =========================================
+   ANIMASI KELOPAK BUNGA BERTABURAN (OPENING)
+   ========================================= */
+.petal-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 2147483646;
+  overflow: hidden;
+}
+
+.petal-drop {
+  position: absolute;
+  top: -40px;
+  will-change: transform, opacity;
+  animation: petalDrop var(--fall-duration, 6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--fall-delay, 0s) forwards;
+}
+
+.petal-sway {
+  display: block;
+  will-change: transform;
+  animation: petalSway var(--sway-duration, 3.2s) ease-in-out infinite alternate;
+}
+
+@keyframes petalDrop {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.92);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes petalSway {
+  0% {
+    transform: translate3d(0, 0, 0) rotate3d(1, 0.6, 0.8, 0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 42px), 0, 0) rotate3d(0.6, 1, 0.5, 180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 42px) * -0.7), 0, 0) rotate3d(0.8, 0.4, 1, 360deg);
+  }
+}
+
+.wishes-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wishes-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.35);
+  border-radius: 10px;
+}
