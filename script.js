@@ -1,4 +1,4 @@
-// 1. Parameter URL (?to=Nama+Tamu & ?theme=ocean/ruby/emerald/gold)
+// 1. Parameter URL (?to=Nama+Tamu & ?template=jawa/bali/minang/sunda/nusantara/midnight/emerald)
 const urlParams = new URLSearchParams(window.location.search);
 const guestParam = urlParams.get('to');
 if (guestParam) {
@@ -6,44 +6,119 @@ if (guestParam) {
   document.getElementById('senderName').value = guestParam;
 }
 
-// 2. Pengatur 5 Tema Liquid Glass (Buka-Tutup di Mobile)
-const themeOrbs = document.querySelectorAll('.theme-orb');
-const themePill = document.getElementById('themeSwitcherPill');
-const themeToggleBtn = document.getElementById('themeToggleBtn');
-
-function applyGlassTheme(themeName) {
-  if (themeName === 'default') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', themeName);
+// 2. Pengatur Template Budaya & Modern Mewah
+const TEMPLATE_CONFIG = {
+  default: {
+    label: 'Modern Blush',
+    opening: '',
+    closing: '',
+    petals: ['#f9a8d4', '#f472b6', '#e9d5ff', '#fbcfe8', '#ffffff']
+  },
+  jawa: {
+    label: 'Adat Jawa',
+    opening: 'Assalamu’alaikum Wr. Wb. • Rahayu Sagung Dumadi',
+    closing: 'Matur Nuwun • Rahayu',
+    petals: ['#fef3c7', '#fcd34d', '#d97706', '#fffbeb', '#f59e0b']
+  },
+  bali: {
+    label: 'Adat Bali',
+    opening: 'Om Swastiastu',
+    closing: 'Om Shanti, Shanti, Shanti Om',
+    petals: ['#fef08a', '#f59e0b', '#dc2626', '#fffbeb', '#fbbf24']
+  },
+  minang: {
+    label: 'Adat Minang',
+    opening: 'Assalamu’alaikum Warahmatullahi Wabarakatuh',
+    closing: 'Wassalamu’alaikum Warahmatullahi Wabarakatuh',
+    petals: ['#fda4af', '#be123c', '#facc15', '#fef08a', '#fff1f2']
+  },
+  sunda: {
+    label: 'Adat Sunda',
+    opening: 'Assalamu’alaikum Wr. Wb. • Sampurasun',
+    closing: 'Hatur Nuhun • Rampes',
+    petals: ['#99f6e4', '#2dd4bf', '#fde68a', '#ffffff', '#5eead4']
+  },
+  nusantara: {
+    label: 'Adat Nusantara',
+    opening: 'Salam Sejahtera & Rahayu',
+    closing: 'Terima Kasih & Salam Hangat',
+    petals: ['#93c5fd', '#60a5fa', '#fde047', '#dbeafe', '#ffffff']
+  },
+  midnight: {
+    label: 'Midnight Gold',
+    opening: '',
+    closing: '',
+    petals: ['#fde047', '#eab308', '#fef9c3', '#f59e0b', '#ffffff']
+  },
+  emerald: {
+    label: 'Modern Emerald',
+    opening: '',
+    closing: '',
+    petals: ['#6ee7b7', '#34d399', '#a7f3d0', '#99f6e4', '#ffffff']
   }
-  themeOrbs.forEach((orb) => {
-    orb.classList.toggle('active', orb.getAttribute('data-set-theme') === themeName);
+};
+
+const templateCards = document.querySelectorAll('.template-choice-card');
+const activeThemeLabel = document.getElementById('activeThemeLabel');
+const openingGreetingEl = document.getElementById('culturalOpeningGreeting');
+const closingGreetingEl = document.getElementById('culturalClosingGreeting');
+
+function applyWeddingTemplate(templateKey) {
+  const key = TEMPLATE_CONFIG[templateKey] ? templateKey : 'default';
+  const cfg = TEMPLATE_CONFIG[key];
+
+  if (key === 'default') {
+    document.documentElement.removeAttribute('data-template');
+  } else {
+    document.documentElement.setAttribute('data-template', key);
+  }
+
+  if (activeThemeLabel) {
+    activeThemeLabel.textContent = cfg.label;
+  }
+
+  if (openingGreetingEl) {
+    if (cfg.opening) {
+      openingGreetingEl.textContent = cfg.opening;
+      openingGreetingEl.classList.remove('d-none');
+    } else {
+      openingGreetingEl.classList.add('d-none');
+    }
+  }
+
+  if (closingGreetingEl) {
+    if (cfg.closing) {
+      closingGreetingEl.textContent = cfg.closing;
+      closingGreetingEl.classList.remove('d-none');
+    } else {
+      closingGreetingEl.classList.add('d-none');
+    }
+  }
+
+  templateCards.forEach((card) => {
+    card.classList.toggle('active', card.getAttribute('data-template') === key);
   });
-  localStorage.setItem('wedding_liquid_theme', themeName);
+
+  localStorage.setItem('wedding_luxury_template', key);
 }
 
-const initialTheme = urlParams.get('theme') || localStorage.getItem('wedding_liquid_theme') || 'default';
-applyGlassTheme(initialTheme);
+const initialTemplate =
+  urlParams.get('template') ||
+  urlParams.get('theme') ||
+  localStorage.getItem('wedding_luxury_template') ||
+  'default';
 
-themeOrbs.forEach((orb) => {
-  orb.addEventListener('click', () => {
-    applyGlassTheme(orb.getAttribute('data-set-theme'));
-    if (themePill) themePill.classList.remove('expanded');
-  });
-});
+applyWeddingTemplate(initialTemplate);
 
-if (themeToggleBtn && themePill) {
-  themeToggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    themePill.classList.toggle('expanded');
-  });
-  document.addEventListener('click', (e) => {
-    if (!themePill.contains(e.target)) {
-      themePill.classList.remove('expanded');
+templateCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    const selected = card.getAttribute('data-template');
+    applyWeddingTemplate(selected);
+    if (!document.body.classList.contains('locked')) {
+      launchFlowerPetals(24);
     }
   });
-}
+});
 
 // 3. Efek Kilau Specular + Kemiringan 3D (Khusus Perangkat Bermouse, Bebas Flicker di HP)
 const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -136,20 +211,13 @@ function setMusicState(play) {
 
 musicBtn.addEventListener('click', () => setMusicState(!isPlaying));
 
-// 5. Buka Sampul Undangan, Mulai Musik & Taburkan Kelopak Bunga
+// 5. Buka Sampul Undangan, Mulai Musik & Taburkan Kelopak Bunga Sesuai Template
 function launchFlowerPetals(count = 42) {
   const container = document.getElementById('petalContainer');
   if (!container) return;
 
-  const theme = document.documentElement.getAttribute('data-theme') || 'default';
-  const palettes = {
-    default: ['#f9a8d4', '#f472b6', '#e9d5ff', '#fbcfe8', '#ffffff'],
-    ocean:   ['#7dd3fc', '#38bdf8', '#bae6fd', '#a5f3fc', '#ffffff'],
-    ruby:    ['#fda4af', '#fb7185', '#fecdd3', '#f43f5e', '#fff1f2'],
-    emerald: ['#6ee7b7', '#34d399', '#a7f3d0', '#99f6e4', '#ffffff'],
-    gold:    ['#fcd34d', '#fbbf24', '#fde68a', '#fdba74', '#fefce8']
-  };
-  const colors = palettes[theme] || palettes.default;
+  const activeKey = document.documentElement.getAttribute('data-template') || 'default';
+  const colors = (TEMPLATE_CONFIG[activeKey] || TEMPLATE_CONFIG.default).petals;
 
   for (let i = 0; i < count; i++) {
     const drop = document.createElement('div');
@@ -175,7 +243,7 @@ function launchFlowerPetals(count = 42) {
     sway.style.setProperty('--sway-x', `${swayX}px`);
     sway.innerHTML = `
       <svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none">
-        <path d="M16 2C23 7 28 15 24 23C21 28 16 30 16 30C16 30 11 28 8 23C4 15 9 7 16 2Z" fill="${color}" fill-opacity="0.9"/>
+        <path d="M16 2C23 7 28 15 24 23C21 28 16 30 16 30C16 30 11 28 8 23C4 15 9 7 16 2Z" fill="${color}" fill-opacity="0.92"/>
         <path d="M16 5C19 10 21 17 16 27" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
     `;
@@ -282,17 +350,16 @@ function applySubmissionLock() {
 function renderWishCard(item) {
   const badgeClass = item.kehadiran === 'Hadir' ? 'text-bg-success' : 'text-bg-secondary';
   const card = document.createElement('div');
-  card.className = 'p-3 rounded-4';
-  card.style.cssText = 'background: rgba(255,255,255,0.62); border: 1px solid rgba(255,255,255,0.92);';
+  card.className = 'wish-card-item p-3 rounded-4';
   card.innerHTML = `
     <div class="d-flex justify-content-between align-items-center mb-1">
       <div>
         <strong class="small">${escapeHtml(item.nama)}</strong>
-        ${item.waktu ? `<small class="text-muted ms-2" style="font-size: 0.72rem;">${escapeHtml(item.waktu)}</small>` : ''}
+        ${item.waktu ? `<small class="muted-text ms-2" style="font-size: 0.72rem;">${escapeHtml(item.waktu)}</small>` : ''}
       </div>
       <span class="badge rounded-pill ${badgeClass} bg-opacity-75">${escapeHtml(item.kehadiran)}</span>
     </div>
-    <p class="small text-muted mb-0">${escapeHtml(item.ucapan)}</p>
+    <p class="small muted-text mb-0">${escapeHtml(item.ucapan)}</p>
   `;
   return card;
 }
@@ -316,7 +383,7 @@ function loadWishes() {
       let berhalanganTotal = 0;
 
       if (result.data.length === 0) {
-        wishesContainer.innerHTML = '<div class="text-center text-muted small py-4">Belum ada ucapan. Jadilah yang pertama mengirim doa!</div>';
+        wishesContainer.innerHTML = '<div class="text-center muted-text small py-4">Belum ada ucapan. Jadilah yang pertama mengirim doa!</div>';
       } else {
         result.data.forEach((item) => {
           const status = String(item.kehadiran || '').trim().toLowerCase();
@@ -429,7 +496,7 @@ window.addEventListener('scroll', () => {
 
 // 12. Sembunyikan otomatis badge bawaan Netlify yang menutupi navbar
 function hideInjectedBadge() {
-  const allowedFixed = ['themeSwitcherPill', 'coverOverlay', 'galleryModal', 'petalContainer'];
+  const allowedFixed = ['openThemeStudioBtn', 'coverOverlay', 'galleryModal', 'petalContainer', 'themeStudioModal'];
   document.querySelectorAll('body > *').forEach((el) => {
     if (
       allowedFixed.includes(el.id) ||

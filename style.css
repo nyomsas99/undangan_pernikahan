@@ -1,79 +1,222 @@
 :root {
-  /* Tema 1 (Default): Blush Lavender */
+  /* =========================================
+     TEMPLATE DEFAULT: MODERN BLUSH GLASS
+     ========================================= */
   --bg-gradient: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 45%, #e3edf7 100%);
   --text-main: #231f2e;
   --text-muted: #58506b;
   --accent-primary: #9d5c8c;
   --accent-dark: #743d67;
   --accent-rgb: 157, 92, 140;
+  --gold-foil: #c59b5f;
   --blob-1: radial-gradient(circle, rgba(246, 184, 208, 0.85) 0%, rgba(216, 180, 254, 0.45) 45%, transparent 72%);
   --blob-2: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
   --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(233, 213, 255, 0.45) 45%, transparent 72%);
   --blob-4: radial-gradient(circle, rgba(251, 207, 232, 0.8) 0%, rgba(196, 181, 253, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(255, 255, 255, 0.62);
-  --glass-tint-low: rgba(255, 255, 255, 0.28);
-  --glass-border-top: rgba(255, 255, 255, 0.92);
-  --glass-border-bottom: rgba(255, 255, 255, 0.32);
+  --glass-tint: rgba(255, 255, 255, 0.66);
+  --glass-tint-low: rgba(255, 255, 255, 0.34);
+  --glass-border-top: rgba(255, 255, 255, 0.94);
+  --glass-border-bottom: rgba(255, 255, 255, 0.38);
+  --surface-sub: rgba(255, 255, 255, 0.64);
+  --pill-bg: rgba(255, 255, 255, 0.74);
+  --dock-bg: rgba(255, 255, 255, 0.86);
+  --input-bg: rgba(255, 255, 255, 0.68);
+  --pattern-opacity: 0.05;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239d5c8c' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Tema 2: Ocean Sapphire (Kebiruan) */
-[data-theme="ocean"] {
-  --bg-gradient: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #dbeafe 48%, #e0e7ff 100%);
-  --text-main: #13253a;
-  --text-muted: #425b76;
-  --accent-primary: #0284c7;
-  --accent-dark: #0369a1;
-  --accent-rgb: 2, 132, 199;
-  --blob-1: radial-gradient(circle, rgba(125, 211, 252, 0.85) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(103, 232, 249, 0.85) 0%, rgba(129, 140, 248, 0.45) 45%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(165, 243, 252, 0.45) 45%, transparent 72%);
-  --blob-4: radial-gradient(circle, rgba(56, 189, 248, 0.8) 0%, rgba(199, 210, 254, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(245, 251, 255, 0.64);
+/* =========================================
+   TEMPLATE BUDAYA 1: ADAT JAWA (KRATON SOGAN)
+   ========================================= */
+[data-template="jawa"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #fbf3e4 0%, #f1dfc4 50%, #e5cca8 100%);
+  --text-main: #2c1b0e;
+  --text-muted: #634832;
+  --accent-primary: #9a5b13;
+  --accent-dark: #6b3b08;
+  --accent-rgb: 154, 91, 19;
+  --gold-foil: #b7791f;
+  --blob-1: radial-gradient(circle, rgba(217, 155, 78, 0.45) 0%, rgba(180, 115, 45, 0.2) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(245, 208, 148, 0.55) 0%, rgba(161, 98, 7, 0.18) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(253, 230, 180, 0.65) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(196, 140, 68, 0.4) 0%, transparent 70%);
+  --glass-tint: rgba(255, 250, 240, 0.72);
+  --glass-tint-low: rgba(252, 241, 222, 0.44);
+  --glass-border-top: rgba(217, 168, 92, 0.65);
+  --glass-border-bottom: rgba(180, 125, 52, 0.28);
+  --surface-sub: rgba(255, 248, 235, 0.72);
+  --pill-bg: rgba(255, 248, 234, 0.84);
+  --dock-bg: rgba(255, 249, 238, 0.9);
+  --input-bg: rgba(255, 251, 242, 0.78);
+  --pattern-opacity: 0.085;
+  /* Motif Batik Kawung */
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23854d0e' stroke-width='1.1'%3E%3Cellipse cx='32' cy='16' rx='9' ry='16'/%3E%3Cellipse cx='32' cy='48' rx='9' ry='16'/%3E%3Cellipse cx='16' cy='32' rx='16' ry='9'/%3E%3Cellipse cx='48' cy='32' rx='16' ry='9'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23854d0e' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Tema 3: Velvet Ruby (Merah) */
-[data-theme="ruby"] {
-  --bg-gradient: radial-gradient(circle at 15% 15%, #ffe4e6 0%, #fecdd3 45%, #fce7f3 100%);
-  --text-main: #31151d;
-  --text-muted: #6b3d49;
-  --accent-primary: #be123c;
-  --accent-dark: #9f1239;
-  --accent-rgb: 190, 18, 60;
-  --blob-1: radial-gradient(circle, rgba(253, 164, 175, 0.85) 0%, rgba(251, 113, 133, 0.45) 45%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.85) 0%, rgba(244, 63, 94, 0.45) 45%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
-  --blob-4: radial-gradient(circle, rgba(251, 113, 133, 0.8) 0%, rgba(253, 230, 138, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(255, 246, 248, 0.64);
+/* =========================================
+   TEMPLATE BUDAYA 2: ADAT BALI (PRADA AGUNG)
+   ========================================= */
+[data-template="bali"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #fff7ed 0%, #ffedd5 48%, #fee2e2 100%);
+  --text-main: #2d140e;
+  --text-muted: #6b3b2e;
+  --accent-primary: #b91c1c;
+  --accent-dark: #7f1d1d;
+  --accent-rgb: 185, 28, 28;
+  --gold-foil: #d97706;
+  --blob-1: radial-gradient(circle, rgba(251, 191, 36, 0.5) 0%, rgba(220, 38, 38, 0.2) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.55) 0%, rgba(217, 119, 6, 0.22) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.6) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.42) 0%, transparent 70%);
+  --glass-tint: rgba(255, 251, 245, 0.72);
+  --glass-tint-low: rgba(255, 241, 224, 0.44);
+  --glass-border-top: rgba(234, 179, 8, 0.68);
+  --glass-border-bottom: rgba(185, 28, 28, 0.25);
+  --surface-sub: rgba(255, 249, 240, 0.72);
+  --pill-bg: rgba(255, 248, 235, 0.85);
+  --dock-bg: rgba(255, 250, 242, 0.9);
+  --input-bg: rgba(255, 252, 245, 0.78);
+  --pattern-opacity: 0.085;
+  /* Motif Ukiran Patra & Mandala Bali */
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='1.1'%3E%3Ccircle cx='36' cy='36' r='26'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3Cpath d='M36 4C41 16 41 24 36 36C31 24 31 16 36 4ZM36 68C41 56 41 48 36 36C31 48 31 56 36 68ZM4 36C16 41 24 41 36 36C24 31 16 31 4 36ZM68 36C56 41 48 41 36 36C48 31 56 31 68 36Z'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23b91c1c' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Tema 4: Emerald Sage (Hijau Segar) */
-[data-theme="emerald"] {
+/* =========================================
+   TEMPLATE BUDAYA 3: ADAT MINANG (SONGKET MARUN)
+   ========================================= */
+[data-template="minang"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #fff1f2 0%, #ffe4e6 48%, #fef3c7 100%);
+  --text-main: #331017;
+  --text-muted: #6e3541;
+  --accent-primary: #9f1239;
+  --accent-dark: #700b26;
+  --accent-rgb: 159, 18, 57;
+  --gold-foil: #ca8a04;
+  --blob-1: radial-gradient(circle, rgba(244, 63, 94, 0.35) 0%, rgba(234, 179, 8, 0.2) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(252, 211, 77, 0.5) 0%, rgba(190, 18, 60, 0.18) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.65) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(234, 179, 8, 0.38) 0%, transparent 70%);
+  --glass-tint: rgba(255, 248, 249, 0.72);
+  --glass-tint-low: rgba(255, 236, 240, 0.44);
+  --glass-border-top: rgba(234, 179, 8, 0.65);
+  --glass-border-bottom: rgba(159, 18, 57, 0.26);
+  --surface-sub: rgba(255, 246, 248, 0.72);
+  --pill-bg: rgba(255, 247, 248, 0.85);
+  --dock-bg: rgba(255, 249, 250, 0.9);
+  --input-bg: rgba(255, 250, 251, 0.78);
+  --pattern-opacity: 0.08;
+  /* Motif Songket & Pucuk Rebung */
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239f1239' stroke-width='1'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z'/%3E%3Cpath d='M28 10L46 28L28 46L10 28Z' stroke='%23ca8a04'/%3E%3Cpath d='M28 18L38 28L28 38L18 28Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TEMPLATE BUDAYA 4: ADAT SUNDA (MEGA MENDUNG)
+   ========================================= */
+[data-template="sunda"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #ecfdf5 0%, #ccfbf1 48%, #e0f2fe 100%);
+  --text-main: #112a27;
+  --text-muted: #3b5f5a;
+  --accent-primary: #0f766e;
+  --accent-dark: #115e59;
+  --accent-rgb: 15, 118, 110;
+  --gold-foil: #b45309;
+  --blob-1: radial-gradient(circle, rgba(94, 234, 212, 0.55) 0%, rgba(14, 116, 144, 0.2) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.6) 0%, rgba(217, 119, 6, 0.16) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.65) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(45, 212, 191, 0.42) 0%, transparent 70%);
+  --glass-tint: rgba(245, 255, 253, 0.72);
+  --glass-tint-low: rgba(230, 252, 248, 0.44);
+  --glass-border-top: rgba(255, 255, 255, 0.94);
+  --glass-border-bottom: rgba(15, 118, 110, 0.24);
+  --surface-sub: rgba(244, 255, 252, 0.72);
+  --pill-bg: rgba(246, 255, 253, 0.85);
+  --dock-bg: rgba(248, 255, 254, 0.9);
+  --input-bg: rgba(248, 255, 254, 0.78);
+  --pattern-opacity: 0.075;
+  /* Motif Mega Mendung */
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='80' height='48' viewBox='0 0 80 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='1.1'%3E%3Cpath d='M0 24C10 10 22 10 30 24C38 38 50 38 60 24C68 10 74 10 80 24'/%3E%3Cpath d='M0 34C10 20 22 20 30 34C38 48 50 48 60 34C68 20 74 20 80 34' stroke-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TEMPLATE BUDAYA 5: ADAT BUGIS / NUSANTARA
+   ========================================= */
+[data-template="nusantara"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #eff6ff 0%, #dbeafe 48%, #ede9fe 100%);
+  --text-main: #17213b;
+  --text-muted: #455375;
+  --accent-primary: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-rgb: 29, 78, 216;
+  --gold-foil: #d97706;
+  --blob-1: radial-gradient(circle, rgba(147, 197, 253, 0.65) 0%, rgba(167, 139, 250, 0.25) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 224, 71, 0.35) 0%, rgba(59, 130, 246, 0.22) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(199, 210, 254, 0.65) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, transparent 70%);
+  --glass-tint: rgba(246, 250, 255, 0.72);
+  --glass-tint-low: rgba(235, 243, 255, 0.44);
+  --glass-border-top: rgba(234, 179, 8, 0.55);
+  --glass-border-bottom: rgba(29, 78, 216, 0.24);
+  --surface-sub: rgba(245, 249, 255, 0.72);
+  --pill-bg: rgba(247, 250, 255, 0.85);
+  --dock-bg: rgba(248, 251, 255, 0.9);
+  --input-bg: rgba(248, 251, 255, 0.78);
+  --pattern-opacity: 0.075;
+  /* Motif Tenun Nusantara */
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-width='1'%3E%3Cpath d='M30 0L45 15L30 30L15 15Z'/%3E%3Cpath d='M30 30L45 45L30 60L15 45Z'/%3E%3Cpath d='M0 30L15 15L30 30L15 45Z' stroke='%23d97706'/%3E%3Cpath d='M30 30L45 15L60 30L45 45Z' stroke='%23d97706'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TEMPLATE MODERN 2: MIDNIGHT ROYAL GOLD (DARK LUXURY)
+   ========================================= */
+[data-template="midnight"] {
+  --bg-gradient: radial-gradient(circle at 18% 15%, #1e1b2e 0%, #12101d 52%, #0b0a12 100%);
+  --text-main: #f8f3e6;
+  --text-muted: #c7bda8;
+  --accent-primary: #eab308;
+  --accent-dark: #ca8a04;
+  --accent-rgb: 234, 179, 8;
+  --gold-foil: #facc15;
+  --blob-1: radial-gradient(circle, rgba(234, 179, 8, 0.26) 0%, rgba(126, 34, 206, 0.14) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(202, 138, 4, 0.16) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
+  --glass-tint: rgba(28, 24, 42, 0.72);
+  --glass-tint-low: rgba(18, 16, 28, 0.55);
+  --glass-border-top: rgba(250, 204, 21, 0.45);
+  --glass-border-bottom: rgba(250, 204, 21, 0.16);
+  --surface-sub: rgba(34, 30, 50, 0.72);
+  --pill-bg: rgba(38, 33, 56, 0.85);
+  --dock-bg: rgba(24, 21, 36, 0.9);
+  --input-bg: rgba(36, 32, 52, 0.82);
+  --pattern-opacity: 0.08;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23eab308' stroke-width='0.9'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TEMPLATE MODERN 3: MODERN EMERALD BOTANICAL
+   ========================================= */
+[data-template="emerald"] {
   --bg-gradient: radial-gradient(circle at 15% 15%, #ecfdf5 0%, #d1fae5 48%, #e0f2fe 100%);
   --text-main: #142c24;
   --text-muted: #426358;
   --accent-primary: #059669;
   --accent-dark: #047857;
   --accent-rgb: 5, 150, 105;
+  --gold-foil: #b45309;
   --blob-1: radial-gradient(circle, rgba(110, 231, 183, 0.85) 0%, rgba(94, 234, 212, 0.45) 45%, transparent 72%);
   --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.85) 0%, rgba(125, 211, 252, 0.45) 45%, transparent 72%);
   --blob-3: radial-gradient(circle, rgba(153, 246, 228, 0.85) 0%, rgba(187, 247, 208, 0.45) 45%, transparent 72%);
   --blob-4: radial-gradient(circle, rgba(52, 211, 153, 0.8) 0%, rgba(186, 230, 253, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(246, 255, 251, 0.64);
-}
-
-/* Tema 5: Champagne Gold (Emas Hangat) */
-[data-theme="gold"] {
-  --bg-gradient: radial-gradient(circle at 15% 15%, #fefce8 0%, #fef3c7 48%, #ffedd5 100%);
-  --text-main: #2e2315;
-  --text-muted: #69563d;
-  --accent-primary: #b45309;
-  --accent-dark: #92400e;
-  --accent-rgb: 180, 83, 9;
-  --blob-1: radial-gradient(circle, rgba(252, 211, 77, 0.85) 0%, rgba(253, 186, 116, 0.45) 45%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(253, 230, 138, 0.85) 0%, rgba(252, 165, 165, 0.45) 45%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(254, 240, 138, 0.45) 45%, transparent 72%);
-  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.8) 0%, rgba(251, 207, 232, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(255, 252, 245, 0.66);
+  --glass-tint: rgba(246, 255, 251, 0.68);
+  --glass-tint-low: rgba(235, 252, 245, 0.36);
+  --glass-border-top: rgba(255, 255, 255, 0.94);
+  --glass-border-bottom: rgba(5, 150, 105, 0.22);
+  --surface-sub: rgba(245, 255, 250, 0.68);
+  --pill-bg: rgba(246, 255, 251, 0.8);
+  --dock-bg: rgba(248, 255, 252, 0.88);
+  --input-bg: rgba(248, 255, 252, 0.75);
+  --pattern-opacity: 0.055;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-width='1'%3E%3Cpath d='M30 5C38 18 38 32 30 55C22 32 22 18 30 5Z'/%3E%3Cpath d='M5 30C18 22 32 22 55 30C32 38 18 38 5 30Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * {
@@ -105,6 +248,11 @@ h1, h2, h3, .font-serif {
   letter-spacing: 0.3px;
 }
 
+.muted-text {
+  color: var(--text-muted) !important;
+  transition: color 0.45s ease;
+}
+
 /* Tipografi Kaligrafi Manis untuk Nama Mempelai */
 .couple-name {
   font-family: 'Great Vibes', 'Alex Brush', 'Cormorant Garamond', cursive;
@@ -112,10 +260,10 @@ h1, h2, h3, .font-serif {
   letter-spacing: 1px;
   line-height: 1.25;
   padding: 0.1em 0.15em;
-  background: linear-gradient(135deg, var(--text-main) 15%, var(--accent-dark) 65%, var(--accent-primary) 100%);
+  background: linear-gradient(135deg, var(--text-main) 10%, var(--accent-primary) 55%, var(--gold-foil) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 12px rgba(var(--accent-rgb), 0.18));
+  filter: drop-shadow(0 3px 12px rgba(var(--accent-rgb), 0.22));
   transition: filter 0.45s ease;
 }
 
@@ -140,16 +288,16 @@ h1, h2, h3, .font-serif {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--accent-primary);
-  opacity: 0.85;
+  color: var(--gold-foil);
+  opacity: 0.9;
 }
 
 .ornament-divider::before,
 .ornament-divider::after {
   content: "";
-  width: 38px;
+  width: 44px;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-foil), transparent);
 }
 
 .accent-text {
@@ -158,68 +306,88 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   FLOATING LIQUID THEME SWITCHER (BUKA-TUTUP DI HP)
+   ORNAMEN SUDUT FILIGREE MEWAH PADA KARTU
    ========================================= */
-.theme-switcher-pill {
+.corner-ornament {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.55;
+  background-color: var(--gold-foil);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2h28c-8 4-12 8-14 14C14 10 10 6 2 2zm0 0v28c4-8 8-12 14-14-6-2-10-6-14-14zm16 16c4 0 8 4 8 8-4 0-8-4-8-8z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2h28c-8 4-12 8-14 14C14 10 10 6 2 2zm0 0v28c4-8 8-12 14-14-6-2-10-6-14-14zm16 16c4 0 8 4 8 8-4 0-8-4-8-8z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.45s ease, opacity 0.45s ease;
+}
+
+.corner-ornament.top-left { top: 12px; left: 12px; }
+.corner-ornament.top-right { top: 12px; right: 12px; transform: scaleX(-1); }
+.corner-ornament.bottom-left { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.corner-ornament.bottom-right { bottom: 12px; right: 12px; transform: scale(-1); }
+
+/* =========================================
+   FLOATING TRIGGER CUSTOMIZER TEMA & BUDAYA
+   ========================================= */
+.theme-customizer-trigger {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   z-index: 1055;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.7rem;
-  background: rgba(255, 255, 255, 0.82);
+  padding: 0.48rem 0.85rem;
+  color: var(--text-main);
+  background: var(--pill-bg);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--glass-border-top);
   border-radius: 999px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
   transform: translateZ(0);
   backface-visibility: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease;
 }
 
-.theme-orbs-list {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+.theme-customizer-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.24);
 }
 
-.theme-orb {
-  width: 24px;
-  height: 24px;
+/* Pilihan Kartu di Modal Theme Studio */
+.template-choice-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: 16px;
+  background: var(--surface-sub);
+  color: var(--text-main);
+  border: 1.5px solid var(--glass-border-bottom);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.template-choice-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.template-choice-card.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.25), 0 8px 20px rgba(var(--accent-rgb), 0.16);
+}
+
+.swatch-dot {
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-  padding: 0;
-}
-
-.theme-orb:hover {
-  transform: scale(1.15);
-}
-
-.theme-orb.active {
-  transform: scale(1.24);
-  box-shadow: 0 0 0 2.5px var(--accent-primary), 0 6px 14px rgba(0, 0, 0, 0.2);
-}
-
-@media (max-width: 768px) {
-  .theme-switcher-pill {
-    top: 12px;
-    right: 12px;
-    padding: 0.4rem 0.5rem;
-  }
-
-  .theme-switcher-pill:not(.expanded) .theme-orbs-list {
-    display: none;
-  }
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 /* =========================================
-   LIQUID BACKGROUND BLOBS (ANTI-FLICKER GPU)
+   LIQUID & CULTURAL BACKGROUND CANVAS
    ========================================= */
 .liquid-canvas {
   position: fixed;
@@ -233,6 +401,15 @@ h1, h2, h3, .font-serif {
   pointer-events: none;
   transform: translateZ(0);
   transition: background 0.6s ease;
+}
+
+.cultural-pattern-layer {
+  position: absolute;
+  inset: 0;
+  background-image: var(--pattern-svg);
+  background-repeat: repeat;
+  opacity: var(--pattern-opacity);
+  transition: opacity 0.6s ease;
 }
 
 .liquid-blob {
@@ -288,7 +465,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   LIQUID GLASS CARD (STABIL DI MOBILE)
+   LIQUID GLASS CARD (STABIL DI MOBILE & DARK MODE)
    ========================================= */
 .liquid-glass {
   position: relative;
@@ -302,9 +479,8 @@ h1, h2, h3, .font-serif {
   border-right: 1px solid var(--glass-border-bottom);
   border-bottom: 1px solid var(--glass-border-bottom);
   box-shadow:
-    0 18px 40px rgba(var(--accent-rgb), 0.13),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -8px 20px rgba(255, 255, 255, 0.22);
+    0 18px 40px rgba(var(--accent-rgb), 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
   overflow: hidden;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -318,7 +494,7 @@ h1, h2, h3, .font-serif {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 70%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -327,15 +503,15 @@ h1, h2, h3, .font-serif {
   .liquid-glass::before {
     background: radial-gradient(
       450px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-      rgba(255, 255, 255, 0.6),
+      rgba(255, 255, 255, 0.32),
       transparent 62%
     );
   }
 
   .liquid-glass:hover {
     box-shadow:
-      0 26px 55px rgba(var(--accent-rgb), 0.2),
-      inset 0 1.5px 2px rgba(255, 255, 255, 1);
+      0 26px 55px rgba(var(--accent-rgb), 0.22),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.5);
   }
 }
 
@@ -356,14 +532,21 @@ h1, h2, h3, .font-serif {
 }
 
 .liquid-pill {
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--pill-bg);
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1.2px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  border: 1.2px solid var(--glass-border-top);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12);
   border-radius: 999px;
   transform: translateZ(0);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.45s ease;
+}
+
+.guest-invite-box,
+.wish-card-item {
+  background: var(--surface-sub);
+  border: 1px solid var(--glass-border-top);
+  transition: background 0.45s ease, border-color 0.45s ease;
 }
 
 /* =========================================
@@ -374,12 +557,17 @@ h1, h2, h3, .font-serif {
   overflow: hidden;
   background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-dark) 100%);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   padding: 0.72rem 1.8rem;
   font-weight: 500;
-  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.35);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.45s ease;
+}
+
+[data-template="midnight"] .btn-liquid-primary {
+  color: #161224;
+  font-weight: 600;
 }
 
 .btn-liquid-primary::after {
@@ -389,7 +577,7 @@ h1, h2, h3, .font-serif {
   left: -75%;
   width: 50%;
   height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transform: rotate(25deg);
   animation: btnShimmer 4.5s ease-in-out infinite;
   pointer-events: none;
@@ -406,14 +594,18 @@ h1, h2, h3, .font-serif {
   box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.42);
 }
 
+[data-template="midnight"] .btn-liquid-primary:hover {
+  color: #161224;
+}
+
 .btn-liquid-primary:active {
   transform: scale(0.97);
 }
 
 .btn-liquid-glass {
-  background: rgba(255, 255, 255, 0.58);
+  background: var(--surface-sub);
   color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--glass-border-top);
   border-radius: 999px;
   padding: 0.55rem 1.35rem;
   font-weight: 500;
@@ -421,24 +613,29 @@ h1, h2, h3, .font-serif {
 }
 
 .btn-liquid-glass:hover, .btn-liquid-glass.active {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--pill-bg);
   color: var(--accent-primary);
+  border-color: var(--accent-primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.16);
+  box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.18);
 }
 
 .form-control-glass, .form-select-glass {
-  background: rgba(255, 255, 255, 0.62) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: var(--input-bg) !important;
+  border: 1px solid var(--glass-border-top) !important;
   border-radius: 16px !important;
   color: var(--text-main) !important;
   padding: 0.75rem 1rem;
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
+.form-control-glass::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
 .form-control-glass:focus, .form-select-glass:focus {
-  background: rgba(255, 255, 255, 0.9) !important;
-  box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.22) !important;
+  box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.24) !important;
 }
 
 /* =========================================
@@ -520,10 +717,10 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
 
 @keyframes avatarAura {
   0%, 100% {
-    box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.22), 0 0 0 0 rgba(var(--accent-rgb), 0.22);
+    box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.24), 0 0 0 0 rgba(var(--accent-rgb), 0.22);
   }
   50% {
-    box-shadow: 0 16px 34px rgba(var(--accent-rgb), 0.3), 0 0 0 8px rgba(var(--accent-rgb), 0);
+    box-shadow: 0 16px 34px rgba(var(--accent-rgb), 0.32), 0 0 0 8px rgba(var(--accent-rgb), 0);
   }
 }
 
@@ -532,7 +729,7 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   height: 150px;
   border-radius: 50%;
   padding: 6px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.3));
+  background: linear-gradient(135deg, var(--gold-foil), rgba(255, 255, 255, 0.45));
   animation: avatarAura 3.8s ease-in-out infinite;
   margin: 0 auto 1.25rem;
 }
@@ -564,7 +761,7 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   top: 8px;
   bottom: 8px;
   width: 2.5px;
-  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.3));
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), var(--gold-foil), rgba(var(--accent-rgb), 0.3));
   border-radius: 2px;
 }
 
@@ -579,9 +776,9 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pill-bg);
   border: 2px solid var(--accent-primary);
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -607,9 +804,9 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
 .map-glass-frame {
   border-radius: 22px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--glass-border-top);
   box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.12);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--surface-sub);
 }
 
 .map-glass-frame iframe {
@@ -625,8 +822,8 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   overflow: hidden;
   position: relative;
   cursor: pointer;
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.1);
+  border: 1.5px solid var(--glass-border-top);
+  box-shadow: 0 10px 25px rgba(var(--accent-rgb), 0.12);
 }
 
 .gallery-item img {
@@ -648,11 +845,11 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   min-width: 74px;
   padding: 0.85rem 0.5rem;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1.2px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
+  background: var(--surface-sub);
+  border: 1.2px solid var(--glass-border-top);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12);
   transform: translateZ(0);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.45s ease;
 }
 
 .countdown-box:hover {
@@ -670,15 +867,15 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
 }
 
 .gift-subcard {
-  background: rgba(255, 255, 255, 0.6);
-  border: 1.2px solid rgba(255, 255, 255, 0.9);
+  background: var(--surface-sub);
+  border: 1.2px solid var(--glass-border-top);
   border-radius: 22px;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.45s ease;
 }
 
 .gift-subcard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.14);
+  box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.16);
 }
 
 /* =========================================
@@ -695,16 +892,25 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
   align-items: center;
   justify-content: center;
   gap: clamp(2px, 0.8vw, 6px);
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--dock-bg);
   backdrop-filter: blur(18px) saturate(170%);
   -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--glass-border-top);
   border-radius: 999px;
-  box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
+  box-shadow: 0 14px 34px rgba(var(--accent-rgb), 0.2);
   width: max-content;
   max-width: calc(100vw - 20px);
   backface-visibility: hidden;
   animation: dockSlideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: background 0.45s ease;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: currentColor;
+  opacity: 0.16;
+  margin: 0 2px;
 }
 
 @keyframes dockSlideUp {
@@ -749,10 +955,10 @@ a[href*="netlify.com"][style*="fixed"] {
 }
 
 .dock-link:hover, .dock-link.active {
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--pill-bg);
   color: var(--accent-primary);
   transform: translateY(-3px) scale(1.06);
-  box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22);
+  box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.24);
 }
 
 @keyframes spinDisc {
@@ -763,7 +969,7 @@ a[href*="netlify.com"][style*="fixed"] {
 .music-spinning {
   animation: spinDisc 3.5s linear infinite;
   color: var(--accent-primary) !important;
-  background: rgba(255, 255, 255, 0.95) !important;
+  background: var(--pill-bg) !important;
 }
 
 /* =========================================
