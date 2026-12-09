@@ -75,7 +75,7 @@
         Alat Bantu Sebar Undangan
       </span>
       <h1 class="display-5 fw-bold mb-1">Generator Link Nama Tamu</h1>
-      <p class="text-muted small mb-0">Buat tautan undangan khusus per tamu beserta pilihan template budaya atau modern</p>
+      <p class="text-muted small mb-0">Template yang Anda pilih otomatis terkunci dan tidak dapat diubah oleh penerima</p>
     </div>
 
     <div class="row g-4">
@@ -88,9 +88,9 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label small fw-semibold">2. Template Budaya &amp; Modern</label>
+            <label class="form-label small fw-semibold">2. Template Budaya &amp; Modern (Terkunci untuk Tamu)</label>
             <select id="templateSelect" class="form-select form-select-glass">
-              <option value="">Modern Blush (Default)</option>
+              <option value="default">Modern Blush (Default)</option>
               <option value="jawa">Adat Jawa (Kraton Sogan &amp; Batik Kawung)</option>
               <option value="bali">Adat Bali (Prada Agung &amp; Ukiran Patra)</option>
               <option value="minang">Adat Minang (Songket Marun &amp; Emas)</option>
@@ -158,7 +158,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
   </div>
 
   <script>
-    const STORAGE_KEY = 'wedding_link_generator_v2';
+    const STORAGE_KEY = 'wedding_link_generator_v3';
     const baseUrlInput = document.getElementById('baseUrlInput');
     const templateSelect = document.getElementById('templateSelect');
     const guestNamesInput = document.getElementById('guestNamesInput');
@@ -194,7 +194,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       try {
         const data = JSON.parse(raw);
         if (data.baseUrl) baseUrlInput.value = data.baseUrl;
-        if (data.templateKey !== undefined) templateSelect.value = data.templateKey;
+        if (data.templateKey) templateSelect.value = data.templateKey;
         if (data.guests) guestNamesInput.value = data.guests;
         if (data.template) waTemplateInput.value = data.template;
         if (data.sentMap) sentMap = data.sentMap;
@@ -208,9 +208,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       }
       const urlObj = new URL(cleanBase);
       urlObj.searchParams.set('to', guestName);
-      if (templateKey) {
-        urlObj.searchParams.set('template', templateKey);
-      }
+      urlObj.searchParams.set('template', templateKey || 'default');
       // Ubah titik di ujung gelar (seperti S.T.) menjadi %2E agar tidak terpotong oleh WhatsApp
       return urlObj.toString().replace(/\.+(?=(&|$))/g, (m) => '%2E'.repeat(m.length));
     }
@@ -240,7 +238,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
 
       let baseUrlValid = true;
       try {
-        buildGuestUrl(baseUrlInput.value, 'Tes', '');
+        buildGuestUrl(baseUrlInput.value, 'Tes', 'default');
       } catch (e) {
         baseUrlValid = false;
       }

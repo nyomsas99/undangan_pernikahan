@@ -1,6 +1,11 @@
-// 1. Parameter URL (?to=Nama+Tamu & ?template=jawa/bali/minang/sunda/nusantara/midnight/emerald)
+// 1. Parameter URL (?to=Nama+Tamu & ?template=jawa/bali/minang/sunda/nusantara/midnight/emerald/default)
 const urlParams = new URLSearchParams(window.location.search);
 const guestParam = urlParams.get('to');
+const templateParam = urlParams.get('template') || urlParams.get('theme');
+
+// Kunci template otomatis jika tautan memiliki parameter tamu (?to=), ?template=, atau ?lock=1
+const isTemplateLocked = Boolean(templateParam || guestParam || urlParams.get('lock') === '1');
+
 if (guestParam) {
   document.getElementById('guestNameDisplay').textContent = guestParam;
   document.getElementById('senderName').value = guestParam;
@@ -62,8 +67,10 @@ const templateCards = document.querySelectorAll('.template-choice-card');
 const activeThemeLabel = document.getElementById('activeThemeLabel');
 const openingGreetingEl = document.getElementById('culturalOpeningGreeting');
 const closingGreetingEl = document.getElementById('culturalClosingGreeting');
+const openThemeStudioBtn = document.getElementById('openThemeStudioBtn');
+const themeStudioModal = document.getElementById('themeStudioModal');
 
-function applyWeddingTemplate(templateKey) {
+function applyWeddingTemplate(templateKey, persistToStorage = true) {
   const key = TEMPLATE_CONFIG[templateKey] ? templateKey : 'default';
   const cfg = TEMPLATE_CONFIG[key];
 
@@ -99,26 +106,33 @@ function applyWeddingTemplate(templateKey) {
     card.classList.toggle('active', card.getAttribute('data-template') === key);
   });
 
-  localStorage.setItem('wedding_luxury_template', key);
+  if (persistToStorage && !isTemplateLocked) {
+    localStorage.setItem('wedding_luxury_template', key);
+  }
 }
 
-const initialTemplate =
-  urlParams.get('template') ||
-  urlParams.get('theme') ||
-  localStorage.getItem('wedding_luxury_template') ||
-  'default';
+if (isTemplateLocked) {
+  // Terapkan template pilihan pengundang secara permanen & hapus kontrol ubah tema
+  const lockedKey = templateParam || 'default';
+  applyWeddingTemplate(lockedKey, false);
 
-applyWeddingTemplate(initialTemplate);
+  if (openThemeStudioBtn) openThemeStudioBtn.remove();
+  if (themeStudioModal) themeStudioModal.remove();
+} else {
+  // Mode preview untuk pemilik acara (akses langsung tanpa parameter tamu)
+  const previewTemplate = localStorage.getItem('wedding_luxury_template') || 'default';
+  applyWeddingTemplate(previewTemplate, true);
 
-templateCards.forEach((card) => {
-  card.addEventListener('click', () => {
-    const selected = card.getAttribute('data-template');
-    applyWeddingTemplate(selected);
-    if (!document.body.classList.contains('locked')) {
-      launchFlowerPetals(24);
-    }
+  templateCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const selected = card.getAttribute('data-template');
+      applyWeddingTemplate(selected, true);
+      if (!document.body.classList.contains('locked')) {
+        launchFlowerPetals(24);
+      }
+    });
   });
-});
+}
 
 // 3. Efek Kilau Specular + Kemiringan 3D (Khusus Perangkat Bermouse, Bebas Flicker di HP)
 const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -494,7 +508,7 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// 12. Sembunyikan otomatis badge bawaan Netlify yang menutupi navbar
+// 12. Sembunyikan otomatis badge bawaan yang menutupi navbar
 function hideInjectedBadge() {
   const allowedFixed = ['openThemeStudioBtn', 'coverOverlay', 'galleryModal', 'petalContainer', 'themeStudioModal'];
   document.querySelectorAll('body > *').forEach((el) => {

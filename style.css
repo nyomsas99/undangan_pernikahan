@@ -9,24 +9,27 @@
   --accent-dark: #743d67;
   --accent-rgb: 157, 92, 140;
   --gold-foil: #c59b5f;
-  --blob-1: radial-gradient(circle, rgba(246, 184, 208, 0.85) 0%, rgba(216, 180, 254, 0.45) 45%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(254, 215, 170, 0.85) 0%, rgba(249, 168, 212, 0.45) 45%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.85) 0%, rgba(233, 213, 255, 0.45) 45%, transparent 72%);
-  --blob-4: radial-gradient(circle, rgba(251, 207, 232, 0.8) 0%, rgba(196, 181, 253, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(255, 255, 255, 0.66);
-  --glass-tint-low: rgba(255, 255, 255, 0.34);
+  --blob-1: radial-gradient(circle, rgba(246, 184, 208, 0.72) 0%, rgba(216, 180, 254, 0.38) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(254, 215, 170, 0.72) 0%, rgba(249, 168, 212, 0.38) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.72) 0%, rgba(233, 213, 255, 0.38) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(251, 207, 232, 0.68) 0%, rgba(196, 181, 253, 0.34) 45%, transparent 72%);
+  --glass-tint: rgba(255, 255, 255, 0.62);
+  --glass-tint-low: rgba(255, 255, 255, 0.30);
   --glass-border-top: rgba(255, 255, 255, 0.94);
   --glass-border-bottom: rgba(255, 255, 255, 0.38);
   --surface-sub: rgba(255, 255, 255, 0.64);
-  --pill-bg: rgba(255, 255, 255, 0.74);
+  --pill-bg: rgba(255, 255, 255, 0.76);
   --dock-bg: rgba(255, 255, 255, 0.86);
   --input-bg: rgba(255, 255, 255, 0.68);
   --pattern-opacity: 0.05;
+  --art-opacity: 0.24;
   --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239d5c8c' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Modern Floral Arch & Kristal */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239d5c8c' stroke-width='2.2'%3E%3Cpath d='M160 960V440C160 220 310 90 500 90C690 90 840 220 840 440V960'/%3E%3Cpath d='M195 960V450C195 250 330 125 500 125C670 125 805 250 805 450V960' stroke='%23c59b5f' stroke-dasharray='8 6'/%3E%3Ccircle cx='500' cy='108' r='26' fill='%23f472b6' fill-opacity='0.28'/%3E%3Ccircle cx='300' cy='180' r='22' fill='%23c084fc' fill-opacity='0.25'/%3E%3Ccircle cx='700' cy='180' r='22' fill='%23c084fc' fill-opacity='0.25'/%3E%3Cpath d='M250 220C210 190 210 140 260 140C290 140 300 180 250 220ZM750 220C790 190 790 140 740 140C710 140 700 180 750 220Z' fill='%239d5c8c' fill-opacity='0.2'/%3E%3Cpath d='M120 860C180 790 250 820 290 920M880 860C820 790 750 820 710 920' stroke='%23c59b5f' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 1: ADAT JAWA (KRATON SOGAN)
+   TEMPLATE BUDAYA 1: ADAT JAWA (GUNUNGAN WAYANG & JOGLO)
    ========================================= */
 [data-template="jawa"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fbf3e4 0%, #f1dfc4 50%, #e5cca8 100%);
@@ -36,25 +39,27 @@
   --accent-dark: #6b3b08;
   --accent-rgb: 154, 91, 19;
   --gold-foil: #b7791f;
-  --blob-1: radial-gradient(circle, rgba(217, 155, 78, 0.45) 0%, rgba(180, 115, 45, 0.2) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(245, 208, 148, 0.55) 0%, rgba(161, 98, 7, 0.18) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(253, 230, 180, 0.65) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(196, 140, 68, 0.4) 0%, transparent 70%);
-  --glass-tint: rgba(255, 250, 240, 0.72);
-  --glass-tint-low: rgba(252, 241, 222, 0.44);
-  --glass-border-top: rgba(217, 168, 92, 0.65);
-  --glass-border-bottom: rgba(180, 125, 52, 0.28);
-  --surface-sub: rgba(255, 248, 235, 0.72);
+  --blob-1: radial-gradient(circle, rgba(217, 155, 78, 0.42) 0%, rgba(180, 115, 45, 0.18) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(245, 208, 148, 0.5) 0%, rgba(161, 98, 7, 0.16) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(253, 230, 180, 0.55) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(196, 140, 68, 0.35) 0%, transparent 70%);
+  --glass-tint: rgba(255, 250, 240, 0.66);
+  --glass-tint-low: rgba(252, 241, 222, 0.38);
+  --glass-border-top: rgba(217, 168, 92, 0.72);
+  --glass-border-bottom: rgba(180, 125, 52, 0.3);
+  --surface-sub: rgba(255, 248, 235, 0.68);
   --pill-bg: rgba(255, 248, 234, 0.84);
   --dock-bg: rgba(255, 249, 238, 0.9);
-  --input-bg: rgba(255, 251, 242, 0.78);
-  --pattern-opacity: 0.085;
-  /* Motif Batik Kawung */
+  --input-bg: rgba(255, 251, 242, 0.76);
+  --pattern-opacity: 0.08;
+  --art-opacity: 0.26;
   --pattern-svg: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23854d0e' stroke-width='1.1'%3E%3Cellipse cx='32' cy='16' rx='9' ry='16'/%3E%3Cellipse cx='32' cy='48' rx='9' ry='16'/%3E%3Cellipse cx='16' cy='32' rx='16' ry='9'/%3E%3Cellipse cx='48' cy='32' rx='16' ry='9'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23854d0e' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Gunungan Wayang Kulit (Kayon) & Atap Joglo */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2378350f' stroke-width='2.5'%3E%3Cpath d='M60 150C240 150 380 95 500 45C620 95 760 150 940 150' stroke='%23b7791f' stroke-width='3'/%3E%3Cpath d='M140 185C280 185 400 135 500 90C600 135 720 185 860 185' stroke-opacity='0.7'/%3E%3Cpath d='M500 165C630 310 730 470 710 660C695 770 640 845 585 885H415C360 845 305 770 290 660C270 470 370 310 500 165Z' fill='%23b7791f' fill-opacity='0.14' stroke-width='3.2'/%3E%3Cpath d='M500 215C605 340 685 480 668 650C655 745 610 810 562 848H438C390 810 345 745 332 650C315 480 395 340 500 215Z' stroke='%23b7791f'/%3E%3Cpath d='M500 848V300M500 660C430 620 390 560 375 490M500 660C570 620 610 560 625 490M500 540C445 505 415 455 405 395M500 540C555 505 585 455 595 395M500 430C465 400 445 365 440 325M500 430C535 400 555 365 560 325' stroke-width='2.6'/%3E%3Crect x='430' y='740' width='140' height='108' fill='%2378350f' fill-opacity='0.18'/%3E%3Cpath d='M415 740L500 685L585 740' fill='%23b7791f' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 2: ADAT BALI (PRADA AGUNG)
+   TEMPLATE BUDAYA 2: ADAT BALI (BARONG KET, CANDI BENTAR & PENJOR)
    ========================================= */
 [data-template="bali"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fff7ed 0%, #ffedd5 48%, #fee2e2 100%);
@@ -64,25 +69,27 @@
   --accent-dark: #7f1d1d;
   --accent-rgb: 185, 28, 28;
   --gold-foil: #d97706;
-  --blob-1: radial-gradient(circle, rgba(251, 191, 36, 0.5) 0%, rgba(220, 38, 38, 0.2) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.55) 0%, rgba(217, 119, 6, 0.22) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.6) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.42) 0%, transparent 70%);
-  --glass-tint: rgba(255, 251, 245, 0.72);
-  --glass-tint-low: rgba(255, 241, 224, 0.44);
-  --glass-border-top: rgba(234, 179, 8, 0.68);
-  --glass-border-bottom: rgba(185, 28, 28, 0.25);
-  --surface-sub: rgba(255, 249, 240, 0.72);
+  --blob-1: radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, rgba(220, 38, 38, 0.18) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 186, 116, 0.48) 0%, rgba(217, 119, 6, 0.2) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 215, 170, 0.55) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.36) 0%, transparent 70%);
+  --glass-tint: rgba(255, 251, 245, 0.66);
+  --glass-tint-low: rgba(255, 241, 224, 0.38);
+  --glass-border-top: rgba(234, 179, 8, 0.72);
+  --glass-border-bottom: rgba(185, 28, 28, 0.28);
+  --surface-sub: rgba(255, 249, 240, 0.68);
   --pill-bg: rgba(255, 248, 235, 0.85);
   --dock-bg: rgba(255, 250, 242, 0.9);
-  --input-bg: rgba(255, 252, 245, 0.78);
-  --pattern-opacity: 0.085;
-  /* Motif Ukiran Patra & Mandala Bali */
-  --pattern-svg: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='1.1'%3E%3Ccircle cx='36' cy='36' r='26'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3Cpath d='M36 4C41 16 41 24 36 36C31 24 31 16 36 4ZM36 68C41 56 41 48 36 36C31 48 31 56 36 68ZM4 36C16 41 24 41 36 36C24 31 16 31 4 36ZM68 36C56 41 48 41 36 36C48 31 56 31 68 36Z'/%3E%3Ccircle cx='36' cy='36' r='4' fill='%23b91c1c' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+  --input-bg: rgba(255, 252, 245, 0.76);
+  --pattern-opacity: 0.08;
+  --art-opacity: 0.28;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='1.1'%3E%3Ccircle cx='36' cy='36' r='26'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3Cpath d='M36 4C41 16 41 24 36 36C31 24 31 16 36 4ZM36 68C41 56 41 48 36 36C31 48 31 56 36 68ZM4 36C16 41 24 41 36 36C24 31 16 31 4 36ZM68 36C56 41 48 41 36 36C48 31 56 31 68 36Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Barong Bali Bermahkota Emas + Candi Bentar + Penjor */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='2.4'%3E%3Cpath d='M40 940C40 420 90 130 240 90C295 75 335 125 315 180M960 940C960 420 910 130 760 90C705 75 665 125 685 180' stroke='%23d97706' stroke-width='3'/%3E%3Cpath d='M95 940V640H145V560H185V480H225V410L255 360V940H95ZM905 940V640H855V560H815V480H775V410L745 360V940H905Z' fill='%23991b1b' fill-opacity='0.14'/%3E%3Ccircle cx='500' cy='520' r='225' stroke='%23d97706' stroke-dasharray='10 6'/%3E%3Cpath d='M355 370L405 250L455 320L500 205L545 320L595 250L645 370Z' fill='%23d97706' fill-opacity='0.26' stroke='%23b91c1c' stroke-width='2.6'/%3E%3Crect x='345' y='370' width='310' height='36' rx='16' fill='%23b91c1c' fill-opacity='0.22'/%3E%3Cpath d='M330 430C285 450 280 520 330 545C305 585 335 655 405 665C435 725 565 725 595 665C665 655 695 585 670 545C720 520 715 450 670 430' fill='%23d97706' fill-opacity='0.15' stroke='%23b91c1c' stroke-width='2.8'/%3E%3Ccircle cx='435' cy='485' r='30' fill='%23fffbeb' fill-opacity='0.6' stroke='%23b91c1c' stroke-width='3'/%3E%3Ccircle cx='565' cy='485' r='30' fill='%23fffbeb' fill-opacity='0.6' stroke='%23b91c1c' stroke-width='3'/%3E%3Ccircle cx='435' cy='485' r='12' fill='%23b91c1c'/%3E%3Ccircle cx='565' cy='485' r='12' fill='%23b91c1c'/%3E%3Cpath d='M395 445C425 425 455 430 475 450M605 445C575 425 545 430 525 450' stroke='%23b91c1c' stroke-width='3.5'/%3E%3Cpath d='M415 585C455 560 545 560 585 585C565 635 435 635 415 585Z' fill='%23b91c1c' fill-opacity='0.28' stroke='%23b91c1c' stroke-width='2.5'/%3E%3Cpath d='M430 585L442 618L454 585M546 585L558 618L570 585' fill='%23fffbeb'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 3: ADAT MINANG (SONGKET MARUN)
+   TEMPLATE BUDAYA 3: ADAT MINANG (RUMAH GADANG & SUNTIANG)
    ========================================= */
 [data-template="minang"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fff1f2 0%, #ffe4e6 48%, #fef3c7 100%);
@@ -92,25 +99,27 @@
   --accent-dark: #700b26;
   --accent-rgb: 159, 18, 57;
   --gold-foil: #ca8a04;
-  --blob-1: radial-gradient(circle, rgba(244, 63, 94, 0.35) 0%, rgba(234, 179, 8, 0.2) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(252, 211, 77, 0.5) 0%, rgba(190, 18, 60, 0.18) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.65) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(234, 179, 8, 0.38) 0%, transparent 70%);
-  --glass-tint: rgba(255, 248, 249, 0.72);
-  --glass-tint-low: rgba(255, 236, 240, 0.44);
-  --glass-border-top: rgba(234, 179, 8, 0.65);
-  --glass-border-bottom: rgba(159, 18, 57, 0.26);
-  --surface-sub: rgba(255, 246, 248, 0.72);
+  --blob-1: radial-gradient(circle, rgba(244, 63, 94, 0.32) 0%, rgba(234, 179, 8, 0.18) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(252, 211, 77, 0.45) 0%, rgba(190, 18, 60, 0.16) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(254, 205, 211, 0.55) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(234, 179, 8, 0.34) 0%, transparent 70%);
+  --glass-tint: rgba(255, 248, 249, 0.66);
+  --glass-tint-low: rgba(255, 236, 240, 0.38);
+  --glass-border-top: rgba(234, 179, 8, 0.7);
+  --glass-border-bottom: rgba(159, 18, 57, 0.28);
+  --surface-sub: rgba(255, 246, 248, 0.68);
   --pill-bg: rgba(255, 247, 248, 0.85);
   --dock-bg: rgba(255, 249, 250, 0.9);
-  --input-bg: rgba(255, 250, 251, 0.78);
-  --pattern-opacity: 0.08;
-  /* Motif Songket & Pucuk Rebung */
-  --pattern-svg: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239f1239' stroke-width='1'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z'/%3E%3Cpath d='M28 10L46 28L28 46L10 28Z' stroke='%23ca8a04'/%3E%3Cpath d='M28 18L38 28L28 38L18 28Z'/%3E%3C/g%3E%3C/svg%3E");
+  --input-bg: rgba(255, 250, 251, 0.76);
+  --pattern-opacity: 0.075;
+  --art-opacity: 0.26;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239f1239' stroke-width='1'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z'/%3E%3Cpath d='M28 10L46 28L28 46L10 28Z' stroke='%23ca8a04'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Rumah Gadang Bagonjong & Mahkota Suntiang */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239f1239' stroke-width='2.5'%3E%3Cpath d='M270 300C270 165 370 90 500 90C630 90 730 165 730 300' stroke='%23ca8a04' stroke-width='3'/%3E%3Cpath d='M320 300C320 195 395 135 500 135C605 135 680 195 680 300' stroke='%239f1239'/%3E%3Cpath d='M500 55V135M410 75L435 148M590 75L565 148M335 120L375 180M665 120L625 180' stroke='%23ca8a04' stroke-width='2.8'/%3E%3Cpath d='M110 470C195 575 275 585 335 495C395 585 455 585 500 445C545 585 605 585 665 495C725 585 805 575 890 470C840 605 785 655 755 675H245C215 655 160 605 110 470Z' fill='%239f1239' fill-opacity='0.18' stroke-width='3'/%3E%3Cpath d='M235 675H765L805 815H195L235 675Z' fill='%23ca8a04' fill-opacity='0.16'/%3E%3Cpath d='M260 815V930M380 815V930M500 815V930M620 815V930M740 815V930' stroke='%239f1239' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 4: ADAT SUNDA (MEGA MENDUNG)
+   TEMPLATE BUDAYA 4: ADAT SUNDA (KUJANG & MEGA MENDUNG)
    ========================================= */
 [data-template="sunda"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #ecfdf5 0%, #ccfbf1 48%, #e0f2fe 100%);
@@ -120,25 +129,27 @@
   --accent-dark: #115e59;
   --accent-rgb: 15, 118, 110;
   --gold-foil: #b45309;
-  --blob-1: radial-gradient(circle, rgba(94, 234, 212, 0.55) 0%, rgba(14, 116, 144, 0.2) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.6) 0%, rgba(217, 119, 6, 0.16) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.65) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(45, 212, 191, 0.42) 0%, transparent 70%);
-  --glass-tint: rgba(245, 255, 253, 0.72);
-  --glass-tint-low: rgba(230, 252, 248, 0.44);
+  --blob-1: radial-gradient(circle, rgba(94, 234, 212, 0.48) 0%, rgba(14, 116, 144, 0.18) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.52) 0%, rgba(217, 119, 6, 0.15) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(186, 230, 253, 0.55) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(45, 212, 191, 0.36) 0%, transparent 70%);
+  --glass-tint: rgba(245, 255, 253, 0.66);
+  --glass-tint-low: rgba(230, 252, 248, 0.38);
   --glass-border-top: rgba(255, 255, 255, 0.94);
-  --glass-border-bottom: rgba(15, 118, 110, 0.24);
-  --surface-sub: rgba(244, 255, 252, 0.72);
+  --glass-border-bottom: rgba(15, 118, 110, 0.26);
+  --surface-sub: rgba(244, 255, 252, 0.68);
   --pill-bg: rgba(246, 255, 253, 0.85);
   --dock-bg: rgba(248, 255, 254, 0.9);
-  --input-bg: rgba(248, 255, 254, 0.78);
-  --pattern-opacity: 0.075;
-  /* Motif Mega Mendung */
-  --pattern-svg: url("data:image/svg+xml,%3Csvg width='80' height='48' viewBox='0 0 80 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='1.1'%3E%3Cpath d='M0 24C10 10 22 10 30 24C38 38 50 38 60 24C68 10 74 10 80 24'/%3E%3Cpath d='M0 34C10 20 22 20 30 34C38 48 50 48 60 34C68 20 74 20 80 34' stroke-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  --input-bg: rgba(248, 255, 254, 0.76);
+  --pattern-opacity: 0.07;
+  --art-opacity: 0.26;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='80' height='48' viewBox='0 0 80 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='1.1'%3E%3Cpath d='M0 24C10 10 22 10 30 24C38 38 50 38 60 24C68 10 74 10 80 24'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Pusaka Kujang, Awan Mega Mendung & Pegunungan Parahyangan */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='2.6'%3E%3Cpath d='M500 170C555 265 565 375 520 480C565 535 550 615 500 660C450 615 435 535 480 480C435 375 445 265 500 170Z' fill='%230f766e' fill-opacity='0.18' stroke-width='3'/%3E%3Crect x='486' y='660' width='28' height='110' rx='10' fill='%23b45309' fill-opacity='0.28' stroke='%23b45309'/%3E%3Ccircle cx='500' cy='350' r='8' fill='%23b45309'/%3E%3Ccircle cx='500' cy='400' r='8' fill='%23b45309'/%3E%3Ccircle cx='500' cy='450' r='8' fill='%23b45309'/%3E%3Cpath d='M80 260C140 205 225 205 275 260C315 220 375 225 405 270M920 260C860 205 775 205 725 260C685 220 625 225 595 270' stroke='%23b45309' stroke-width='2.5'/%3E%3Cpath d='M40 880L260 660L430 810L620 620L960 880' fill='%230f766e' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 5: ADAT BUGIS / NUSANTARA
+   TEMPLATE BUDAYA 5: ADAT BUGIS / NUSANTARA (KAPAL PINISI)
    ========================================= */
 [data-template="nusantara"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #eff6ff 0%, #dbeafe 48%, #ede9fe 100%);
@@ -148,25 +159,27 @@
   --accent-dark: #1e3a8a;
   --accent-rgb: 29, 78, 216;
   --gold-foil: #d97706;
-  --blob-1: radial-gradient(circle, rgba(147, 197, 253, 0.65) 0%, rgba(167, 139, 250, 0.25) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(253, 224, 71, 0.35) 0%, rgba(59, 130, 246, 0.22) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(199, 210, 254, 0.65) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, transparent 70%);
-  --glass-tint: rgba(246, 250, 255, 0.72);
-  --glass-tint-low: rgba(235, 243, 255, 0.44);
-  --glass-border-top: rgba(234, 179, 8, 0.55);
-  --glass-border-bottom: rgba(29, 78, 216, 0.24);
-  --surface-sub: rgba(245, 249, 255, 0.72);
+  --blob-1: radial-gradient(circle, rgba(147, 197, 253, 0.55) 0%, rgba(167, 139, 250, 0.22) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(253, 224, 71, 0.32) 0%, rgba(59, 130, 246, 0.2) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(199, 210, 254, 0.55) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(96, 165, 250, 0.38) 0%, transparent 70%);
+  --glass-tint: rgba(246, 250, 255, 0.66);
+  --glass-tint-low: rgba(235, 243, 255, 0.38);
+  --glass-border-top: rgba(234, 179, 8, 0.62);
+  --glass-border-bottom: rgba(29, 78, 216, 0.26);
+  --surface-sub: rgba(245, 249, 255, 0.68);
   --pill-bg: rgba(247, 250, 255, 0.85);
   --dock-bg: rgba(248, 251, 255, 0.9);
-  --input-bg: rgba(248, 251, 255, 0.78);
-  --pattern-opacity: 0.075;
-  /* Motif Tenun Nusantara */
-  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-width='1'%3E%3Cpath d='M30 0L45 15L30 30L15 15Z'/%3E%3Cpath d='M30 30L45 45L30 60L15 45Z'/%3E%3Cpath d='M0 30L15 15L30 30L15 45Z' stroke='%23d97706'/%3E%3Cpath d='M30 30L45 15L60 30L45 45Z' stroke='%23d97706'/%3E%3C/g%3E%3C/svg%3E");
+  --input-bg: rgba(248, 251, 255, 0.76);
+  --pattern-opacity: 0.07;
+  --art-opacity: 0.26;
+  --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-width='1'%3E%3Cpath d='M30 0L45 15L30 30L15 15Z'/%3E%3Cpath d='M30 30L45 45L30 60L15 45Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Kapal Pinisi & Bintang Kompas Nusantara */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-width='2.5'%3E%3Ccircle cx='500' cy='165' r='58' stroke='%23d97706' stroke-dasharray='6 4'/%3E%3Cpath d='M500 95L516 149L570 165L516 181L500 235L484 181L430 165L484 149Z' fill='%23d97706' fill-opacity='0.24' stroke='%23d97706'/%3E%3Cpath d='M435 280V710M585 320V710' stroke='%231e3a8a' stroke-width='3'/%3E%3Cpath d='M435 305L255 650H425Z' fill='%231d4ed8' fill-opacity='0.14'/%3E%3Cpath d='M445 315L575 495L445 650Z' fill='%23d97706' fill-opacity='0.16'/%3E%3Cpath d='M595 345L755 650H595Z' fill='%231d4ed8' fill-opacity='0.14'/%3E%3Cpath d='M205 710H795L725 805H285L205 710Z' fill='%231e3a8a' fill-opacity='0.22' stroke-width='3'/%3E%3Cpath d='M90 845C190 815 290 875 390 845C490 815 590 875 690 845C790 815 860 865 920 845' stroke='%23d97706' stroke-width='2.8'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
-   TEMPLATE MODERN 2: MIDNIGHT ROYAL GOLD (DARK LUXURY)
+   TEMPLATE MODERN 2: MIDNIGHT ROYAL GOLD (ART DECO LUXURY)
    ========================================= */
 [data-template="midnight"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #1e1b2e 0%, #12101d 52%, #0b0a12 100%);
@@ -176,20 +189,23 @@
   --accent-dark: #ca8a04;
   --accent-rgb: 234, 179, 8;
   --gold-foil: #facc15;
-  --blob-1: radial-gradient(circle, rgba(234, 179, 8, 0.26) 0%, rgba(126, 34, 206, 0.14) 48%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(202, 138, 4, 0.16) 48%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
-  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
-  --glass-tint: rgba(28, 24, 42, 0.72);
-  --glass-tint-low: rgba(18, 16, 28, 0.55);
-  --glass-border-top: rgba(250, 204, 21, 0.45);
-  --glass-border-bottom: rgba(250, 204, 21, 0.16);
-  --surface-sub: rgba(34, 30, 50, 0.72);
+  --blob-1: radial-gradient(circle, rgba(234, 179, 8, 0.24) 0%, rgba(126, 34, 206, 0.12) 48%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, rgba(202, 138, 4, 0.14) 48%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+  --blob-4: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+  --glass-tint: rgba(28, 24, 42, 0.68);
+  --glass-tint-low: rgba(18, 16, 28, 0.50);
+  --glass-border-top: rgba(250, 204, 21, 0.48);
+  --glass-border-bottom: rgba(250, 204, 21, 0.18);
+  --surface-sub: rgba(34, 30, 50, 0.68);
   --pill-bg: rgba(38, 33, 56, 0.85);
   --dock-bg: rgba(24, 21, 36, 0.9);
-  --input-bg: rgba(36, 32, 52, 0.82);
+  --input-bg: rgba(36, 32, 52, 0.8);
   --pattern-opacity: 0.08;
+  --art-opacity: 0.28;
   --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23eab308' stroke-width='0.9'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Art Deco Royal Gold Sunburst & Celestial Arch */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23eab308' stroke-width='2'%3E%3Ccircle cx='500' cy='340' r='260' stroke-opacity='0.6'/%3E%3Ccircle cx='500' cy='340' r='210' stroke-dasharray='8 6'/%3E%3Cpath d='M500 50V140M500 540V630M210 340H300M700 340H790M295 135L358 198M642 482L705 545M705 135L642 198M358 482L295 545' stroke='%23facc15' stroke-width='2.4'/%3E%3Cpath d='M130 960V380L500 80L870 380V960' stroke-opacity='0.5'/%3E%3Cpath d='M500 280L515 325L560 340L515 355L500 400L485 355L440 340L485 325Z' fill='%23facc15' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* =========================================
@@ -203,20 +219,23 @@
   --accent-dark: #047857;
   --accent-rgb: 5, 150, 105;
   --gold-foil: #b45309;
-  --blob-1: radial-gradient(circle, rgba(110, 231, 183, 0.85) 0%, rgba(94, 234, 212, 0.45) 45%, transparent 72%);
-  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.85) 0%, rgba(125, 211, 252, 0.45) 45%, transparent 72%);
-  --blob-3: radial-gradient(circle, rgba(153, 246, 228, 0.85) 0%, rgba(187, 247, 208, 0.45) 45%, transparent 72%);
-  --blob-4: radial-gradient(circle, rgba(52, 211, 153, 0.8) 0%, rgba(186, 230, 253, 0.4) 45%, transparent 72%);
-  --glass-tint: rgba(246, 255, 251, 0.68);
-  --glass-tint-low: rgba(235, 252, 245, 0.36);
+  --blob-1: radial-gradient(circle, rgba(110, 231, 183, 0.72) 0%, rgba(94, 234, 212, 0.38) 45%, transparent 72%);
+  --blob-2: radial-gradient(circle, rgba(167, 243, 208, 0.72) 0%, rgba(125, 211, 252, 0.38) 45%, transparent 72%);
+  --blob-3: radial-gradient(circle, rgba(153, 246, 228, 0.72) 0%, rgba(187, 247, 208, 0.38) 45%, transparent 72%);
+  --blob-4: radial-gradient(circle, rgba(52, 211, 153, 0.68) 0%, rgba(186, 230, 253, 0.34) 45%, transparent 72%);
+  --glass-tint: rgba(246, 255, 251, 0.64);
+  --glass-tint-low: rgba(235, 252, 245, 0.34);
   --glass-border-top: rgba(255, 255, 255, 0.94);
-  --glass-border-bottom: rgba(5, 150, 105, 0.22);
-  --surface-sub: rgba(245, 255, 250, 0.68);
-  --pill-bg: rgba(246, 255, 251, 0.8);
+  --glass-border-bottom: rgba(5, 150, 105, 0.24);
+  --surface-sub: rgba(245, 255, 250, 0.66);
+  --pill-bg: rgba(246, 255, 251, 0.82);
   --dock-bg: rgba(248, 255, 252, 0.88);
-  --input-bg: rgba(248, 255, 252, 0.75);
+  --input-bg: rgba(248, 255, 252, 0.74);
   --pattern-opacity: 0.055;
+  --art-opacity: 0.25;
   --pattern-svg: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-width='1'%3E%3Cpath d='M30 5C38 18 38 32 30 55C22 32 22 18 30 5Z'/%3E%3Cpath d='M5 30C18 22 32 22 55 30C32 38 18 38 5 30Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Ilustrasi Tropical Botanical Leaves & Frame */
+  --cultural-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-width='2.4'%3E%3Cpath d='M80 920C140 650 280 480 460 420M920 920C860 650 720 480 540 420' stroke-width='2.8'/%3E%3Cpath d='M160 720C110 640 140 540 230 550C260 620 220 690 160 720ZM840 720C890 640 860 540 770 550C740 620 780 690 840 720Z' fill='%23059669' fill-opacity='0.16'/%3E%3Cpath d='M270 570C230 490 270 400 350 420C370 490 330 550 270 570ZM730 570C770 490 730 400 650 420C630 490 670 550 730 570Z' fill='%2310b981' fill-opacity='0.16'/%3E%3Cpath d='M220 110C350 210 650 210 780 110' stroke='%23b45309' stroke-dasharray='8 6'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * {
@@ -410,6 +429,18 @@ h1, h2, h3, .font-serif {
   background-repeat: repeat;
   opacity: var(--pattern-opacity);
   transition: opacity 0.6s ease;
+}
+
+/* Lapisan Ilustrasi Ikon Budaya (Barong Bali, Gunungan Jawa, Rumah Gadang, Kujang, Pinisi) */
+.cultural-art-layer {
+  position: absolute;
+  inset: 0;
+  background-image: var(--cultural-art);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: var(--art-opacity, 0.26);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .liquid-blob {
@@ -639,7 +670,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   COVER OVERLAY (SAMPUL UNDANGAN)
+   COVER OVERLAY (TRANSPARAN AGAR ILUSTRASI BUDAYA TERLIHAT)
    ========================================= */
 #coverOverlay {
   position: fixed;
@@ -650,12 +681,18 @@ h1, h2, h3, .font-serif {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: var(--bg-gradient);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   transform: translateZ(0);
   transition:
     opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.85s;
+}
+
+[data-template="midnight"] #coverOverlay {
+  background: rgba(11, 10, 18, 0.42);
 }
 
 #coverOverlay .cover-card {
@@ -926,16 +963,6 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.68s; }
 
 body.locked .floating-dock {
   display: none !important;
-}
-
-/* Sembunyikan badge bawaan Netlify jika disuntikkan ke halaman */
-#netlify-drawer,
-[data-netlify-badge],
-iframe[src*="netlify.com"],
-a[href*="netlify.com"][style*="fixed"] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
 .dock-link {
