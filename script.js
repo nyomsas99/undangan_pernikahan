@@ -306,25 +306,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 5. KOREOGRAFI SCROLL MENGALIR & GARIS TIMELINE DINAMIS
+  // 5. KOREOGRAFI SCROLL STABIL (ANTI-FLICKER) & GARIS TIMELINE
   // =========================================================
-  const modalPreviewImg = document.getElementById('modalPreviewImg');
-  const modalPreviewCaption = document.getElementById('modalPreviewCaption');
-
-  function openGalleryPreview(item) {
-    if (modalPreviewImg && item.dataset.img) {
-      modalPreviewImg.src = item.dataset.img;
-    }
-    if (modalPreviewCaption) {
-      modalPreviewCaption.textContent = item.dataset.caption || '';
-    }
-  }
-
   function initScrollChoreography() {
     // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
     if (typeof window.Lenis === 'function' && !window.weddingLenis) {
       const lenis = new window.Lenis({
-        duration: 1.2,
+        duration: 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 0.95,
@@ -350,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
-      // Hentikan scroll latar saat modal Galeri atau Template Studio terbuka
+      // Hentikan inertia scroll saat modal terbuka tanpa memicu lompatan layout
       document.querySelectorAll('.modal').forEach((modalEl) => {
         modalEl.addEventListener('show.bs.modal', () => lenis.stop());
         modalEl.addEventListener('hidden.bs.modal', () => lenis.start());
@@ -364,29 +352,9 @@ document.addEventListener('DOMContentLoaded', () => {
       while (filmstripTrack.scrollWidth < window.innerWidth * 2.4) {
         baseItems.forEach((item) => {
           const clone = item.cloneNode(true);
-          clone.addEventListener('click', () => openGalleryPreview(clone));
           filmstripTrack.appendChild(clone);
         });
       }
-    }
-
-    // Ketik ulang judul utama jika user scroll ke bawah lalu kembali ke atas
-    let heroWasOutOfView = false;
-    if (heroTitleEl) {
-      const heroTitleObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              heroWasOutOfView = true;
-            } else if (heroWasOutOfView) {
-              heroWasOutOfView = false;
-              typeCoupleTitle(heroTitleEl, 155, 250);
-            }
-          });
-        },
-        { threshold: 0.35 }
-      );
-      heroTitleObserver.observe(heroTitleEl);
     }
 
     const animatedSelector = [
@@ -403,20 +371,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targets = document.querySelectorAll(animatedSelector);
 
-    // Animasi berulang setiap kali user scroll ke bawah maupun ke atas
+    // Tampilkan sekali lalu unobserve agar tidak terjadi kedip saat elemen di tepi layar
     const observer = new IntersectionObserver(
-      (entries) => {
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-          } else {
-            entry.target.classList.remove('visible');
+            obs.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -25px 0px'
+        threshold: 0.06,
+        rootMargin: '0px 0px -20px 0px'
       }
     );
 
@@ -535,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 7. PETA INTERAKTIF, LIGHTBOX GALERI & SALIN REKENING
+  // 7. PETA INTERAKTIF, LIGHTBOX GALERI ANTI-KEDIP & SALIN REKENING
   // =========================================================
   const venueMapFrame = document.getElementById('venueMapFrame');
   const mapSwitchBtns = document.querySelectorAll('.map-switch-btn');
@@ -550,9 +517,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('.gallery-item').forEach((item) => {
-    item.addEventListener('click', () => openGalleryPreview(item));
-  });
+  const galleryModalEl = document.getElementById('galleryModal');
+  const modalPreviewImg = document.getElementById('modalPreviewImg');
+  const modalPreviewCaption = document.getElementById('modalPreviewCaption');
+
+  if (galleryModalEl && modalPreviewImg) {
+    galleryModalEl.addEventListener('show.bs.modal', (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
+
+      const nextSrc = trigger.dataset.img || '';
+      const nextCaption = trigger.dataset.caption || '';
+
+      if (modalPreviewCaption) {
+        modalPreviewCaption.textContent = nextCaption;
+      }
+
+      if (!nextSrc) return;
+
+      modalPreviewImg.style.opacity = '0';
+      const preloader = new Image();
+      preloader.onload = () => {
+        modalPreviewImg.src = nextSrc;
+        requestAnimationFrame(() => {
+          modalPreviewImg.style.opacity = '1';
+        });
+      };
+      preloader.onerror = () => {
+        modalPreviewImg.src = nextSrc;
+        modalPreviewImg.style.opacity = '1';
+      };
+      preloader.src = nextSrc;
+    });
+
+    galleryModalEl.addEventListener('hidden.bs.modal', () => {
+      modalPreviewImg.style.opacity = '0';
+      modalPreviewImg.removeAttribute('src');
+      if (modalPreviewCaption) {
+        modalPreviewCaption.textContent = '';
+      }
+    });
+  }
 
   // =========================================================
   // 7B. BUKA / TUTUP MENU WEDDING GIFT SAAT TOMBOL DIKLIK
