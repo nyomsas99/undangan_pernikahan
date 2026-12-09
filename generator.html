@@ -75,7 +75,7 @@
         Alat Bantu Sebar Undangan
       </span>
       <h1 class="display-5 fw-bold mb-1">Generator Link Nama Tamu</h1>
-      <p class="text-muted small mb-0">Buat tautan undangan khusus per tamu secara massal dan kirim langsung ke WhatsApp</p>
+      <p class="text-muted small mb-0">Buat tautan undangan khusus per tamu beserta pilihan template budaya atau modern</p>
     </div>
 
     <div class="row g-4">
@@ -84,17 +84,20 @@
         <div class="liquid-glass p-4">
           <div class="mb-3">
             <label class="form-label small fw-semibold">1. Link Website Undangan</label>
-            <input type="url" id="baseUrlInput" class="form-control form-control-glass" value="https://raka-nadya.netlify.app" placeholder="https://nama-undangan.netlify.app" />
+            <input type="url" id="baseUrlInput" class="form-control form-control-glass" value="https://raka-nadya.pages.dev" placeholder="https://raka-nadya.pages.dev" />
           </div>
 
           <div class="mb-3">
-            <label class="form-label small fw-semibold">2. Tema Warna Default (Opsional)</label>
-            <select id="themeSelect" class="form-select form-select-glass">
-              <option value="">Default (Blush Lavender)</option>
-              <option value="ocean">Ocean Sapphire (Biru)</option>
-              <option value="ruby">Velvet Ruby (Merah)</option>
-              <option value="emerald">Emerald Sage (Hijau)</option>
-              <option value="gold">Champagne Gold (Emas)</option>
+            <label class="form-label small fw-semibold">2. Template Budaya &amp; Modern</label>
+            <select id="templateSelect" class="form-select form-select-glass">
+              <option value="">Modern Blush (Default)</option>
+              <option value="jawa">Adat Jawa (Kraton Sogan &amp; Batik Kawung)</option>
+              <option value="bali">Adat Bali (Prada Agung &amp; Ukiran Patra)</option>
+              <option value="minang">Adat Minang (Songket Marun &amp; Emas)</option>
+              <option value="sunda">Adat Sunda (Mega Mendung &amp; Zamrud)</option>
+              <option value="nusantara">Adat Bugis / Nusantara (Tenun Royal)</option>
+              <option value="midnight">Modern Midnight Gold (Dark Luxury)</option>
+              <option value="emerald">Modern Emerald Botanical</option>
             </select>
           </div>
 
@@ -103,7 +106,7 @@
               <label class="form-label small fw-semibold mb-0">3. Daftar Nama Tamu (1 baris = 1 tamu)</label>
               <button type="button" id="clearGuestsBtn" class="btn btn-link btn-sm text-danger text-decoration-none p-0">Kosongkan</button>
             </div>
-            <textarea id="guestNamesInput" rows="6" class="form-control form-control-glass" placeholder="Contoh:&#10;Budi Santoso &amp; Keluarga&#10;Aldo Ratmawan&#10;Farhan Isawanto&#10;Ibu Dewi Kartika"></textarea>
+            <textarea id="guestNamesInput" rows="6" class="form-control form-control-glass" placeholder="Contoh:&#10;Budi Santoso, S.T. &amp; Keluarga&#10;Aldo Ratmawan&#10;Farhan Isawanto&#10;Ibu Dewi Kartika"></textarea>
           </div>
 
           <div class="mb-3">
@@ -155,9 +158,9 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
   </div>
 
   <script>
-    const STORAGE_KEY = 'wedding_link_generator_v1';
+    const STORAGE_KEY = 'wedding_link_generator_v2';
     const baseUrlInput = document.getElementById('baseUrlInput');
-    const themeSelect = document.getElementById('themeSelect');
+    const templateSelect = document.getElementById('templateSelect');
     const guestNamesInput = document.getElementById('guestNamesInput');
     const waTemplateInput = document.getElementById('waTemplateInput');
     const resultList = document.getElementById('resultList');
@@ -178,7 +181,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         baseUrl: baseUrlInput.value,
-        theme: themeSelect.value,
+        templateKey: templateSelect.value,
         guests: guestNamesInput.value,
         template: waTemplateInput.value,
         sentMap
@@ -191,24 +194,24 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       try {
         const data = JSON.parse(raw);
         if (data.baseUrl) baseUrlInput.value = data.baseUrl;
-        if (data.theme !== undefined) themeSelect.value = data.theme;
+        if (data.templateKey !== undefined) templateSelect.value = data.templateKey;
         if (data.guests) guestNamesInput.value = data.guests;
         if (data.template) waTemplateInput.value = data.template;
         if (data.sentMap) sentMap = data.sentMap;
       } catch (e) {}
     }
 
-    function buildGuestUrl(baseStr, guestName, theme) {
+    function buildGuestUrl(baseStr, guestName, templateKey) {
       let cleanBase = baseStr.trim();
       if (!/^https?:\/\//i.test(cleanBase)) {
         cleanBase = 'https://' + cleanBase;
       }
       const urlObj = new URL(cleanBase);
       urlObj.searchParams.set('to', guestName);
-      if (theme) {
-        urlObj.searchParams.set('theme', theme);
+      if (templateKey) {
+        urlObj.searchParams.set('template', templateKey);
       }
-      // Ubah titik di ujung parameter menjadi %2E agar tidak terpotong oleh WhatsApp
+      // Ubah titik di ujung gelar (seperti S.T.) menjadi %2E agar tidak terpotong oleh WhatsApp
       return urlObj.toString().replace(/\.+(?=(&|$))/g, (m) => '%2E'.repeat(m.length));
     }
 
@@ -248,7 +251,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       }
 
       names.forEach((name, idx) => {
-        const link = buildGuestUrl(baseUrlInput.value, name, themeSelect.value);
+        const link = buildGuestUrl(baseUrlInput.value, name, templateSelect.value);
         const waText = buildWaMessage(waTemplateInput.value, name, link);
         const isSent = Boolean(sentMap[name]);
         generatedItems.push({ name, link, waText });
