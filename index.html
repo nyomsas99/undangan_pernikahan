@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="is-locked">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>The Wedding of Raka &amp; Nadya</title>
 
   <!-- Anti-Flash: Terapkan Template & Kunci Layar Sebelum Halaman Dirender -->
@@ -30,15 +30,15 @@
   <!-- Google Fonts Romantis & Klasik Mewah -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Great+Vibes&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
 
-  <!-- Custom CSS (tambahkan ?v=3 agar cache langsung terbarui) -->
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body class="locked">
 
   <!-- Audio Latar Belakang -->
-  <audio id="bgMusic" src="musik.aac" loop preload="auto"></audio>
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
 
   <!-- Tombol Floating Customizer Tema & Budaya -->
   <button type="button" class="theme-customizer-trigger" id="openThemeStudioBtn" data-bs-toggle="modal" data-bs-target="#themeStudioModal" title="Pilih Template Budaya & Modern">
@@ -46,7 +46,7 @@
     <span class="small fw-semibold d-none d-sm-inline" id="activeThemeLabel">Modern Blush</span>
   </button>
 
-  <!-- Animated Luxury Background + Pola Budaya SVG -->
+  <!-- Animated Luxury Background + Pola & Ilustrasi Budaya SVG -->
   <div class="liquid-canvas">
     <div class="cultural-pattern-layer"></div>
     <div class="cultural-art-layer"></div>
@@ -57,9 +57,12 @@
   </div>
 
   <!-- =========================================
-       1. SAMPUL UNDANGAN (COVER OVERLAY)
+       1. SAMPUL UNDANGAN (COVER OVERLAY SOLID & ANTI-GESER)
        ========================================= -->
   <div id="coverOverlay">
+    <div class="cultural-pattern-layer"></div>
+    <div class="cultural-art-layer"></div>
+
     <div class="liquid-glass tilt-card cover-card text-center p-4 p-md-5" style="max-width: 470px; width: 100%;">
       <!-- Ornamen Sudut Mewah -->
       <span class="corner-ornament top-left"></span>
@@ -67,12 +70,12 @@
       <span class="corner-ornament bottom-left"></span>
       <span class="corner-ornament bottom-right"></span>
 
-      <span class="liquid-pill d-inline-block px-3 py-1 small text-uppercase mb-3 accent-text" style="letter-spacing: 2.5px;">
+      <span class="liquid-pill section-kicker d-inline-block px-3 py-1 mb-3 accent-text">
         The Wedding of
       </span>
       <h1 class="mb-1 couple-name couple-name-cover">Raka &amp; Nadya</h1>
       <div class="ornament-divider mb-2"><i class="bi bi-gem" style="font-size: 0.78rem;"></i></div>
-      <p class="muted-text mb-4">Sabtu, 19 Desember 2026</p>
+      <p class="romantic-date-text muted-text mb-4">Sabtu, 19 Desember 2026</p>
 
       <div class="guest-invite-box p-3 mb-4 rounded-4">
         <small class="d-block muted-text mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</small>
@@ -98,13 +101,13 @@
       <span class="corner-ornament bottom-left"></span>
       <span class="corner-ornament bottom-right"></span>
 
-      <p class="text-uppercase small fw-semibold mb-1 accent-text hero-stagger hero-delay-1" style="letter-spacing: 3px;">
+      <p class="section-kicker mb-1 accent-text hero-stagger hero-delay-1">
         Undangan Pernikahan
       </p>
       <p class="cultural-greeting font-serif fst-italic fs-5 mb-1 accent-text hero-stagger hero-delay-1 d-none" id="culturalOpeningGreeting"></p>
       <h1 class="my-1 couple-name couple-name-hero hero-stagger hero-delay-2">Raka &amp; Nadya</h1>
       <div class="ornament-divider mb-3 hero-stagger hero-delay-2"><i class="bi bi-suit-heart-fill" style="font-size: 0.78rem;"></i></div>
-      <p class="lead muted-text mx-auto mb-4 hero-stagger hero-delay-3" style="max-width: 580px;">
+      <p class="romantic-lead muted-text mx-auto mb-4 hero-stagger hero-delay-3" style="max-width: 580px;">
         Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami.
       </p>
 
@@ -141,8 +144,9 @@
        ========================================= -->
   <section id="couple" class="container py-4">
     <div class="text-center mb-4 reveal">
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">Mempelai</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Pasangan Berbahagia</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">Mempelai</span>
+      <h2 class="mt-2 mb-1 section-heading">Pasangan Berbahagia</h2>
+      <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
     <div class="row g-4 justify-content-center mx-auto" style="max-width: 920px;">
@@ -154,7 +158,7 @@
             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Raka Pratama" />
           </div>
           <h3 class="h2 mb-1 couple-name-detail">Raka Pratama, S.T.</h3>
-          <p class="small fw-semibold mb-3 accent-text">Mempelai Pria</p>
+          <p class="romantic-role mb-3 accent-text">Mempelai Pria</p>
           <p class="muted-text small mb-3">Putra pertama dari Bapak Hendra Wijaya &amp; Ibu Ratna Sari</p>
           <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-liquid-glass btn-sm">
             <i class="bi bi-instagram me-1"></i>@rakapratama
@@ -170,7 +174,7 @@
             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Nadya Putri" />
           </div>
           <h3 class="h2 mb-1 couple-name-detail">Nadya Putri Maharani, S.E.</h3>
-          <p class="small fw-semibold mb-3 accent-text">Mempelai Wanita</p>
+          <p class="romantic-role mb-3 accent-text">Mempelai Wanita</p>
           <p class="muted-text small mb-3">Putri kedua dari Bapak Ahmad Fauzi &amp; Ibu Dewi Kartika</p>
           <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-liquid-glass btn-sm">
             <i class="bi bi-instagram me-1"></i>@nadyaputri
@@ -185,8 +189,9 @@
        ========================================= -->
   <section id="story" class="container py-4">
     <div class="text-center mb-4 reveal">
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">Love Story</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Perjalanan Cinta Kami</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">Love Story</span>
+      <h2 class="mt-2 mb-1 section-heading">Perjalanan Cinta Kami</h2>
+      <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
     <div class="mx-auto" style="max-width: 820px;">
@@ -195,7 +200,7 @@
           <div class="story-dot"></div>
           <div class="liquid-glass tilt-card p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-              <h3 class="h4 fw-bold mb-0">1. Awal Pertemuan</h3>
+              <h3 class="h4 card-romantic-title mb-0">1. Awal Pertemuan</h3>
               <span class="liquid-pill px-3 py-1 small fw-semibold accent-text">September 2021</span>
             </div>
             <p class="muted-text small mb-0">
@@ -208,7 +213,7 @@
           <div class="story-dot"></div>
           <div class="liquid-glass tilt-card p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-              <h3 class="h4 fw-bold mb-0">2. Menjalin Komitmen</h3>
+              <h3 class="h4 card-romantic-title mb-0">2. Menjalin Komitmen</h3>
               <span class="liquid-pill px-3 py-1 small fw-semibold accent-text">April 2022</span>
             </div>
             <p class="muted-text small mb-0">
@@ -221,7 +226,7 @@
           <div class="story-dot"></div>
           <div class="liquid-glass tilt-card p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-              <h3 class="h4 fw-bold mb-0">3. Acara Lamaran</h3>
+              <h3 class="h4 card-romantic-title mb-0">3. Acara Lamaran</h3>
               <span class="liquid-pill px-3 py-1 small fw-semibold accent-text">Agustus 2025</span>
             </div>
             <p class="muted-text small mb-0">
@@ -234,7 +239,7 @@
           <div class="story-dot"></div>
           <div class="liquid-glass tilt-card p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-              <h3 class="h4 fw-bold mb-0">4. Hari Pernikahan</h3>
+              <h3 class="h4 card-romantic-title mb-0">4. Hari Pernikahan</h3>
               <span class="liquid-pill px-3 py-1 small fw-semibold accent-text">19 Desember 2026</span>
             </div>
             <p class="muted-text small mb-0">
@@ -251,8 +256,9 @@
        ========================================= -->
   <section id="events" class="container py-4">
     <div class="text-center mb-4 reveal">
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">Rangkaian Acara</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Waktu &amp; Lokasi</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">Rangkaian Acara</span>
+      <h2 class="mt-2 mb-1 section-heading">Waktu &amp; Lokasi</h2>
+      <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
     <div class="row g-4 justify-content-center mx-auto" style="max-width: 920px;">
@@ -264,7 +270,7 @@
             <div class="liquid-pill d-inline-flex align-items-center justify-content-center mb-3" style="width: 54px; height: 54px;">
               <i class="bi bi-gem fs-4 accent-text"></i>
             </div>
-            <h3 class="h2 fw-bold mb-2">Akad Nikah</h3>
+            <h3 class="h2 card-romantic-title mb-2">Akad Nikah</h3>
             <p class="fw-semibold mb-1">Sabtu, 19 Desember 2026</p>
             <p class="muted-text mb-3">Pukul 08.00 – 10.00 WIB</p>
             <hr class="opacity-25 my-3" />
@@ -285,7 +291,7 @@
             <div class="liquid-pill d-inline-flex align-items-center justify-content-center mb-3" style="width: 54px; height: 54px;">
               <i class="bi bi-hearts fs-4 accent-text"></i>
             </div>
-            <h3 class="h2 fw-bold mb-2">Resepsi Pernikahan</h3>
+            <h3 class="h2 card-romantic-title mb-2">Resepsi Pernikahan</h3>
             <p class="fw-semibold mb-1">Sabtu, 19 Desember 2026</p>
             <p class="muted-text mb-3">Pukul 11.30 – 14.30 WIB</p>
             <hr class="opacity-25 my-3" />
@@ -303,7 +309,7 @@
         <div class="liquid-glass p-3 p-md-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 px-1">
             <div>
-              <h4 class="fw-bold mb-0"><i class="bi bi-pin-map-fill me-2 accent-text"></i>Peta Lokasi Acara</h4>
+              <h4 class="card-romantic-title mb-0"><i class="bi bi-pin-map-fill me-2 accent-text"></i>Peta Lokasi Acara</h4>
               <small class="muted-text">Pilih tombol di samping untuk berpindah antara peta Akad dan Resepsi</small>
             </div>
             <div class="btn-group gap-2" role="group" aria-label="Pilih Lokasi Peta">
@@ -335,8 +341,9 @@
        ========================================= -->
   <section id="gallery" class="container py-4">
     <div class="text-center mb-4 reveal">
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">Galeri</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Momen Bahagia Kami</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">Galeri</span>
+      <h2 class="mt-2 mb-1 section-heading">Momen Bahagia Kami</h2>
+      <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
     <div class="liquid-glass p-3 p-md-4 mx-auto reveal" style="max-width: 920px;">
@@ -378,8 +385,9 @@
       <span class="corner-ornament top-left"></span>
       <span class="corner-ornament top-right"></span>
 
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">Wedding Gift</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Tanda Kasih &amp; Kado</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">Wedding Gift</span>
+      <h2 class="mt-2 mb-1 section-heading">Tanda Kasih &amp; Kado</h2>
+      <div class="ornament-divider mb-3"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
       <p class="muted-text mx-auto mb-4" style="max-width: 580px;">
         Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Anda berkenan memberikan tanda kasih, dapat disalurkan melalui kanal berikut:
       </p>
@@ -389,7 +397,7 @@
           <div class="gift-subcard p-4 h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold fs-5 accent-text">Bank BCA</span>
+                <span class="card-romantic-title fs-4 accent-text">Bank BCA</span>
                 <i class="bi bi-credit-card-2-front fs-4 muted-text"></i>
               </div>
               <div class="fs-5 fw-bold my-2" id="rekBca">8740192834</div>
@@ -405,7 +413,7 @@
           <div class="gift-subcard p-4 h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold fs-5 accent-text">Bank Mandiri</span>
+                <span class="card-romantic-title fs-4 accent-text">Bank Mandiri</span>
                 <i class="bi bi-credit-card fs-4 muted-text"></i>
               </div>
               <div class="fs-5 fw-bold my-2" id="rekMandiri">1260009841234</div>
@@ -421,7 +429,7 @@
           <div class="gift-subcard p-4 h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="fw-bold fs-5 accent-text">GoPay / DANA</span>
+                <span class="card-romantic-title fs-4 accent-text">GoPay / DANA</span>
                 <i class="bi bi-wallet2 fs-4 muted-text"></i>
               </div>
               <div class="fs-5 fw-bold my-2" id="noEwallet">081234567890</div>
@@ -438,7 +446,7 @@
             <div>
               <div class="d-flex align-items-center gap-2 mb-1">
                 <i class="bi bi-gift-fill accent-text"></i>
-                <span class="fw-bold">Kirim Kado Fisik</span>
+                <span class="card-romantic-title fs-5">Kirim Kado Fisik</span>
               </div>
               <p class="small muted-text mb-0" id="giftAddress">
                 Penerima: Raka &amp; Nadya (0812-3456-7890) — Jl. Melati Indah Blok B2 No. 14, Kebayoran Baru, Jakarta Selatan 12160
@@ -458,14 +466,15 @@
        ========================================= -->
   <section id="rsvp" class="container py-4">
     <div class="text-center mb-4 reveal">
-      <span class="liquid-pill px-3 py-1 small fw-medium accent-text">RSVP &amp; Doa</span>
-      <h2 class="display-5 fw-bold mt-2 section-heading">Konfirmasi Kehadiran</h2>
+      <span class="liquid-pill section-kicker px-3 py-1 accent-text">RSVP &amp; Doa</span>
+      <h2 class="mt-2 mb-1 section-heading">Konfirmasi Kehadiran</h2>
+      <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
     <div class="row g-4 mx-auto reveal" style="max-width: 920px;">
       <div class="col-12 col-lg-5">
         <div class="liquid-glass p-4 h-100">
-          <h4 class="fw-bold mb-3">Kirim Ucapan</h4>
+          <h4 class="card-romantic-title mb-3">Kirim Ucapan &amp; Doa</h4>
 
           <div id="rsvpLockedBox" class="d-none text-center p-4 rounded-4" style="background: rgba(25, 135, 84, 0.14); border: 1px solid rgba(25, 135, 84, 0.32);">
             <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-2"></i>
@@ -504,7 +513,7 @@
       <div class="col-12 col-lg-7">
         <div class="liquid-glass p-4 h-100">
           <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-            <h4 class="fw-bold mb-0">Doa &amp; Harapan</h4>
+            <h4 class="card-romantic-title mb-0">Doa &amp; Harapan</h4>
             <span class="liquid-pill px-3 py-1 small fw-semibold text-nowrap flex-shrink-0" id="wishCount">0 Ucapan</span>
           </div>
 
@@ -537,11 +546,33 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="text-center py-4 mt-3 reveal">
-    <p class="small muted-text mb-1">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+  <!-- =========================================
+       FOOTER & KREDIT PEMBUAT WEBSITE
+       ========================================= -->
+  <footer class="container text-center py-4 mt-3 reveal">
+    <p class="romantic-lead small muted-text mx-auto mb-1" style="max-width: 560px;">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.
+    </p>
     <p class="small font-serif fst-italic accent-text mb-1 d-none" id="culturalClosingGreeting"></p>
-    <p class="display-5 mt-1 mb-0 couple-name">Raka &amp; Nadya</p>
+    <p class="display-5 mt-1 mb-4 couple-name">Raka &amp; Nadya</p>
+
+    <!-- Kredit Pembuat Website (Untuk Pemesanan Undangan Digital) -->
+    <div class="creator-credit-box mx-auto p-3 rounded-4">
+      <p class="small muted-text mb-2">
+        Digital Invitation crafted with <i class="bi bi-heart-fill text-danger"></i> by
+        <strong class="accent-text">Nyoman Sastrawan</strong>
+      </p>
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+        <a href="https://instagram.com/nyoman_sastrawan" target="_blank" rel="noopener" class="creator-social-btn">
+          <i class="bi bi-instagram"></i>
+          <span>@nyoman_sastrawan</span>
+        </a>
+        <a href="https://wa.me/6282179706684?text=Halo%20Nyoman%2C%20saya%20tertarik%20pesan%20undangan%20pernikahan%20digital%20seperti%20Raka%20%26%20Nadya." target="_blank" rel="noopener" class="creator-social-btn creator-wa-btn">
+          <i class="bi bi-whatsapp"></i>
+          <span>0821-7970-6684</span>
+        </a>
+      </div>
+    </div>
   </footer>
 
   <!-- =========================================

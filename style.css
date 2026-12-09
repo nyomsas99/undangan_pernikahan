@@ -293,9 +293,13 @@ h1, h2, h3, .font-serif {
   color: var(--text-muted) !important;
 }
 
-/* Tipografi Kaligrafi Manis untuk Nama Mempelai */
+/* =========================================
+   TIPOGRAFI MANIS & ROMANTIS PER SESI
+   ========================================= */
+
+/* 1. Nama Mempelai Utama (Hero & Cover) */
 .couple-name {
-  font-family: 'Great Vibes', 'Alex Brush', 'Cormorant Garamond', cursive;
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
   font-weight: 400;
   letter-spacing: 1px;
   line-height: 1.25;
@@ -314,6 +318,30 @@ h1, h2, h3, .font-serif {
   font-size: clamp(3.1rem, 10vw, 4.4rem);
 }
 
+/* 2. Judul Utama Setiap Sesi ("Pasangan Berbahagia", "Perjalanan Cinta Kami", dll.) */
+.section-heading {
+  font-family: 'Alex Brush', 'Great Vibes', 'Parisienne', cursive;
+  font-weight: 400;
+  font-size: clamp(2.55rem, 7.5vw, 3.65rem);
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+  padding: 0.05em 0.2em;
+  background: linear-gradient(135deg, var(--text-main) 12%, var(--accent-primary) 62%, var(--gold-foil) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(var(--accent-rgb), 0.16));
+}
+
+/* 3. Label Kicker di Atas Judul Sesi */
+.section-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1.8px;
+}
+
+/* 4. Nama Lengkap Mempelai di Sesi Profil */
 .couple-name-detail {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -321,6 +349,39 @@ h1, h2, h3, .font-serif {
   letter-spacing: 0.4px;
   line-height: 1.25;
   color: var(--text-main);
+}
+
+/* 5. Subjudul Peran ("Mempelai Pria" / "Mempelai Wanita") */
+.romantic-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.6px;
+}
+
+/* 6. Judul Kartu di Setiap Sesi ("Akad Nikah", "1. Awal Pertemuan", "Kirim Ucapan & Doa") */
+.card-romantic-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-main);
+}
+
+/* 7. Teks Pengantar Puitis & Tanggal Sampul */
+.romantic-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.6;
+}
+
+.romantic-date-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
 }
 
 .ornament-divider {
@@ -341,6 +402,50 @@ h1, h2, h3, .font-serif {
 
 .accent-text {
   color: var(--accent-primary) !important;
+}
+
+/* =========================================
+   KREDIT PEMBUAT WEBSITE DI FOOTER
+   ========================================= */
+.creator-credit-box {
+  max-width: 460px;
+  background: var(--surface-sub);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--glass-border-top);
+  box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.1);
+}
+
+.creator-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border-top);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.1);
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.creator-social-btn:hover {
+  transform: translateY(-2px);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.creator-wa-btn:hover {
+  color: #15803d;
+  border-color: #22c55e;
+}
+
+[data-template="midnight"] .creator-wa-btn:hover {
+  color: #4ade80;
+  border-color: #4ade80;
 }
 
 /* =========================================

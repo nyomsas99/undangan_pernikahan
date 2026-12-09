@@ -6,53 +6,158 @@
   <title>Generator Link Tamu Undangan — Raka &amp; Nadya</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --text-main: #231f2e;
+      --text-muted: #58506b;
+      --accent-primary: #9d5c8c;
+      --accent-dark: #743d67;
+      --accent-rgb: 157, 92, 140;
+      --gold-foil: #c59b5f;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #231f2e;
+      color: var(--text-main);
       min-height: 100vh;
       background: radial-gradient(circle at 15% 15%, #fceef5 0%, #ede7f6 48%, #e3edf7 100%);
       padding-bottom: 3rem;
     }
 
-    h1, h2, .font-serif {
+    h1, h2, h3, .font-serif {
       font-family: 'Cormorant Garamond', serif;
     }
 
+    .accent-text {
+      color: var(--accent-primary) !important;
+    }
+
+    .muted-text {
+      color: var(--text-muted) !important;
+    }
+
+    /* Tipografi Romantis Senada dengan Halaman Undangan */
+    .section-heading {
+      font-family: 'Alex Brush', 'Great Vibes', 'Parisienne', cursive;
+      font-weight: 400;
+      font-size: clamp(2.65rem, 7vw, 3.85rem);
+      line-height: 1.22;
+      letter-spacing: 0.5px;
+      padding: 0.05em 0.2em;
+      background: linear-gradient(135deg, var(--text-main) 12%, var(--accent-primary) 62%, var(--gold-foil) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(var(--accent-rgb), 0.16));
+    }
+
+    .section-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 1.8px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.1);
+    }
+
+    .romantic-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .card-romantic-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--text-main);
+    }
+
+    .step-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      color: var(--text-main);
+    }
+
+    .ornament-divider {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--gold-foil);
+      opacity: 0.9;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      width: 44px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-foil), transparent);
+    }
+
     .liquid-glass {
+      position: relative;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
       backdrop-filter: blur(18px) saturate(170%);
       -webkit-backdrop-filter: blur(18px) saturate(170%);
-      border-radius: 24px;
+      border-radius: 26px;
       border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 16px 36px rgba(157, 92, 140, 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
+      box-shadow: 0 16px 36px rgba(var(--accent-rgb), 0.12), inset 0 1px 1px rgba(255, 255, 255, 1);
+      overflow: hidden;
     }
+
+    .corner-ornament {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.65;
+      background-color: var(--gold-foil);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2h28c-8 4-12 8-14 14C14 10 10 6 2 2zm0 0v28c4-8 8-12 14-14-6-2-10-6-14-14zm16 16c4 0 8 4 8 8-4 0-8-4-8-8z' fill='%23000'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2h28c-8 4-12 8-14 14C14 10 10 6 2 2zm0 0v28c4-8 8-12 14-14-6-2-10-6-14-14zm16 16c4 0 8 4 8 8-4 0-8-4-8-8z' fill='%23000'/%3E%3C/svg%3E");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    .corner-ornament.top-left { top: 10px; left: 10px; }
+    .corner-ornament.top-right { top: 10px; right: 10px; transform: scaleX(-1); }
 
     .form-control-glass, .form-select-glass {
       background: rgba(255, 255, 255, 0.75) !important;
       border: 1px solid rgba(255, 255, 255, 0.95) !important;
       border-radius: 14px !important;
-      color: #231f2e !important;
+      color: var(--text-main) !important;
     }
 
     .form-control-glass:focus, .form-select-glass:focus {
       background: #fff !important;
-      box-shadow: 0 0 0 0.25rem rgba(157, 92, 140, 0.2) !important;
+      box-shadow: 0 0 0 0.25rem rgba(var(--accent-rgb), 0.2) !important;
     }
 
     .btn-accent {
-      background: linear-gradient(135deg, #9d5c8c 0%, #743d67 100%);
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-dark) 100%);
       color: #fff;
       border: none;
       border-radius: 999px;
       font-weight: 500;
-      box-shadow: 0 8px 20px rgba(157, 92, 140, 0.3);
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.3);
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .btn-accent:hover {
       color: #fff;
       opacity: 0.94;
+      transform: translateY(-1px);
     }
 
     .guest-row {
@@ -66,29 +171,71 @@
       opacity: 0.65;
       background: rgba(235, 250, 240, 0.72);
     }
+
+    .creator-credit-box {
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.1);
+    }
+
+    .creator-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .creator-social-btn:hover {
+      transform: translateY(-2px);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .creator-wa-btn:hover {
+      color: #15803d;
+      border-color: #22c55e;
+    }
   </style>
 </head>
 <body>
   <div class="container py-4" style="max-width: 980px;">
     <div class="text-center mb-4">
-      <span class="badge rounded-pill px-3 py-2 mb-2" style="background: rgba(255,255,255,0.8); color: #9d5c8c;">
+      <span class="badge rounded-pill section-kicker px-3 py-2 mb-2 accent-text">
         Alat Bantu Sebar Undangan
       </span>
-      <h1 class="display-5 fw-bold mb-1">Generator Link Nama Tamu</h1>
-      <p class="text-muted small mb-0">Template yang Anda pilih otomatis terkunci dan tidak dapat diubah oleh penerima</p>
+      <h1 class="section-heading mb-1">Generator Link Nama Tamu</h1>
+      <div class="ornament-divider mb-2"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
+      <p class="romantic-lead muted-text mb-0">
+        Template yang Anda pilih otomatis terkunci dan tidak dapat diubah oleh penerima
+      </p>
     </div>
 
     <div class="row g-4">
       <!-- Panel Input -->
       <div class="col-12 col-lg-5">
         <div class="liquid-glass p-4">
+          <span class="corner-ornament top-left"></span>
+          <span class="corner-ornament top-right"></span>
+
           <div class="mb-3">
-            <label class="form-label small fw-semibold">1. Link Website Undangan</label>
+            <label class="form-label step-label">1. Link Website Undangan</label>
             <input type="url" id="baseUrlInput" class="form-control form-control-glass" value="https://raka-nadya.pages.dev" placeholder="https://raka-nadya.pages.dev" />
           </div>
 
           <div class="mb-3">
-            <label class="form-label small fw-semibold">2. Template Budaya &amp; Modern (Terkunci untuk Tamu)</label>
+            <label class="form-label step-label">2. Template Budaya &amp; Modern (Terkunci untuk Tamu)</label>
             <select id="templateSelect" class="form-select form-select-glass">
               <option value="default">Modern Blush (Default)</option>
               <option value="jawa">Adat Jawa (Kraton Sogan &amp; Batik Kawung)</option>
@@ -103,14 +250,14 @@
 
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
-              <label class="form-label small fw-semibold mb-0">3. Daftar Nama Tamu (1 baris = 1 tamu)</label>
+              <label class="form-label step-label mb-0">3. Daftar Nama Tamu (1 baris = 1 tamu)</label>
               <button type="button" id="clearGuestsBtn" class="btn btn-link btn-sm text-danger text-decoration-none p-0">Kosongkan</button>
             </div>
             <textarea id="guestNamesInput" rows="6" class="form-control form-control-glass" placeholder="Contoh:&#10;Budi Santoso, S.T. &amp; Keluarga&#10;Aldo Ratmawan&#10;Farhan Isawanto&#10;Ibu Dewi Kartika"></textarea>
           </div>
 
           <div class="mb-3">
-            <label class="form-label small fw-semibold">4. Template Pesan WhatsApp</label>
+            <label class="form-label step-label">4. Template Pesan WhatsApp</label>
             <textarea id="waTemplateInput" rows="6" class="form-control form-control-glass small">Kepada Yth.
 Bapak/Ibu/Saudara/i *{nama}*
 
@@ -123,7 +270,7 @@ Info lengkap acara & konfirmasi kehadiran dapat diakses melalui tautan berikut:
 {link}
 
 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir. Terima kasih.</textarea>
-            <small class="text-muted d-block mt-1" style="font-size: 0.74rem;">
+            <small class="muted-text d-block mt-1" style="font-size: 0.74rem;">
               Gunakan <code>{nama}</code> untuk nama tamu dan <code>{link}</code> untuk tautan otomatis.
             </small>
           </div>
@@ -137,10 +284,13 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       <!-- Panel Hasil -->
       <div class="col-12 col-lg-7">
         <div class="liquid-glass p-4 h-100">
+          <span class="corner-ornament top-left"></span>
+          <span class="corner-ornament top-right"></span>
+
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
-              <h5 class="fw-bold mb-0">Daftar Link Siap Kirim</h5>
-              <small class="text-muted" id="totalCounter">0 tamu dibuat</small>
+              <h4 class="card-romantic-title mb-0">Daftar Link Siap Kirim</h4>
+              <small class="muted-text" id="totalCounter">0 tamu dibuat</small>
             </div>
             <button type="button" id="copyAllLinksBtn" class="btn btn-sm btn-light rounded-pill px-3 border" disabled>
               <i class="bi bi-clipboard-check me-1"></i>Salin Semua Link
@@ -148,13 +298,33 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
           </div>
 
           <div id="resultList" class="d-flex flex-column gap-3" style="max-height: 680px; overflow-y: auto;">
-            <div class="text-center text-muted small py-5">
+            <div class="text-center muted-text small py-5">
               Masukkan daftar nama tamu di sebelah kiri lalu klik <strong>Buat Daftar Link Undangan</strong>.
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Kredit Pembuat Website -->
+    <footer class="text-center mt-5">
+      <div class="creator-credit-box mx-auto p-3 rounded-4">
+        <p class="small muted-text mb-2">
+          Digital Invitation crafted with <i class="bi bi-heart-fill text-danger"></i> by
+          <strong class="accent-text">Nyoman Sastrawan</strong>
+        </p>
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+          <a href="https://instagram.com/nyoman_sastrawan" target="_blank" rel="noopener" class="creator-social-btn">
+            <i class="bi bi-instagram"></i>
+            <span>@nyoman_sastrawan</span>
+          </a>
+          <a href="https://wa.me/6282179706684?text=Halo%20Nyoman%2C%20saya%20tertarik%20pesan%20undangan%20pernikahan%20digital%20seperti%20Raka%20%26%20Nadya." target="_blank" rel="noopener" class="creator-social-btn creator-wa-btn">
+            <i class="bi bi-whatsapp"></i>
+            <span>0821-7970-6684</span>
+          </a>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -209,7 +379,6 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       const urlObj = new URL(cleanBase);
       urlObj.searchParams.set('to', guestName);
       urlObj.searchParams.set('template', templateKey || 'default');
-      // Ubah titik di ujung gelar (seperti S.T.) menjadi %2E agar tidak terpotong oleh WhatsApp
       return urlObj.toString().replace(/\.+(?=(&|$))/g, (m) => '%2E'.repeat(m.length));
     }
 
@@ -231,7 +400,7 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       if (names.length === 0) {
         totalCounter.textContent = '0 tamu dibuat';
         copyAllLinksBtn.disabled = true;
-        resultList.innerHTML = '<div class="text-center text-muted small py-5">Belum ada nama tamu yang dimasukkan.</div>';
+        resultList.innerHTML = '<div class="text-center muted-text small py-5">Belum ada nama tamu yang dimasukkan.</div>';
         saveState();
         return;
       }
@@ -260,14 +429,14 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
           <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div>
               <span class="badge rounded-pill text-bg-light border me-1">${idx + 1}</span>
-              <strong class="small">${escapeHtml(name)}</strong>
+              <strong class="card-romantic-title fs-6">${escapeHtml(name)}</strong>
               ${isSent ? '<span class="badge rounded-pill text-bg-success ms-1">Terkirim</span>' : ''}
             </div>
             <div class="form-check form-switch mb-0">
               <input class="form-check-input sent-toggle" type="checkbox" data-name="${escapeHtml(name)}" ${isSent ? 'checked' : ''} title="Tandai sudah dikirim" />
             </div>
           </div>
-          <div class="text-truncate small text-muted mb-2" style="font-size: 0.76rem;">
+          <div class="text-truncate small muted-text mb-2" style="font-size: 0.76rem;">
             <a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="text-decoration-none">${escapeHtml(link)}</a>
           </div>
           <div class="d-flex flex-wrap gap-2">
