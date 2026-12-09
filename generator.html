@@ -39,7 +39,6 @@
       color: var(--text-muted) !important;
     }
 
-    /* Tipografi Romantis Senada dengan Halaman Undangan */
     .section-heading {
       font-family: 'Alex Brush', 'Great Vibes', 'Parisienne', cursive;
       font-weight: 400;
@@ -172,6 +171,13 @@
       background: rgba(235, 250, 240, 0.72);
     }
 
+    .template-lock-pill {
+      font-size: 0.72rem;
+      background: rgba(var(--accent-rgb), 0.12);
+      color: var(--accent-dark);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+    }
+
     .creator-credit-box {
       max-width: 460px;
       background: rgba(255, 255, 255, 0.64);
@@ -245,6 +251,8 @@
               <option value="nusantara">Adat Bugis / Nusantara (Tenun Royal)</option>
               <option value="midnight">Modern Midnight Gold (Dark Luxury)</option>
               <option value="emerald">Modern Emerald Botanical</option>
+              <option value="noir">Editorial Noir (Quiet Luxury Gelap)</option>
+              <option value="ivory">Ivory Silk (Quiet Luxury Terang)</option>
             </select>
           </div>
 
@@ -289,8 +297,13 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
 
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
-              <h4 class="card-romantic-title mb-0">Daftar Link Siap Kirim</h4>
-              <small class="muted-text" id="totalCounter">0 tamu dibuat</small>
+              <h4 class="card-romantic-title mb-1">Daftar Link Siap Kirim</h4>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <small class="muted-text" id="totalCounter">0 tamu dibuat</small>
+                <span class="badge rounded-pill template-lock-pill px-2 py-1" id="lockedTemplateBadge">
+                  <i class="bi bi-lock-fill me-1"></i>Modern Blush
+                </span>
+              </div>
             </div>
             <button type="button" id="copyAllLinksBtn" class="btn btn-sm btn-light rounded-pill px-3 border" disabled>
               <i class="bi bi-clipboard-check me-1"></i>Salin Semua Link
@@ -329,12 +342,26 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
 
   <script>
     const STORAGE_KEY = 'wedding_link_generator_v3';
+    const TEMPLATE_LABELS = {
+      default: 'Modern Blush',
+      jawa: 'Adat Jawa',
+      bali: 'Adat Bali',
+      minang: 'Adat Minang',
+      sunda: 'Adat Sunda',
+      nusantara: 'Adat Bugis / Nusantara',
+      midnight: 'Midnight Gold',
+      emerald: 'Modern Emerald',
+      noir: 'Editorial Noir',
+      ivory: 'Ivory Silk'
+    };
+
     const baseUrlInput = document.getElementById('baseUrlInput');
     const templateSelect = document.getElementById('templateSelect');
     const guestNamesInput = document.getElementById('guestNamesInput');
     const waTemplateInput = document.getElementById('waTemplateInput');
     const resultList = document.getElementById('resultList');
     const totalCounter = document.getElementById('totalCounter');
+    const lockedTemplateBadge = document.getElementById('lockedTemplateBadge');
     const copyAllLinksBtn = document.getElementById('copyAllLinksBtn');
 
     let generatedItems = [];
@@ -346,6 +373,11 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function updateTemplateBadge() {
+      const label = TEMPLATE_LABELS[templateSelect.value] || 'Modern Blush';
+      lockedTemplateBadge.innerHTML = `<i class="bi bi-lock-fill me-1"></i>${escapeHtml(label)}`;
     }
 
     function saveState() {
@@ -360,15 +392,21 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
 
     function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
+      if (!raw) {
+        updateTemplateBadge();
+        return;
+      }
       try {
         const data = JSON.parse(raw);
         if (data.baseUrl) baseUrlInput.value = data.baseUrl;
-        if (data.templateKey) templateSelect.value = data.templateKey;
+        if (data.templateKey && TEMPLATE_LABELS[data.templateKey]) {
+          templateSelect.value = data.templateKey;
+        }
         if (data.guests) guestNamesInput.value = data.guests;
         if (data.template) waTemplateInput.value = data.template;
         if (data.sentMap) sentMap = data.sentMap;
       } catch (e) {}
+      updateTemplateBadge();
     }
 
     function buildGuestUrl(baseStr, guestName, templateKey) {
@@ -389,6 +427,8 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
     }
 
     function renderResults() {
+      updateTemplateBadge();
+
       const names = guestNamesInput.value
         .split('\n')
         .map((n) => n.trim())
@@ -507,6 +547,23 @@ Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir
       const orig = copyAllLinksBtn.innerHTML;
       copyAllLinksBtn.innerHTML = '<i class="bi bi-check2-all me-1"></i>Semua Link Tersalin!';
       setTimeout(() => (copyAllLinksBtn.innerHTML = orig), 2000);
+    });
+
+    templateSelect.addEventListener('change', () => {
+      updateTemplateBadge();
+      if (guestNamesInput.value.trim()) {
+        renderResults();
+      } else {
+        saveState();
+      }
+    });
+
+    baseUrlInput.addEventListener('change', () => {
+      if (guestNamesInput.value.trim()) {
+        renderResults();
+      } else {
+        saveState();
+      }
     });
 
     document.getElementById('clearGuestsBtn').addEventListener('click', () => {

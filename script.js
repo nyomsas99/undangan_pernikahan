@@ -773,6 +773,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ALLOW_MULTIPLE_RSVP) {
         if (messageEl) messageEl.value = '';
       } else {
+        // Parallax halus monogram watermark & kilau holografik VIP E-Pass
+        const monogramWatermark = document.querySelector('.monogram-watermark');
+        if (monogramWatermark) {
+          window.addEventListener('scroll', () => {
+            monogramWatermark.style.setProperty('--watermark-y', `${window.scrollY * 0.08}px`);
+          }, { passive: true });
+        }
+
+        const vipEpassCard = document.querySelector('.vip-epass-card');
+        if (vipEpassCard) {
+          const updateFoil = (clientX, clientY) => {
+            const rect = vipEpassCard.getBoundingClientRect();
+            vipEpassCard.style.setProperty('--foil-x', `${clientX - rect.left}px`);
+            vipEpassCard.style.setProperty('--foil-y', `${clientY - rect.top}px`);
+          };
+          vipEpassCard.addEventListener('mousemove', (e) => updateFoil(e.clientX, e.clientY));
+          vipEpassCard.addEventListener('touchmove', (e) => {
+            if (e.touches[0]) updateFoil(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+        }
         checkDeviceLock();
       }
     });
