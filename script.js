@@ -308,6 +308,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   // 5. KOREOGRAFI SCROLL BERULANG (ATAS & BAWAH, ANTI-KEDIP)
   // =========================================================
+  // =========================================================
+  // 5. KOREOGRAFI SCROLL BERULANG & CARD LOVE STORY SATU PER SATU
+  // =========================================================
   function initScrollChoreography() {
     // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
     if (typeof window.Lenis === 'function' && !window.weddingLenis) {
@@ -369,7 +372,11 @@ document.addEventListener('DOMContentLoaded', () => {
       '.reveal-connector'
     ].join(', ');
 
-    const targets = Array.from(document.querySelectorAll(animatedSelector));
+    const storySteps = Array.from(document.querySelectorAll('.story-step'));
+    const targets = Array.from(document.querySelectorAll(animatedSelector)).filter(
+      (el) => !el.classList.contains('story-step') && !el.closest('.story-step')
+    );
+
     const storyTimeline = document.getElementById('storyTimeline');
     const sections = document.querySelectorAll('header[id], section[id]');
     const dockLinks = document.querySelectorAll('.dock-link[href^="#"]');
@@ -382,11 +389,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const scrollY = window.scrollY;
       const vh = window.innerHeight;
 
-      // Batas masuk & keluar dengan buffer 45px agar tidak memantul/kedip di tepi layar
       const enterTopLimit = vh * 0.92;
       const enterBottomLimit = vh * 0.08;
       const exitBuffer = 45;
 
+      // 1. Transisi elemen umum
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
         const isVisible = el.classList.contains('visible');
@@ -400,7 +407,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Garis progres vertikal Love Story
+      // 2. Transisi card Love Story muncul berurutan satu per satu
+      const newlyVisibleSteps = [];
+      storySteps.forEach((step) => {
+        const rect = step.getBoundingClientRect();
+        const isVisible = step.classList.contains('visible');
+
+        if (!isVisible) {
+          if (rect.top < enterTopLimit && rect.bottom > enterBottomLimit) {
+            newlyVisibleSteps.push(step);
+          }
+        } else if (rect.bottom < -exitBuffer || rect.top > vh + exitBuffer) {
+          step.classList.remove('visible');
+          step.style.setProperty('--story-delay', '0s');
+        }
+      });
+
+      newlyVisibleSteps.forEach((step, idx) => {
+        step.style.setProperty('--story-delay', `${idx * 0.26}s`);
+        step.classList.add('visible');
+      });
+
+      // 3. Garis progres vertikal Love Story
       if (storyTimeline) {
         const rect = storyTimeline.getBoundingClientRect();
         const triggerPoint = vh * 0.68;
@@ -409,12 +437,12 @@ document.addEventListener('DOMContentLoaded', () => {
         storyTimeline.style.setProperty('--timeline-progress', `${clamped}%`);
       }
 
-      // Parallax halus monogram watermark
+      // 4. Parallax halus monogram watermark
       if (monogramWatermark) {
         monogramWatermark.style.setProperty('--watermark-y', `${scrollY * 0.08}px`);
       }
 
-      // Sinkronisasi Floating Dock
+      // 5. Sinkronisasi Floating Dock
       let currentId = 'home';
       sections.forEach((sec) => {
         const top = sec.offsetTop - vh * 0.35;
@@ -442,7 +470,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', requestScrollUpdate, { passive: true });
     updateScrollAnimations();
   }
-
   // Efek sorot kaca lembut saat kursor bergerak di desktop
   document.querySelectorAll('.liquid-glass').forEach((card) => {
     card.addEventListener('mousemove', (e) => {

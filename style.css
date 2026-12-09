@@ -422,7 +422,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================================
-   1. SAMPUL SPLIT-CURTAIN & 3D WAX SEAL MONOGRAM
+1. SAMPUL SPLIT-CURTAIN & 3D WAX SEAL MONOGRAM
    ========================================================= */
 #coverOverlay {
   position: fixed;
@@ -786,7 +786,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   2. HERO FULL-PHOTO + JEMBATAN FILMSTRIP
+2. HERO FULL-PHOTO + JEMBATAN FILMSTRIP
    ========================================= */
 .hero-editorial-wrapper {
   position: relative;
@@ -1054,7 +1054,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   3. PROFIL MEMPELAI EDITORIAL (BERURUTAN)
+3. PROFIL MEMPELAI EDITORIAL (BERURUTAN)
    ========================================= */
 .editorial-couple-wrapper {
   max-width: 540px;
@@ -1781,7 +1781,7 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
 }
 
 /* =========================================
-   LOVE STORY TIMELINE (GARIS PROGRES DINAMIS)
+   LOVE STORY TIMELINE & ANIMASI CARD SATU PER SATU
    ========================================= */
 .story-timeline {
   position: relative;
@@ -1816,6 +1816,9 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
 
 .story-step {
   position: relative;
+  --story-delay: 0s;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .story-dot {
@@ -1832,11 +1835,16 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
   align-items: center;
   justify-content: center;
   z-index: 2;
-  transform: scale(0.5);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, box-shadow 0.6s ease;
+  opacity: 0.35;
+  transform: scale(0.45);
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--story-delay),
+    opacity 0.45s ease var(--story-delay),
+    box-shadow 0.55s ease var(--story-delay);
 }
 
 .story-step.visible .story-dot {
+  opacity: 1;
   transform: scale(1);
   box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.22);
 }
@@ -1847,6 +1855,43 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
   height: 8px;
   border-radius: 50%;
   background: var(--accent-primary);
+}
+
+/* Card di dalam setiap langkah Love Story muncul bergantian */
+.story-step .inner-glass-card,
+.story-step > div:not(.story-dot) {
+  opacity: 0;
+  transform: translate3d(26px, 18px, 0) scale(0.97);
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--story-delay) + 0.12s),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--story-delay) + 0.12s),
+    box-shadow 0.35s ease;
+}
+
+.story-step:nth-child(even) .inner-glass-card,
+.story-step:nth-child(even) > div:not(.story-dot) {
+  transform: translate3d(-26px, 18px, 0) scale(0.97);
+}
+
+.story-step.visible .inner-glass-card,
+.story-step.visible > div:not(.story-dot) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.story-step.visible .inner-glass-card:hover {
+  transform: translate3d(0, -3px, 0) scale(1);
+  transition-delay: 0s;
+}
+
+/* Reset cepat saat card Love Story keluar layar */
+.story-step:not(.visible) .story-dot,
+.story-step:not(.visible) .inner-glass-card,
+.story-step:not(.visible) > div:not(.story-dot) {
+  transition-delay: 0s !important;
+  transition-duration: 0.25s !important;
 }
 
 /* =========================================
@@ -2552,6 +2597,7 @@ body.locked .floating-dock {
   backface-visibility: hidden;
   transition: opacity 0.22s ease;
 }
+
 /* Reset posisi instan saat elemen keluar dari layar */
 .reveal-couple:not(.visible) .seq-photo,
 .reveal-couple:not(.visible) .seq-photo img,
