@@ -28,7 +28,7 @@
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 1: ADAT JAWA (GUNUNGAN WAYANG & JOGLO)
+   TEMPLATE BUDAYA 1: ADAT JAWA
    ========================================= */
 [data-template="jawa"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fbf3e4 0%, #f1dfc4 50%, #e5cca8 100%);
@@ -57,7 +57,7 @@
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 2: ADAT BALI (BARONG KET, CANDI BENTAR & PENJOR)
+   TEMPLATE BUDAYA 2: ADAT BALI
    ========================================= */
 [data-template="bali"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fff7ed 0%, #ffedd5 48%, #fee2e2 100%);
@@ -86,7 +86,7 @@
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 3: ADAT MINANG (RUMAH GADANG & SUNTIANG)
+   TEMPLATE BUDAYA 3: ADAT MINANG
    ========================================= */
 [data-template="minang"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #fff1f2 0%, #ffe4e6 48%, #fef3c7 100%);
@@ -115,7 +115,7 @@
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 4: ADAT SUNDA (KUJANG & MEGA MENDUNG)
+   TEMPLATE BUDAYA 4: ADAT SUNDA
    ========================================= */
 [data-template="sunda"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #ecfdf5 0%, #ccfbf1 48%, #e0f2fe 100%);
@@ -144,7 +144,7 @@
 }
 
 /* =========================================
-   TEMPLATE BUDAYA 5: ADAT BUGIS / NUSANTARA (KAPAL PINISI)
+   TEMPLATE BUDAYA 5: ADAT BUGIS / NUSANTARA
    ========================================= */
 [data-template="nusantara"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #eff6ff 0%, #dbeafe 48%, #ede9fe 100%);
@@ -173,7 +173,7 @@
 }
 
 /* =========================================
-   TEMPLATE MODERN 2: MIDNIGHT ROYAL GOLD (ART DECO LUXURY)
+   TEMPLATE MODERN 2: MIDNIGHT ROYAL GOLD
    ========================================= */
 [data-template="midnight"] {
   --bg-gradient: radial-gradient(circle at 18% 15%, #1e1b2e 0%, #12101d 52%, #0b0a12 100%);
@@ -202,7 +202,7 @@
 }
 
 /* =========================================
-   TEMPLATE MODERN 3: MODERN EMERALD BOTANICAL
+   TEMPLATE MODERN 3: MODERN EMERALD
    ========================================= */
 [data-template="emerald"] {
   --bg-gradient: radial-gradient(circle at 15% 15%, #ecfdf5 0%, #d1fae5 48%, #e0f2fe 100%);
@@ -256,7 +256,7 @@ body {
   position: relative;
 }
 
-/* Kunci Layar Penuh Saat Sampul Aktif (Anti-Geser & Anti-Celah Putih di HP) */
+/* Kunci Layar Penuh Saat Sampul Aktif */
 html.is-locked,
 body.locked {
   position: fixed;
@@ -268,13 +268,14 @@ body.locked {
   touch-action: none !important;
 }
 
-/* Sembunyikan Konten Utama di Balik Sampul Agar Tidak Membayang */
 html.is-locked header,
 html.is-locked section,
 html.is-locked footer,
+html.is-locked .section-flow-connector,
 body.locked header,
 body.locked section,
-body.locked footer {
+body.locked footer,
+body.locked .section-flow-connector {
   display: none !important;
 }
 
@@ -293,11 +294,354 @@ h1, h2, h3, .font-serif {
   color: var(--text-muted) !important;
 }
 
-/* =========================================
-   TIPOGRAFI MANIS & ROMANTIS PER SESI
-   ========================================= */
+.accent-text {
+  color: var(--accent-primary) !important;
+}
 
-/* 1. Nama Mempelai Utama (Hero & Cover) */
+/* =========================================
+   1. SAMPUL FULL-PHOTO HIDUP (KEN BURNS + TIRAI HALUS)
+   ========================================= */
+#coverOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: #141118;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transition:
+    transform 1.05s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 1.05s;
+}
+
+.cover-photo-bg {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center 25%;
+  animation: kenBurnsAlive 16s ease-in-out infinite alternate;
+  will-change: transform;
+  z-index: 0;
+}
+
+.cover-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(16, 13, 20, 0.88) 0%,
+    rgba(16, 13, 20, 0.45) 45%,
+    rgba(16, 13, 20, 0.25) 100%
+  );
+  z-index: 1;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  color: #ffffff;
+  animation: coverTextRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cover-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cover-editorial-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 11vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.cover-dear {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cover-guest-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.btn-editorial-open {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 2.2rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 2.5px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 2px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-editorial-open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-22deg);
+  animation: btnShimmer 3.8s ease-in-out infinite;
+}
+
+.btn-editorial-open:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Transisi Tirai Mengangkat Halus ke Hero Banner */
+#coverOverlay.opened {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes kenBurnsAlive {
+  0% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+  50% { transform: scale3d(1.07, 1.07, 1) translate3d(-1%, -1%, 0); }
+  100% { transform: scale3d(1.03, 1.03, 1) translate3d(1%, -0.5%, 0); }
+}
+
+@keyframes coverTextRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================
+   2. HERO FULL-PHOTO + JEMBATAN FILMSTRIP BERJALAN
+   ========================================= */
+.hero-editorial-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.hero-photo-banner {
+  position: relative;
+  width: 100%;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1a1620;
+}
+
+.hero-photo-bg {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center 22%;
+  animation: kenBurnsAlive 18s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+  z-index: 0;
+}
+
+.hero-photo-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 13, 20, 0.38) 0%,
+    rgba(16, 13, 20, 0.52) 55%,
+    rgba(16, 13, 20, 0.78) 100%
+  );
+  z-index: 1;
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  padding-bottom: 4.5rem;
+}
+
+.hero-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-editorial-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(3.1rem, 11vw, 4.8rem);
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.42);
+}
+
+/* 4 Kotak Countdown Rounded-Square ala Editorial */
+.hero-countdown-square {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.hero-countdown-square small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  opacity: 0.92;
+  line-height: 1.1;
+}
+
+/* Jembatan Galeri Filmstrip Menumpuk di Batas Bawah Hero */
+.hero-filmstrip-bridge {
+  position: relative;
+  z-index: 5;
+  margin-top: -54px;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.filmstrip-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: filmstripGlide 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-filmstrip-bridge:hover .filmstrip-track {
+  animation-play-state: paused;
+}
+
+.filmstrip-thumb {
+  width: 108px;
+  height: 108px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.filmstrip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.filmstrip-thumb:hover img {
+  transform: scale(1.08);
+}
+
+@keyframes filmstripGlide {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Ikon Musik Berdenyut Halus di Kartu Pembuka */
+.music-badge-pulse {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-primary), var(--gold-foil));
+  color: #ffffff;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45);
+  animation: musicPulseRing 2.4s infinite;
+}
+
+@keyframes musicPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+
+.cultural-opening-title {
+  font-size: clamp(1.75rem, 5.5vw, 2.35rem);
+}
+
+/* Garis Cahaya Penghubung Antar Sesi (Transisi Menyambung Terus) */
+.section-flow-connector {
+  width: 1.5px;
+  height: 38px;
+  margin: 0.25rem auto;
+  background: linear-gradient(180deg, transparent, var(--gold-foil), var(--accent-primary), transparent);
+  opacity: 0.65;
+  position: relative;
+}
+
+.section-flow-connector::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--gold-foil);
+}
+
+/* =========================================
+   TIPOGRAFI ROMANTIS PER SESI
+   ========================================= */
 .couple-name {
   font-family: 'Great Vibes', 'Alex Brush', cursive;
   font-weight: 400;
@@ -310,15 +654,6 @@ h1, h2, h3, .font-serif {
   filter: drop-shadow(0 3px 12px rgba(var(--accent-rgb), 0.22));
 }
 
-.couple-name-hero {
-  font-size: clamp(3.3rem, 11vw, 5.2rem);
-}
-
-.couple-name-cover {
-  font-size: clamp(3.1rem, 10vw, 4.4rem);
-}
-
-/* 2. Judul Utama Setiap Sesi ("Pasangan Berbahagia", "Perjalanan Cinta Kami", dll.) */
 .section-heading {
   font-family: 'Alex Brush', 'Great Vibes', 'Parisienne', cursive;
   font-weight: 400;
@@ -332,7 +667,6 @@ h1, h2, h3, .font-serif {
   filter: drop-shadow(0 2px 10px rgba(var(--accent-rgb), 0.16));
 }
 
-/* 3. Label Kicker di Atas Judul Sesi */
 .section-kicker {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -341,7 +675,6 @@ h1, h2, h3, .font-serif {
   letter-spacing: 1.8px;
 }
 
-/* 4. Nama Lengkap Mempelai di Sesi Profil */
 .couple-name-detail {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -351,7 +684,6 @@ h1, h2, h3, .font-serif {
   color: var(--text-main);
 }
 
-/* 5. Subjudul Peran ("Mempelai Pria" / "Mempelai Wanita") */
 .romantic-role {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -360,7 +692,6 @@ h1, h2, h3, .font-serif {
   letter-spacing: 0.6px;
 }
 
-/* 6. Judul Kartu di Setiap Sesi ("Akad Nikah", "1. Awal Pertemuan", "Kirim Ucapan & Doa") */
 .card-romantic-title {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
@@ -369,19 +700,11 @@ h1, h2, h3, .font-serif {
   color: var(--text-main);
 }
 
-/* 7. Teks Pengantar Puitis & Tanggal Sampul */
 .romantic-lead {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
   font-size: 1.18rem;
   line-height: 1.6;
-}
-
-.romantic-date-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.15rem;
-  letter-spacing: 0.5px;
 }
 
 .ornament-divider {
@@ -398,10 +721,6 @@ h1, h2, h3, .font-serif {
   width: 44px;
   height: 1.5px;
   background: linear-gradient(90deg, transparent, var(--gold-foil), transparent);
-}
-
-.accent-text {
-  color: var(--accent-primary) !important;
 }
 
 /* =========================================
@@ -572,43 +891,10 @@ h1, h2, h3, .font-serif {
   backface-visibility: hidden;
 }
 
-.blob-1 {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  left: -120px;
-  background: var(--blob-1);
-}
-
-.blob-2 {
-  width: 560px;
-  height: 560px;
-  bottom: -80px;
-  right: -140px;
-  background: var(--blob-2);
-  animation-delay: -4s;
-  animation-duration: 17s;
-}
-
-.blob-3 {
-  width: 440px;
-  height: 440px;
-  top: 34%;
-  left: 10%;
-  background: var(--blob-3);
-  animation-delay: -7s;
-  animation-duration: 15s;
-}
-
-.blob-4 {
-  width: 380px;
-  height: 380px;
-  top: 14%;
-  right: 8%;
-  background: var(--blob-4);
-  animation-delay: -10s;
-  animation-duration: 19s;
-}
+.blob-1 { width: 520px; height: 520px; top: -120px; left: -120px; background: var(--blob-1); }
+.blob-2 { width: 560px; height: 560px; bottom: -80px; right: -140px; background: var(--blob-2); animation-delay: -4s; animation-duration: 17s; }
+.blob-3 { width: 440px; height: 440px; top: 34%; left: 10%; background: var(--blob-3); animation-delay: -7s; animation-duration: 15s; }
+.blob-4 { width: 380px; height: 380px; top: 14%; right: 8%; background: var(--blob-4); animation-delay: -10s; animation-duration: 19s; }
 
 @keyframes liquidFloatGPU {
   0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -617,7 +903,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   LIQUID GLASS CARD (STABIL DI MOBILE & ANTI-FLICKER)
+   LIQUID GLASS CARD
    ========================================= */
 .liquid-glass {
   position: relative;
@@ -637,8 +923,8 @@ h1, h2, h3, .font-serif {
   transform: translateZ(0);
   backface-visibility: hidden;
   transition:
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s ease;
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
 }
 
 .liquid-glass::before {
@@ -692,14 +978,13 @@ h1, h2, h3, .font-serif {
   transform: translateZ(0);
 }
 
-.guest-invite-box,
 .wish-card-item {
   background: var(--surface-sub);
   border: 1px solid var(--glass-border-top);
 }
 
 /* =========================================
-   BUTTONS & SHIMMER ANIMATION
+   BUTTONS & FORM INPUTS
    ========================================= */
 .btn-liquid-primary {
   position: relative;
@@ -788,52 +1073,14 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   COVER OVERLAY (PENUH, SOLID LATAR BUDAYA & ANTI-GESER)
-   ========================================= */
-#coverOverlay {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2147483647;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  background: var(--bg-gradient);
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.75s;
-}
-
-#coverOverlay .cover-card {
-  position: relative;
-  z-index: 2;
-}
-
-#coverOverlay.opened {
-  opacity: 0;
-  transform: translate3d(0, -32px, 0) scale(1.04);
-  visibility: hidden;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* =========================================
    HERO STAGGERED ENTRANCE CHOREOGRAPHY
    ========================================= */
 .hero-stagger {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 22px, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.invitation-ready .hero-stagger {
@@ -841,11 +1088,11 @@ body.invitation-ready .hero-stagger {
   transform: translate3d(0, 0, 0);
 }
 
-body.invitation-ready .hero-delay-1 { transition-delay: 0.10s; }
-body.invitation-ready .hero-delay-2 { transition-delay: 0.22s; }
-body.invitation-ready .hero-delay-3 { transition-delay: 0.34s; }
-body.invitation-ready .hero-delay-4 { transition-delay: 0.46s; }
-body.invitation-ready .hero-delay-5 { transition-delay: 0.58s; }
+body.invitation-ready .hero-delay-1 { transition-delay: 0.12s; }
+body.invitation-ready .hero-delay-2 { transition-delay: 0.24s; }
+body.invitation-ready .hero-delay-3 { transition-delay: 0.36s; }
+body.invitation-ready .hero-delay-4 { transition-delay: 0.48s; }
+body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
 
 /* =========================================
    FLOATING & PORTRAIT AURA ANIMATIONS
@@ -976,19 +1223,6 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.58s; }
   filter: brightness(1.03);
 }
 
-/* =========================================
-   COUNTDOWN & GIFT SUB-CARDS
-   ========================================= */
-.countdown-box {
-  min-width: 72px;
-  padding: 0.85rem 0.45rem;
-  border-radius: 22px;
-  background: var(--surface-sub);
-  border: 1.2px solid var(--glass-border-top);
-  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.12);
-  transform: translateZ(0);
-}
-
 @keyframes digitTick {
   0% { transform: scale(1.16); opacity: 0.7; }
   100% { transform: scale(1); opacity: 1; }
@@ -1100,34 +1334,34 @@ body.locked .floating-dock {
    ========================================= */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 26px, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-left {
   opacity: 0;
-  transform: translate3d(-18px, 12px, 0);
+  transform: translate3d(-20px, 14px, 0);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-right {
   opacity: 0;
-  transform: translate3d(18px, 12px, 0);
+  transform: translate3d(20px, 14px, 0);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-zoom {
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale(0.93);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .reveal.visible,
@@ -1144,7 +1378,7 @@ body.locked .floating-dock {
 .reveal-delay-4 { transition-delay: 0.32s; }
 
 /* =========================================
-   ANIMASI KELOPAK BUNGA BERTABURAN (OPENING)
+   ANIMASI KELOPAK BUNGA BERTABURAN
    ========================================= */
 .petal-container {
   position: fixed;
@@ -1170,32 +1404,16 @@ body.locked .floating-dock {
 }
 
 @keyframes petalDrop {
-  0% {
-    transform: translate3d(0, -5vh, 0);
-    opacity: 0;
-  }
-  12% {
-    opacity: var(--petal-opacity, 0.92);
-  }
-  85% {
-    opacity: var(--petal-opacity, 0.85);
-  }
-  100% {
-    transform: translate3d(0, 112vh, 0);
-    opacity: 0;
-  }
+  0% { transform: translate3d(0, -5vh, 0); opacity: 0; }
+  12% { opacity: var(--petal-opacity, 0.92); }
+  85% { opacity: var(--petal-opacity, 0.85); }
+  100% { transform: translate3d(0, 112vh, 0); opacity: 0; }
 }
 
 @keyframes petalSway {
-  0% {
-    transform: translate3d(0, 0, 0) rotate3d(1, 0.6, 0.8, 0deg);
-  }
-  50% {
-    transform: translate3d(var(--sway-x, 42px), 0, 0) rotate3d(0.6, 1, 0.5, 180deg);
-  }
-  100% {
-    transform: translate3d(calc(var(--sway-x, 42px) * -0.7), 0, 0) rotate3d(0.8, 0.4, 1, 360deg);
-  }
+  0% { transform: translate3d(0, 0, 0) rotate3d(1, 0.6, 0.8, 0deg); }
+  50% { transform: translate3d(var(--sway-x, 42px), 0, 0) rotate3d(0.6, 1, 0.5, 180deg); }
+  100% { transform: translate3d(calc(var(--sway-x, 42px) * -0.7), 0, 0) rotate3d(0.8, 0.4, 1, 360deg); }
 }
 
 .wishes-list {
