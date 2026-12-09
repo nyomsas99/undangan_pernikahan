@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 5. KOREOGRAFI SCROLL STABIL (ANTI-FLICKER) & GARIS TIMELINE
+  // 5. KOREOGRAFI SCROLL BERULANG (ATAS & BAWAH, ANTI-KEDIP)
   // =========================================================
   function initScrollChoreography() {
     // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
@@ -369,35 +369,38 @@ document.addEventListener('DOMContentLoaded', () => {
       '.reveal-connector'
     ].join(', ');
 
-    const targets = document.querySelectorAll(animatedSelector);
-
-    // Tampilkan sekali lalu unobserve agar tidak terjadi kedip saat elemen di tepi layar
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.06,
-        rootMargin: '0px 0px -20px 0px'
-      }
-    );
-
-    targets.forEach((el) => observer.observe(el));
-
-    // Garis progres vertikal Love Story & sinkronisasi Floating Dock
+    const targets = Array.from(document.querySelectorAll(animatedSelector));
     const storyTimeline = document.getElementById('storyTimeline');
     const sections = document.querySelectorAll('header[id], section[id]');
     const dockLinks = document.querySelectorAll('.dock-link[href^="#"]');
+    const monogramWatermark = document.querySelector('.monogram-watermark');
 
-    function onScrollFlow() {
+    let scrollTicking = false;
+
+    function updateScrollAnimations() {
+      scrollTicking = false;
       const scrollY = window.scrollY;
       const vh = window.innerHeight;
 
+      // Batas masuk & keluar dengan buffer 45px agar tidak memantul/kedip di tepi layar
+      const enterTopLimit = vh * 0.92;
+      const enterBottomLimit = vh * 0.08;
+      const exitBuffer = 45;
+
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const isVisible = el.classList.contains('visible');
+
+        if (!isVisible) {
+          if (rect.top < enterTopLimit && rect.bottom > enterBottomLimit) {
+            el.classList.add('visible');
+          }
+        } else if (rect.bottom < -exitBuffer || rect.top > vh + exitBuffer) {
+          el.classList.remove('visible');
+        }
+      });
+
+      // Garis progres vertikal Love Story
       if (storyTimeline) {
         const rect = storyTimeline.getBoundingClientRect();
         const triggerPoint = vh * 0.68;
@@ -406,6 +409,12 @@ document.addEventListener('DOMContentLoaded', () => {
         storyTimeline.style.setProperty('--timeline-progress', `${clamped}%`);
       }
 
+      // Parallax halus monogram watermark
+      if (monogramWatermark) {
+        monogramWatermark.style.setProperty('--watermark-y', `${scrollY * 0.08}px`);
+      }
+
+      // Sinkronisasi Floating Dock
       let currentId = 'home';
       sections.forEach((sec) => {
         const top = sec.offsetTop - vh * 0.35;
@@ -419,8 +428,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    window.addEventListener('scroll', onScrollFlow, { passive: true });
-    onScrollFlow();
+    function requestScrollUpdate() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollAnimations);
+      }
+    }
+
+    if (window.weddingLenis) {
+      window.weddingLenis.on('scroll', requestScrollUpdate);
+    }
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate, { passive: true });
+    updateScrollAnimations();
   }
 
   // Efek sorot kaca lembut saat kursor bergerak di desktop
@@ -431,6 +451,20 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     });
   });
+
+  // Kilau holografik pada VIP Guest E-Pass
+  const vipEpassCard = document.querySelector('.vip-epass-card');
+  if (vipEpassCard) {
+    const updateFoil = (clientX, clientY) => {
+      const rect = vipEpassCard.getBoundingClientRect();
+      vipEpassCard.style.setProperty('--foil-x', `${clientX - rect.left}px`);
+      vipEpassCard.style.setProperty('--foil-y', `${clientY - rect.top}px`);
+    };
+    vipEpassCard.addEventListener('mousemove', (e) => updateFoil(e.clientX, e.clientY));
+    vipEpassCard.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) updateFoil(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+  }
 
   // =========================================================
   // 6. COUNTDOWN TIMER REAL-TIME & SIMPAN KALENDER (.ICS)
@@ -773,26 +807,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ALLOW_MULTIPLE_RSVP) {
         if (messageEl) messageEl.value = '';
       } else {
-        // Parallax halus monogram watermark & kilau holografik VIP E-Pass
-        const monogramWatermark = document.querySelector('.monogram-watermark');
-        if (monogramWatermark) {
-          window.addEventListener('scroll', () => {
-            monogramWatermark.style.setProperty('--watermark-y', `${window.scrollY * 0.08}px`);
-          }, { passive: true });
-        }
-
-        const vipEpassCard = document.querySelector('.vip-epass-card');
-        if (vipEpassCard) {
-          const updateFoil = (clientX, clientY) => {
-            const rect = vipEpassCard.getBoundingClientRect();
-            vipEpassCard.style.setProperty('--foil-x', `${clientX - rect.left}px`);
-            vipEpassCard.style.setProperty('--foil-y', `${clientY - rect.top}px`);
-          };
-          vipEpassCard.addEventListener('mousemove', (e) => updateFoil(e.clientX, e.clientY));
-          vipEpassCard.addEventListener('touchmove', (e) => {
-            if (e.touches[0]) updateFoil(e.touches[0].clientX, e.touches[0].clientY);
-          }, { passive: true });
-        }
         checkDeviceLock();
       }
     });

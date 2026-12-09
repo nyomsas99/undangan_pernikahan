@@ -2552,3 +2552,20 @@ body.locked .floating-dock {
   backface-visibility: hidden;
   transition: opacity 0.22s ease;
 }
+/* Reset posisi instan saat elemen keluar dari layar */
+.reveal-couple:not(.visible) .seq-photo,
+.reveal-couple:not(.visible) .seq-photo img,
+.reveal-couple:not(.visible) .seq-label,
+.reveal-couple:not(.visible) .seq-box,
+.reveal-couple:not(.visible) .seq-box-content,
+.reveal-curtain:not(.visible) .inner-flow-1,
+.reveal-curtain:not(.visible) .inner-flow-2,
+.reveal-curtain:not(.visible) .inner-flow-3,
+.reveal-delay-1:not(.visible),
+.reveal-delay-2:not(.visible),
+.reveal-delay-3:not(.visible),
+.reveal-delay-4:not(.visible),
+.reveal-delay-5:not(.visible) {
+  transition-delay: 0s !important;
+  transition-duration: 0.25s !important;
+}
