@@ -318,9 +318,9 @@ h1, h2, h3, .font-serif {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   transition:
-    transform 1.05s cubic-bezier(0.77, 0, 0.175, 1),
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 1.05s;
+    transform 1.1s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 1.1s;
 }
 
 .cover-photo-bg {
@@ -427,7 +427,6 @@ h1, h2, h3, .font-serif {
   transform: translateY(-2px);
 }
 
-/* Transisi Tirai Mengangkat Halus ke Hero Banner */
 #coverOverlay.opened {
   transform: translate3d(0, -100%, 0);
   opacity: 0;
@@ -443,14 +442,8 @@ h1, h2, h3, .font-serif {
 }
 
 @keyframes coverTextRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* =========================================
@@ -518,7 +511,6 @@ h1, h2, h3, .font-serif {
   text-shadow: 0 4px 22px rgba(0, 0, 0, 0.42);
 }
 
-/* 4 Kotak Countdown Rounded-Square ala Editorial */
 .hero-countdown-square {
   width: 74px;
   height: 74px;
@@ -542,7 +534,6 @@ h1, h2, h3, .font-serif {
   line-height: 1.1;
 }
 
-/* Jembatan Galeri Filmstrip Menumpuk di Batas Bawah Hero */
 .hero-filmstrip-bridge {
   position: relative;
   z-index: 5;
@@ -591,7 +582,6 @@ h1, h2, h3, .font-serif {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Ikon Musik Berdenyut Halus di Kartu Pembuka */
 .music-badge-pulse {
   width: 34px;
   height: 34px;
@@ -616,14 +606,26 @@ h1, h2, h3, .font-serif {
   font-size: clamp(1.75rem, 5.5vw, 2.35rem);
 }
 
-/* Garis Cahaya Penghubung Antar Sesi (Transisi Menyambung Terus) */
+/* =========================================
+   GARIS CAHAYA PENGHUBUNG ANTAR SESI (MENGALIR SAAT SCROLL)
+   ========================================= */
 .section-flow-connector {
   width: 1.5px;
-  height: 38px;
-  margin: 0.25rem auto;
+  height: 46px;
+  margin: 0.35rem auto;
   background: linear-gradient(180deg, transparent, var(--gold-foil), var(--accent-primary), transparent);
-  opacity: 0.65;
+  opacity: 0;
+  transform: scaleY(0.15);
+  transform-origin: top center;
   position: relative;
+  transition:
+    opacity 0.7s ease,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-flow-connector.visible {
+  opacity: 0.78;
+  transform: scaleY(1);
 }
 
 .section-flow-connector::after {
@@ -631,12 +633,225 @@ h1, h2, h3, .font-serif {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--gold-foil);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px var(--gold-foil);
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 0 12px var(--gold-foil);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+}
+
+.section-flow-connector.visible::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* =========================================
+   3. PROFIL MEMPELAI EDITORIAL (TRANSISI BERURUTAN)
+   ========================================= */
+.editorial-couple-wrapper {
+  max-width: 540px;
+}
+
+.editorial-person {
+  position: relative;
+}
+
+.editorial-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.editorial-photo-frame {
+  flex: 1 1 auto;
+  aspect-ratio: 3 / 4;
+  max-height: 430px;
+  border: 6px solid rgba(var(--accent-rgb), 0.78);
+  background: var(--surface-sub);
+  box-shadow: 0 18px 38px rgba(var(--accent-rgb), 0.18);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.editorial-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Label Teks Vertikal "THE GROOM" & "THE BRIDE" */
+.editorial-side-label {
+  flex: 0 0 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  user-select: none;
+  padding-bottom: 2.5rem;
+}
+
+.editorial-side-label .vertical-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 7vw, 2.75rem);
+  letter-spacing: 5px;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.editorial-side-label .horizontal-prefix {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  margin-top: 0.55rem;
+}
+
+/* Kotak Informasi Bertumpuk (Overlapping Card) */
+.editorial-info-box {
+  position: relative;
+  z-index: 3;
+  width: 84%;
+  margin-top: -64px;
+  padding: 1.65rem 1.5rem;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.92) 0%, var(--accent-dark) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 18px 36px rgba(var(--accent-rgb), 0.26);
+}
+
+[data-template="midnight"] .editorial-info-box {
+  background: linear-gradient(135deg, rgba(72, 54, 18, 0.95) 0%, rgba(36, 27, 12, 0.96) 100%);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #f8f3e6;
+}
+
+.groom-info {
+  margin-left: auto;
+  text-align: left;
+}
+
+.bride-info {
+  margin-right: auto;
+  text-align: right;
+}
+
+.editorial-person-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 5.8vw, 2.1rem);
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.editorial-person-meta {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.editorial-ig-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-ig-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.editorial-ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+
+/* =========================================================
+   KOREOGRAFI BERURUTAN: FOTO DULU (0s) -> LABEL (0.3s) -> KOTAK NAMA (0.62s)
+   ========================================================= */
+.reveal-couple .seq-photo {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.95);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+}
+
+.reveal-couple .seq-photo img {
+  transform: scale(1.14);
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+
+.reveal-couple .seq-label {
+  opacity: 0;
+  transform: translate3d(0, -26px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.32s,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s;
+}
+
+/* Kotak nama muncul TERPISAH setelah foto selesai tampil */
+.reveal-couple.groom-block .seq-box {
+  opacity: 0;
+  transform: translate3d(46px, 24px, 0) scale(0.96);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.62s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.62s;
+}
+
+.reveal-couple.bride-block .seq-box {
+  opacity: 0;
+  transform: translate3d(-46px, 24px, 0) scale(0.96);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.62s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.62s;
+}
+
+/* Teks di dalam kotak ikut muncul bertahap setelah kotaknya mendarat */
+.reveal-couple .seq-box-content {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.7s ease 0.85s,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.85s;
+}
+
+/* Saat Memasuki Layar */
+.reveal-couple.visible .seq-photo,
+.reveal-couple.visible .seq-label,
+.reveal-couple.visible .seq-box,
+.reveal-couple.visible .seq-box-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-couple.visible .seq-photo img {
+  transform: scale(1);
+}
+
+.reveal-couple.visible:hover .seq-photo img {
+  transform: scale(1.05);
 }
 
 /* =========================================
@@ -673,23 +888,6 @@ h1, h2, h3, .font-serif {
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 1.8px;
-}
-
-.couple-name-detail {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  line-height: 1.25;
-  color: var(--text-main);
-}
-
-.romantic-role {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.6px;
 }
 
 .card-romantic-title {
@@ -903,7 +1101,7 @@ h1, h2, h3, .font-serif {
 }
 
 /* =========================================
-   LIQUID GLASS CARD
+   LIQUID GLASS CARD & FOIL SWEEP
    ========================================= */
 .liquid-glass {
   position: relative;
@@ -981,6 +1179,12 @@ h1, h2, h3, .font-serif {
 .wish-card-item {
   background: var(--surface-sub);
   border: 1px solid var(--glass-border-top);
+  animation: wishPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes wishPopIn {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* =========================================
@@ -1077,10 +1281,10 @@ h1, h2, h3, .font-serif {
    ========================================= */
 .hero-stagger {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 26px, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body.invitation-ready .hero-stagger {
@@ -1088,15 +1292,11 @@ body.invitation-ready .hero-stagger {
   transform: translate3d(0, 0, 0);
 }
 
-body.invitation-ready .hero-delay-1 { transition-delay: 0.12s; }
-body.invitation-ready .hero-delay-2 { transition-delay: 0.24s; }
-body.invitation-ready .hero-delay-3 { transition-delay: 0.36s; }
-body.invitation-ready .hero-delay-4 { transition-delay: 0.48s; }
-body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
+body.invitation-ready .hero-delay-1 { transition-delay: 0.15s; }
+body.invitation-ready .hero-delay-2 { transition-delay: 0.30s; }
+body.invitation-ready .hero-delay-3 { transition-delay: 0.45s; }
+body.invitation-ready .hero-delay-4 { transition-delay: 0.60s; }
 
-/* =========================================
-   FLOATING & PORTRAIT AURA ANIMATIONS
-   ========================================= */
 @keyframes floatGentle {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -6px, 0); }
@@ -1106,190 +1306,13 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
   animation: floatGentle 4.8s ease-in-out infinite;
 }
 
-@keyframes avatarAura {
-  0%, 100% {
-    box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.24), 0 0 0 0 rgba(var(--accent-rgb), 0.22);
-  }
-  50% {
-    box-shadow: 0 16px 34px rgba(var(--accent-rgb), 0.32), 0 0 0 8px rgba(var(--accent-rgb), 0);
-  }
-}
-
-.avatar-ring {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  padding: 6px;
-  background: linear-gradient(135deg, var(--gold-foil), rgba(255, 255, 255, 0.45));
-  animation: avatarAura 3.8s ease-in-out infinite;
-  margin: 0 auto 1.25rem;
-}
-
-.avatar-ring img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.liquid-glass:hover .avatar-ring img {
-  transform: scale(1.05);
-}
 /* =========================================
-   PROFIL MEMPELAI EDITORIAL ASIMETRIS
-   ========================================= */
-.editorial-couple-wrapper {
-  max-width: 540px;
-}
-
-.editorial-person {
-  position: relative;
-}
-
-.editorial-top-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.editorial-photo-frame {
-  flex: 1 1 auto;
-  aspect-ratio: 3 / 4;
-  max-height: 430px;
-  border: 6px solid rgba(var(--accent-rgb), 0.78);
-  background: var(--surface-sub);
-  box-shadow: 0 18px 38px rgba(var(--accent-rgb), 0.18);
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-}
-
-.editorial-photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.editorial-person:hover .editorial-photo-frame img {
-  transform: scale(1.05);
-}
-
-/* Label Teks Vertikal "THE GROOM" & "THE BRIDE" */
-.editorial-side-label {
-  flex: 0 0 58px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent-primary);
-  user-select: none;
-  padding-bottom: 2.5rem;
-}
-
-.editorial-side-label .vertical-word {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: clamp(2.15rem, 7vw, 2.75rem);
-  letter-spacing: 5px;
-  line-height: 1;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.editorial-side-label .horizontal-prefix {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 2px;
-  margin-top: 0.55rem;
-}
-
-/* Kotak Informasi Bertumpuk (Overlapping Card) */
-.editorial-info-box {
-  position: relative;
-  z-index: 3;
-  width: 84%;
-  margin-top: -64px;
-  padding: 1.65rem 1.5rem;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.92) 0%, var(--accent-dark) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 18px 36px rgba(var(--accent-rgb), 0.26);
-}
-
-[data-template="midnight"] .editorial-info-box {
-  background: linear-gradient(135deg, rgba(72, 54, 18, 0.95) 0%, rgba(36, 27, 12, 0.96) 100%);
-  border-color: rgba(250, 204, 21, 0.45);
-  color: #f8f3e6;
-}
-
-/* Posisi Groom (Menumpuk Kanan Bawah, Rata Kiri) */
-.groom-info {
-  margin-left: auto;
-  text-align: left;
-}
-
-/* Posisi Bride (Menumpuk Kiri Bawah, Rata Kanan) */
-.bride-info {
-  margin-right: auto;
-  text-align: right;
-}
-
-.editorial-person-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: clamp(1.65rem, 5.8vw, 2.1rem);
-  line-height: 1.15;
-  color: #ffffff;
-}
-
-.editorial-person-meta {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(0.95rem, 3.4vw, 1.08rem);
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.editorial-ig-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  text-decoration: none;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.editorial-ig-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.28);
-  transform: translateY(-2px);
-}
-
-/* Simbol "&" Penghubung */
-.editorial-ampersand {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: 3.4rem;
-  line-height: 1;
-  color: var(--accent-primary);
-  opacity: 0.85;
-}
-/* =========================================
-   LOVE STORY TIMELINE
+   LOVE STORY TIMELINE (GARIS PROGRES DINAMIS)
    ========================================= */
 .story-timeline {
   position: relative;
   padding-left: 2.25rem;
+  --timeline-progress: 0%;
 }
 
 .story-timeline::before {
@@ -1299,8 +1322,22 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
   top: 8px;
   bottom: 8px;
   width: 2.5px;
-  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.25), var(--gold-foil), rgba(var(--accent-rgb), 0.3));
+  background: rgba(var(--accent-rgb), 0.18);
   border-radius: 2px;
+}
+
+.story-timeline::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  height: var(--timeline-progress, 0%);
+  max-height: calc(100% - 16px);
+  width: 2.5px;
+  background: linear-gradient(180deg, var(--accent-primary), var(--gold-foil));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+  border-radius: 2px;
+  transition: height 0.25s ease-out;
 }
 
 .story-step {
@@ -1316,10 +1353,18 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
   border-radius: 50%;
   background: var(--pill-bg);
   border: 2px solid var(--accent-primary);
-  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.16);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
+  transform: scale(0.5);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, box-shadow 0.6s ease;
+}
+
+.story-step.visible .story-dot {
+  transform: scale(1);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.22);
 }
 
 .story-dot::after {
@@ -1362,7 +1407,7 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
   width: 100%;
   height: 240px;
   object-fit: cover;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
 .gallery-item:hover img {
@@ -1380,7 +1425,12 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
   animation: digitTick 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* =========================================
+   GIFT SUBCARD DENGAN KILAU EMAS HALUS
+   ========================================= */
 .gift-subcard {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-sub);
   border: 1.2px solid var(--glass-border-top);
   border-radius: 22px;
@@ -1390,6 +1440,27 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
 .gift-subcard:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.16);
+}
+
+.foil-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.visible .foil-sweep::after {
+  animation: cardFoilGlide 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s 1;
+}
+
+@keyframes cardFoilGlide {
+  from { left: -100%; }
+  to { left: 160%; }
 }
 
 /* =========================================
@@ -1427,14 +1498,8 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
 }
 
 @keyframes dockSlideUp {
-  from {
-    opacity: 0;
-    transform: translate3d(-50%, 30px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { opacity: 0; transform: translate3d(-50%, 30px, 0); }
+  to { opacity: 1; transform: translate3d(-50%, 0, 0); }
 }
 
 html.is-locked .floating-dock,
@@ -1476,53 +1541,96 @@ body.locked .floating-dock {
   background: var(--pill-bg) !important;
 }
 
-/* =========================================
-   MULTI-DIRECTIONAL SCROLL REVEAL ANIMATIONS
-   ========================================= */
+/* =========================================================
+   SISTEM TRANSISI SCROLL MENGALIR UNTUK SELURUH BAGIAN
+   ========================================================= */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 34px, 0);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-left {
+.reveal-left,
+.reveal-story-left {
   opacity: 0;
-  transform: translate3d(-20px, 14px, 0);
+  transform: translate3d(-34px, 16px, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-right {
+.reveal-right,
+.reveal-story-right {
   opacity: 0;
-  transform: translate3d(20px, 14px, 0);
+  transform: translate3d(34px, 16px, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-zoom {
   opacity: 0;
-  transform: scale(0.93);
+  transform: translate3d(0, 18px, 0) scale(0.9);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kartu Pembuka & Penutup dengan Elemen Dalam Berurutan */
+.reveal-curtain {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(0.97);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-curtain .inner-flow-1,
+.reveal-curtain .inner-flow-2,
+.reveal-curtain .inner-flow-3 {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-curtain.visible .inner-flow-1 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.18s;
+}
+
+.reveal-curtain.visible .inner-flow-2 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.36s;
+}
+
+.reveal-curtain.visible .inner-flow-3 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.54s;
 }
 
 .reveal.visible,
 .reveal-left.visible,
 .reveal-right.visible,
-.reveal-zoom.visible {
+.reveal-story-left.visible,
+.reveal-story-right.visible,
+.reveal-zoom.visible,
+.reveal-curtain.visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.26s; }
+.reveal-delay-3 { transition-delay: 0.40s; }
+.reveal-delay-4 { transition-delay: 0.54s; }
+.reveal-delay-5 { transition-delay: 0.68s; }
 
 /* =========================================
    ANIMASI KELOPAK BUNGA BERTABURAN
