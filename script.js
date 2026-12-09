@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // 4. BUKA SAMPUL, MUSIK LATAR & KELOPAK BUNGA
+  // 4. BUKA SAMPUL, KETIK NAMA MEMPELAI, MUSIK & KELOPAK BUNGA
   // =========================================================
   const coverOverlay = document.getElementById('coverOverlay');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
@@ -148,8 +148,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicToggleBtn = document.getElementById('musicToggleBtn');
   const musicIcon = document.getElementById('musicIcon');
   const petalContainer = document.getElementById('petalContainer');
+  const coverTitleEl = document.querySelector('.cover-editorial-title');
+  const heroTitleEl = document.querySelector('.hero-editorial-title');
 
   let isMusicPlaying = false;
+
+  function prepareTypewriter(el) {
+    if (!el) return '';
+    if (!el.dataset.fullText) {
+      el.dataset.fullText = el.textContent.trim();
+    }
+    if (el._typeTimeout) clearTimeout(el._typeTimeout);
+    if (el._typeInterval) clearInterval(el._typeInterval);
+
+    el.innerHTML =
+      '<span class="typed-couple-text"></span><span class="typing-caret" aria-hidden="true"></span>';
+    return el.dataset.fullText;
+  }
+
+  function typeCoupleTitle(el, speed = 155, startDelay = 350) {
+    if (!el) return;
+    const fullText = prepareTypewriter(el);
+    const textSpan = el.querySelector('.typed-couple-text');
+    const caretSpan = el.querySelector('.typing-caret');
+
+    let index = 0;
+    el._typeTimeout = setTimeout(() => {
+      el._typeInterval = setInterval(() => {
+        if (index < fullText.length) {
+          textSpan.textContent += fullText.charAt(index);
+          index++;
+        } else {
+          clearInterval(el._typeInterval);
+          setTimeout(() => {
+            if (caretSpan) caretSpan.classList.add('is-done');
+          }, 900);
+        }
+      }, speed);
+    }, startDelay);
+  }
+
+  // Jalankan ketikan perlahan pada sampul depan saat halaman dimuat
+  if (coverTitleEl) {
+    typeCoupleTitle(coverTitleEl, 155, 400);
+  }
 
   function setMusicState(play) {
     if (!bgMusic) return;
@@ -204,11 +246,16 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('locked');
       window.scrollTo(0, 0);
 
+      // Kosongkan dulu teks di bawah "The Wedding of" sebelum sampul terbuka
+      prepareTypewriter(heroTitleEl);
+
       if (coverOverlay) coverOverlay.classList.add('opened');
 
       requestAnimationFrame(() => {
         document.body.classList.add('invitation-ready');
         initScrollChoreography();
+        // Mulai ketik perlahan tepat setelah sampul terbuka
+        typeCoupleTitle(heroTitleEl, 155, 750);
       });
 
       setMusicState(true);
@@ -225,6 +272,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   // 5. KOREOGRAFI SCROLL MENGALIR & GARIS TIMELINE DINAMIS
   // =========================================================
+  const modalPreviewImg = document.getElementById('modalPreviewImg');
+
   function initScrollChoreography() {
     // Gandakan item filmstrip otomatis agar menutup penuh layar laptop/monitor lebar
     const filmstripTrack = document.getElementById('filmstripTrack');
@@ -241,6 +290,25 @@ document.addEventListener('DOMContentLoaded', () => {
           filmstripTrack.appendChild(clone);
         });
       }
+    }
+
+    // Ketik ulang judul utama jika user scroll ke bawah lalu kembali ke atas
+    let heroWasOutOfView = false;
+    if (heroTitleEl) {
+      const heroTitleObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              heroWasOutOfView = true;
+            } else if (heroWasOutOfView) {
+              heroWasOutOfView = false;
+              typeCoupleTitle(heroTitleEl, 155, 250);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      heroTitleObserver.observe(heroTitleEl);
     }
 
     const animatedSelector = [
@@ -371,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
   // =========================================================
   // 7B. BUKA / TUTUP MENU WEDDING GIFT SAAT TOMBOL DIKLIK
   // =========================================================
@@ -389,7 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const modalPreviewImg = document.getElementById('modalPreviewImg');
   document.querySelectorAll('.gallery-item').forEach((item) => {
     item.addEventListener('click', () => {
       if (modalPreviewImg && item.dataset.img) {

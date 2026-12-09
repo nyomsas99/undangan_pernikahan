@@ -1957,3 +1957,48 @@ body.locked .floating-dock {
   background: rgba(var(--accent-rgb), 0.35);
   border-radius: 10px;
 }
+/* =========================================
+   EFEK KETIK PERLAHAN PADA JUDUL MEMPELAI
+   ========================================= */
+.cover-editorial-title,
+.hero-editorial-title {
+  min-height: 1.28em;
+}
+
+.typed-couple-text {
+  display: inline;
+  letter-spacing: 0.5px;
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.82em;
+  margin-left: 5px;
+  vertical-align: -0.06em;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.85;
+  animation: caretBlink 0.75s ease-in-out infinite;
+  transition: opacity 0.45s ease;
+}
+
+.typing-caret.is-done {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes caretBlink {
+  0%, 45% {
+    opacity: 0.9;
+  }
+  55%, 100% {
+    opacity: 0;
+  }
+}
+
+body.invitation-ready .hero-editorial-title.hero-stagger {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.15s;
+}
