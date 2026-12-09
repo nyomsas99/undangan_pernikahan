@@ -271,12 +271,13 @@ function launchFlowerPetals(count = 42) {
 
 document.getElementById('openInvitationBtn').addEventListener('click', () => {
   document.getElementById('coverOverlay').classList.add('opened');
+  document.documentElement.classList.remove('is-locked');
   document.body.classList.remove('locked');
   document.body.classList.add('invitation-ready');
+  window.scrollTo(0, 0);
   setMusicState(true);
   launchFlowerPetals(42);
 });
-
 // 6. Hitung Mundur Acara dengan Animasi Pop Lembut pada Angka
 const targetDate = new Date('2026-12-19T08:00:00+07:00').getTime();
 function setDigitWithPop(id, value) {
