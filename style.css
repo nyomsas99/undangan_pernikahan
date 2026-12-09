@@ -1136,7 +1136,154 @@ body.invitation-ready .hero-delay-5 { transition-delay: 0.62s; }
 .liquid-glass:hover .avatar-ring img {
   transform: scale(1.05);
 }
+/* =========================================
+   PROFIL MEMPELAI EDITORIAL ASIMETRIS
+   ========================================= */
+.editorial-couple-wrapper {
+  max-width: 540px;
+}
 
+.editorial-person {
+  position: relative;
+}
+
+.editorial-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.editorial-photo-frame {
+  flex: 1 1 auto;
+  aspect-ratio: 3 / 4;
+  max-height: 430px;
+  border: 6px solid rgba(var(--accent-rgb), 0.78);
+  background: var(--surface-sub);
+  box-shadow: 0 18px 38px rgba(var(--accent-rgb), 0.18);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.editorial-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-person:hover .editorial-photo-frame img {
+  transform: scale(1.05);
+}
+
+/* Label Teks Vertikal "THE GROOM" & "THE BRIDE" */
+.editorial-side-label {
+  flex: 0 0 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  user-select: none;
+  padding-bottom: 2.5rem;
+}
+
+.editorial-side-label .vertical-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 7vw, 2.75rem);
+  letter-spacing: 5px;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.editorial-side-label .horizontal-prefix {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  margin-top: 0.55rem;
+}
+
+/* Kotak Informasi Bertumpuk (Overlapping Card) */
+.editorial-info-box {
+  position: relative;
+  z-index: 3;
+  width: 84%;
+  margin-top: -64px;
+  padding: 1.65rem 1.5rem;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.92) 0%, var(--accent-dark) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 18px 36px rgba(var(--accent-rgb), 0.26);
+}
+
+[data-template="midnight"] .editorial-info-box {
+  background: linear-gradient(135deg, rgba(72, 54, 18, 0.95) 0%, rgba(36, 27, 12, 0.96) 100%);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #f8f3e6;
+}
+
+/* Posisi Groom (Menumpuk Kanan Bawah, Rata Kiri) */
+.groom-info {
+  margin-left: auto;
+  text-align: left;
+}
+
+/* Posisi Bride (Menumpuk Kiri Bawah, Rata Kanan) */
+.bride-info {
+  margin-right: auto;
+  text-align: right;
+}
+
+.editorial-person-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 5.8vw, 2.1rem);
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.editorial-person-meta {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.editorial-ig-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-ig-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+/* Simbol "&" Penghubung */
+.editorial-ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
 /* =========================================
    LOVE STORY TIMELINE
    ========================================= */
