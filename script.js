@@ -1,12 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
-  // 1. KONFIGURASI UTAMA (TANGGAL ACARA & OPSIONAL GOOGLE SHEETS)
+  // 1. KONFIGURASI UTAMA (TANGGAL ACARA & GOOGLE SHEETS RSVP)
   // =========================================================
   const WEDDING_TARGET_DATE = new Date('2026-12-19T08:00:00+07:00').getTime();
-  // Isi URL Web App Google Apps Script jika ingin RSVP tersinkron ke Google Sheets
-  const GAS_WEBAPP_URL = '';
-  const WISHES_STORAGE_KEY = 'wedding_rsvp_wishes_v1';
-  const DEVICE_LOCK_KEY = 'wedding_rsvp_submitted_v1';
+
+  // URL Web App Google Apps Script Anda
+  const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyb48IAz6q6H3uhUWtRkRZjOQKJNJ9Zrz_X-bjLFE2Fnsha5iSEMtBdyX_tvogLzbDCKw/exec';
+
+  // Ubah ke true jika ingin 1 perangkat bisa mengirim ucapan berkali-kali
+  const ALLOW_MULTIPLE_RSVP = false;
+
+  const WISHES_STORAGE_KEY = 'wedding_rsvp_wishes_v2';
+  const DEVICE_LOCK_KEY = 'wedding_rsvp_submitted_v2';
   const TEMPLATE_STORAGE_KEY = 'wedding_luxury_template';
 
   const TEMPLATES = {
@@ -58,6 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const guestParam = urlParams.get('to');
   const lockedTemplateParam = urlParams.get('template') || urlParams.get('theme');
+
+  // Buka kunci form RSVP jika URL diberi ?reset_rsvp=1 (untuk uji coba)
+  if (urlParams.get('reset_rsvp') === '1') {
+    localStorage.removeItem(DEVICE_LOCK_KEY);
+  }
 
   const guestNameDisplay = document.getElementById('guestNameDisplay');
   const senderNameInput = document.getElementById('senderName');
@@ -119,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const initialTpl = lockedTemplateParam || localStorage.getItem(TEMPLATE_STORAGE_KEY) || 'default';
   applyTemplate(initialTpl, !lockedTemplateParam);
 
-  // Jika link berasal dari generator.html (?template=...), kunci tombol ganti tema untuk tamu
   if (lockedTemplateParam && openThemeStudioBtn) {
     openThemeStudioBtn.classList.add('d-none');
   }
@@ -217,6 +226,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. KOREOGRAFI SCROLL MENGALIR & GARIS TIMELINE DINAMIS
   // =========================================================
   function initScrollChoreography() {
+    // Gandakan item filmstrip otomatis agar menutup penuh layar laptop/monitor lebar
+    const filmstripTrack = document.getElementById('filmstripTrack');
+    if (filmstripTrack && filmstripTrack.children.length > 0) {
+      const baseItems = Array.from(filmstripTrack.children).slice(0, 5);
+      while (filmstripTrack.scrollWidth < window.innerWidth * 2.4) {
+        baseItems.forEach((item) => {
+          const clone = item.cloneNode(true);
+          clone.addEventListener('click', () => {
+            if (modalPreviewImg && clone.dataset.img) {
+              modalPreviewImg.src = clone.dataset.img;
+            }
+          });
+          filmstripTrack.appendChild(clone);
+        });
+      }
+    }
+
     const animatedSelector = [
       '.reveal',
       '.reveal-left',
@@ -231,26 +257,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targets = document.querySelectorAll(animatedSelector);
 
-    // rootMargin negatif di bawah memastikan animasi berurutan (foto dulu, lalu kotak nama)
-    // terlihat utuh di depan mata pengguna saat scroll masuk ke area pandang
+    // Animasi berulang setiap kali user scroll ke bawah maupun ke atas
     const observer = new IntersectionObserver(
-      (entries, obs) => {
+      (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
+          } else {
+            entry.target.classList.remove('visible');
           }
         });
       },
       {
-        threshold: 0.16,
-        rootMargin: '0px 0px -55px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -25px 0px'
       }
     );
 
     targets.forEach((el) => observer.observe(el));
 
-    // Garis progres vertikal Love Story yang memanjang saat di-scroll
+    // Garis progres vertikal Love Story & sinkronisasi Floating Dock
     const storyTimeline = document.getElementById('storyTimeline');
     const sections = document.querySelectorAll('header[id], section[id]');
     const dockLinks = document.querySelectorAll('.dock-link[href^="#"]');
@@ -267,7 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
         storyTimeline.style.setProperty('--timeline-progress', `${clamped}%`);
       }
 
-      // Sinkronisasi ikon aktif pada Floating Dock
       let currentId = 'home';
       sections.forEach((sec) => {
         const top = sec.offsetTop - vh * 0.35;
@@ -285,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onScrollFlow();
   }
 
-  // Efek sorot kaca lembut saat kursor bergerak di layar desktop
+  // Efek sorot kaca lembut saat kursor bergerak di desktop
   document.querySelectorAll('.liquid-glass').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -370,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // 8. RSVP & UCAPAN DOA (1 PERANGKAT = 1 KIRIMAN)
+  // 8. RSVP & UCAPAN DOA (TERHUBUNG GOOGLE SHEETS)
   // =========================================================
   const rsvpForm = document.getElementById('rsvpForm');
   const rsvpLockedBox = document.getElementById('rsvpLockedBox');
@@ -421,7 +446,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let berhalanganTotal = 0;
 
     list.forEach((item) => {
-      if (item.status === 'Hadir') hadirTotal++;
+      const st = String(item.status || '').toLowerCase();
+      if (st === 'hadir') hadirTotal++;
       else berhalanganTotal++;
     });
 
@@ -431,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     wishesContainer.innerHTML = list
       .map((item, idx) => {
-        const isHadir = item.status === 'Hadir';
+        const isHadir = String(item.status || '').toLowerCase() === 'hadir';
         const badgeClass = isHadir ? 'text-bg-success' : 'text-bg-secondary';
         return `
           <div class="wish-card-item p-3 rounded-4" style="animation-delay: ${Math.min(idx * 0.08, 0.45)}s;">
@@ -448,6 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function checkDeviceLock() {
+    if (ALLOW_MULTIPLE_RSVP) return;
     try {
       const saved = JSON.parse(localStorage.getItem(DEVICE_LOCK_KEY) || 'null');
       if (saved && rsvpForm && rsvpLockedBox) {
@@ -463,50 +490,94 @@ document.addEventListener('DOMContentLoaded', () => {
     const localList = getStoredWishes();
     renderWishes(localList);
 
-    if (GAS_WEBAPP_URL) {
-      try {
-        const res = await fetch(GAS_WEBAPP_URL);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(data));
-          renderWishes(data);
-        }
-      } catch (e) {}
+    if (!GAS_WEBAPP_URL || !GAS_WEBAPP_URL.startsWith('http')) return;
+
+    try {
+      const fetchUrl = `${GAS_WEBAPP_URL}${GAS_WEBAPP_URL.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const res = await fetch(fetchUrl);
+      const json = await res.json();
+      const rawList = Array.isArray(json)
+        ? json
+        : (json && (json.data || json.wishes || json.records || json.result));
+
+      if (Array.isArray(rawList) && rawList.length > 0) {
+        const normalized = rawList.map((item) => ({
+          name: item.name || item.nama || 'Tamu',
+          status: item.status || item.kehadiran || 'Hadir',
+          message: item.message || item.ucapan || '',
+          time: item.time || item.waktu || 'Baru saja'
+        }));
+        localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(normalized));
+        renderWishes(normalized);
+      }
+    } catch (err) {
+      console.error('Gagal memuat ucapan dari Google Sheets:', err);
     }
   }
 
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const status = document.getElementById('attendanceStatus').value;
-      const message = document.getElementById('wishMessage').value.trim();
+
+      const nameEl = document.getElementById('senderName');
+      const statusEl = document.getElementById('attendanceStatus');
+      const messageEl = document.getElementById('wishMessage');
+      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+
+      const name = nameEl ? nameEl.value.trim() : '';
+      const status = statusEl ? statusEl.value : 'Hadir';
+      const message = messageEl ? messageEl.value.trim() : '';
       if (!name || !message) return;
+
+      const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Mengirim...';
+      }
 
       const newEntry = {
         name,
+        nama: name,
         status,
+        kehadiran: status,
         message,
+        ucapan: message,
         time: 'Baru saja'
       };
 
       const currentList = getStoredWishes();
       const updatedList = [newEntry, ...currentList];
       localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(updatedList));
-      localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify({ name, status }));
+
+      if (!ALLOW_MULTIPLE_RSVP) {
+        localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify({ name, status }));
+      }
 
       renderWishes(updatedList);
-      checkDeviceLock();
 
-      if (GAS_WEBAPP_URL) {
+      if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.startsWith('http')) {
         try {
           await fetch(GAS_WEBAPP_URL, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(newEntry)
           });
-        } catch (err) {}
+          setTimeout(loadWishes, 1800);
+        } catch (err) {
+          console.error('Gagal mengirim RSVP ke Google Sheets:', err);
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+
+      if (ALLOW_MULTIPLE_RSVP) {
+        if (messageEl) messageEl.value = '';
+      } else {
+        checkDeviceLock();
       }
     });
   }

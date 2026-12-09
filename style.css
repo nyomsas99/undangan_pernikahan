@@ -545,12 +545,109 @@ h1, h2, h3, .font-serif {
 
 .filmstrip-track {
   display: flex;
+  flex-wrap: nowrap;
   gap: 12px;
   width: max-content;
-  animation: filmstripGlide 28s linear infinite;
+  animation: filmstripGlide 42s linear infinite;
   will-change: transform;
 }
 
+/* =========================================================
+   KOREOGRAFI BERURUTAN (BERULANG SAAT SCROLL ATAS & BAWAH)
+   ========================================================= */
+/* State awal / reset cepat saat keluar dari layar */
+.reveal-couple .seq-photo {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.94);
+  transition:
+    opacity 0.35s ease 0s,
+    transform 0.35s ease 0s;
+}
+
+.reveal-couple .seq-photo img {
+  transform: scale(1.14);
+  transition: transform 0.35s ease 0s;
+}
+
+.reveal-couple .seq-label {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+  transition:
+    opacity 0.35s ease 0s,
+    transform 0.35s ease 0s;
+}
+
+.reveal-couple.groom-block .seq-box {
+  opacity: 0;
+  transform: translate3d(48px, 26px, 0) scale(0.95);
+  transition:
+    opacity 0.35s ease 0s,
+    transform 0.35s ease 0s;
+}
+
+.reveal-couple.bride-block .seq-box {
+  opacity: 0;
+  transform: translate3d(-48px, 26px, 0) scale(0.95);
+  transition:
+    opacity 0.35s ease 0s,
+    transform 0.35s ease 0s;
+}
+
+.reveal-couple .seq-box-content {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.3s ease 0s,
+    transform 0.3s ease 0s;
+}
+
+/* State saat masuk layar (scroll ke bawah maupun ke atas):
+   1. Foto muncul duluan (0s)
+   2. Label THE GROOM / THE BRIDE menyusul (0.35s)
+   3. Card nama mempelai meluncur masuk belakangan (0.72s)
+   4. Teks biodata di dalam card muncul (0.95s) */
+.reveal-couple.visible .seq-photo {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0s;
+}
+
+.reveal-couple.visible .seq-photo img {
+  transform: scale(1);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+}
+
+.reveal-couple.visible .seq-label {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.reveal-couple.visible.groom-block .seq-box,
+.reveal-couple.visible.bride-block .seq-box {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.72s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.72s;
+}
+
+.reveal-couple.visible .seq-box-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.7s ease 0.95s,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.95s;
+}
+
+.reveal-couple.visible:hover .seq-photo img {
+  transform: scale(1.05);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
 .hero-filmstrip-bridge:hover .filmstrip-track {
   animation-play-state: paused;
 }
