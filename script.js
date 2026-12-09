@@ -371,6 +371,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+  // =========================================================
+  // 7B. BUKA / TUTUP MENU WEDDING GIFT SAAT TOMBOL DIKLIK
+  // =========================================================
+  const toggleGiftBtn = document.getElementById('toggleGiftBtn');
+  const giftRevealWrapper = document.getElementById('giftRevealWrapper');
+
+  if (toggleGiftBtn && giftRevealWrapper) {
+    toggleGiftBtn.addEventListener('click', () => {
+      const isOpen = giftRevealWrapper.classList.toggle('is-open');
+      toggleGiftBtn.setAttribute('aria-expanded', String(isOpen));
+      giftRevealWrapper.setAttribute('aria-hidden', String(!isOpen));
+
+      toggleGiftBtn.innerHTML = isOpen
+        ? '<i class="bi bi-chevron-up me-2"></i><span>Sembunyikan</span>'
+        : '<i class="bi bi-gift me-2"></i><span>Klik Disini</span>';
+    });
+  }
 
   const modalPreviewImg = document.getElementById('modalPreviewImg');
   document.querySelectorAll('.gallery-item').forEach((item) => {
