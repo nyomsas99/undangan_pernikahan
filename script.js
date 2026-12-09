@@ -54,11 +54,21 @@ document.addEventListener('DOMContentLoaded', () => {
       label: 'Modern Emerald',
       opening: '',
       closing: ''
+    },
+    noir: {
+      label: 'Editorial Noir',
+      opening: '',
+      closing: ''
+    },
+    ivory: {
+      label: 'Ivory Silk',
+      opening: '',
+      closing: ''
     }
   };
 
   // =========================================================
-  // 2. PARAMETER URL (?to=NamaTamu & ?template=KodeTemplate)
+  // 2. PARAMETER URL (?to=NamaTamu & ?template=KodeTemplate) + VIP E-PASS
   // =========================================================
   const urlParams = new URLSearchParams(window.location.search);
   const guestParam = urlParams.get('to');
@@ -71,11 +81,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const guestNameDisplay = document.getElementById('guestNameDisplay');
   const senderNameInput = document.getElementById('senderName');
+  const vipGuestName = document.getElementById('vipGuestName');
+  const vipQrImage = document.getElementById('vipQrImage');
+  const vipPassCode = document.getElementById('vipPassCode');
+
+  function generateGuestPassCode(name) {
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) {
+      hash = (hash * 31 + name.charCodeAt(i)) % 900;
+    }
+    const num = String(Math.abs(hash) + 100).padStart(3, '0');
+    return `RN-${num}`;
+  }
 
   if (guestParam && guestParam.trim()) {
     const cleanGuest = guestParam.trim();
     if (guestNameDisplay) guestNameDisplay.textContent = cleanGuest;
     if (senderNameInput) senderNameInput.value = cleanGuest;
+    if (vipGuestName) vipGuestName.textContent = cleanGuest;
+
+    const passId = generateGuestPassCode(cleanGuest);
+    if (vipPassCode) vipPassCode.textContent = passId;
+
+    if (vipQrImage) {
+      const qrPayload = `VIP-GUEST|${cleanGuest}|${passId}|RAKA-NADYA-2026`;
+      vipQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(qrPayload)}`;
+    }
   }
 
   // =========================================================
@@ -147,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bgMusic = document.getElementById('bgMusic');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
   const musicIcon = document.getElementById('musicIcon');
+  const audioEqualizer = document.getElementById('audioEqualizer');
   const petalContainer = document.getElementById('petalContainer');
   const coverTitleEl = document.querySelector('.cover-editorial-title');
   const heroTitleEl = document.querySelector('.hero-editorial-title');
@@ -199,6 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bgMusic.play().then(() => {
         isMusicPlaying = true;
         if (musicIcon) musicIcon.classList.add('music-spinning');
+        if (musicToggleBtn) musicToggleBtn.classList.add('is-playing');
+        if (audioEqualizer) audioEqualizer.classList.add('is-playing');
       }).catch(() => {
         isMusicPlaying = false;
       });
@@ -206,6 +240,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bgMusic.pause();
       isMusicPlaying = false;
       if (musicIcon) musicIcon.classList.remove('music-spinning');
+      if (musicToggleBtn) musicToggleBtn.classList.remove('is-playing');
+      if (audioEqualizer) audioEqualizer.classList.remove('is-playing');
     }
   }
 
@@ -255,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('invitation-ready');
         initScrollChoreography();
         // Mulai ketik perlahan tepat setelah sampul terbuka
-        typeCoupleTitle(heroTitleEl, 155, 750);
+        typeCoupleTitle(heroTitleEl, 155, 850);
       });
 
       setMusicState(true);
@@ -273,8 +309,54 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. KOREOGRAFI SCROLL MENGALIR & GARIS TIMELINE DINAMIS
   // =========================================================
   const modalPreviewImg = document.getElementById('modalPreviewImg');
+  const modalPreviewCaption = document.getElementById('modalPreviewCaption');
+
+  function openGalleryPreview(item) {
+    if (modalPreviewImg && item.dataset.img) {
+      modalPreviewImg.src = item.dataset.img;
+    }
+    if (modalPreviewCaption) {
+      modalPreviewCaption.textContent = item.dataset.caption || '';
+    }
+  }
 
   function initScrollChoreography() {
+    // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
+    if (typeof window.Lenis === 'function' && !window.weddingLenis) {
+      const lenis = new window.Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4
+      });
+      window.weddingLenis = lenis;
+
+      function lenisRaf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(lenisRaf);
+      }
+      requestAnimationFrame(lenisRaf);
+
+      // Sinkronkan klik navigasi Floating Dock dengan Lenis
+      document.querySelectorAll('.dock-link[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          const targetEl = targetId ? document.querySelector(targetId) : null;
+          if (targetEl) {
+            e.preventDefault();
+            lenis.scrollTo(targetEl, { offset: -16 });
+          }
+        });
+      });
+
+      // Hentikan scroll latar saat modal Galeri atau Template Studio terbuka
+      document.querySelectorAll('.modal').forEach((modalEl) => {
+        modalEl.addEventListener('show.bs.modal', () => lenis.stop());
+        modalEl.addEventListener('hidden.bs.modal', () => lenis.start());
+      });
+    }
+
     // Gandakan item filmstrip otomatis agar menutup penuh layar laptop/monitor lebar
     const filmstripTrack = document.getElementById('filmstripTrack');
     if (filmstripTrack && filmstripTrack.children.length > 0) {
@@ -282,11 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
       while (filmstripTrack.scrollWidth < window.innerWidth * 2.4) {
         baseItems.forEach((item) => {
           const clone = item.cloneNode(true);
-          clone.addEventListener('click', () => {
-            if (modalPreviewImg && clone.dataset.img) {
-              modalPreviewImg.src = clone.dataset.img;
-            }
-          });
+          clone.addEventListener('click', () => openGalleryPreview(clone));
           filmstripTrack.appendChild(clone);
         });
       }
@@ -388,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // 6. COUNTDOWN TIMER REAL-TIME
+  // 6. COUNTDOWN TIMER REAL-TIME & SIMPAN KALENDER (.ICS)
   // =========================================================
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
@@ -422,22 +500,58 @@ document.addEventListener('DOMContentLoaded', () => {
   tickCountdown();
   setInterval(tickCountdown, 1000);
 
+  const downloadIcsBtn = document.getElementById('downloadIcsBtn');
+  if (downloadIcsBtn) {
+    downloadIcsBtn.addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//The Wedding of Raka & Nadya//ID',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:raka-nadya-wedding-20261219@raka-nadya.pages.dev',
+        'DTSTAMP:20261201T000000Z',
+        'DTSTART:20261219T010000Z',
+        'DTEND:20261219T073000Z',
+        'SUMMARY:The Wedding of Raka & Nadya',
+        'DESCRIPTION:Acara Akad Nikah (08.00 - 10.00 WIB) & Resepsi Pernikahan (11.30 - 14.30 WIB) Raka & Nadya.',
+        'LOCATION:Masjid Agung Al-Azhar & The Glass House Hall, Kebayoran Baru, Jakarta Selatan',
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'The-Wedding-of-Raka-Nadya.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+  }
+
   // =========================================================
   // 7. PETA INTERAKTIF, LIGHTBOX GALERI & SALIN REKENING
   // =========================================================
   const venueMapFrame = document.getElementById('venueMapFrame');
-  document.querySelectorAll('.map-switch-btn').forEach((btn) => {
+  const mapSwitchBtns = document.querySelectorAll('.map-switch-btn');
+
+  mapSwitchBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.map-switch-btn').forEach((b) => b.classList.remove('active'));
+      mapSwitchBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       if (venueMapFrame && btn.dataset.map) {
-        venueMapFrame.style.opacity = '0.4';
         venueMapFrame.src = btn.dataset.map;
-        venueMapFrame.onload = () => {
-          venueMapFrame.style.opacity = '1';
-        };
       }
     });
+  });
+
+  document.querySelectorAll('.gallery-item').forEach((item) => {
+    item.addEventListener('click', () => openGalleryPreview(item));
   });
 
   // =========================================================
@@ -457,14 +571,6 @@ document.addEventListener('DOMContentLoaded', () => {
         : '<i class="bi bi-gift me-2"></i><span>Klik Disini</span>';
     });
   }
-
-  document.querySelectorAll('.gallery-item').forEach((item) => {
-    item.addEventListener('click', () => {
-      if (modalPreviewImg && item.dataset.img) {
-        modalPreviewImg.src = item.dataset.img;
-      }
-    });
-  });
 
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body class="locked">
 
@@ -46,10 +46,11 @@
     <span class="small fw-semibold d-none d-sm-inline" id="activeThemeLabel">Modern Blush</span>
   </button>
 
-  <!-- Animated Luxury Background + Pola & Ilustrasi Budaya SVG -->
+  <!-- Animated Luxury Background + Pola & Ilustrasi Budaya SVG + Watermark Monogram -->
   <div class="liquid-canvas">
     <div class="cultural-pattern-layer"></div>
     <div class="cultural-art-layer"></div>
+    <div class="monogram-watermark" id="monogramWatermark" aria-hidden="true">R &amp; N</div>
     <div class="liquid-blob blob-1"></div>
     <div class="liquid-blob blob-2"></div>
     <div class="liquid-blob blob-3"></div>
@@ -57,24 +58,54 @@
   </div>
 
   <!-- =========================================
-       1. SAMPUL FULL-PHOTO HIDUP
+       1. SAMPUL SPLIT-CURTAIN & 3D WAX SEAL
        ========================================= -->
-  <div id="coverOverlay">
-    <div class="cover-photo-bg" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1200&amp;q=85');"></div>
-    <div class="cover-vignette"></div>
+  <div id="coverOverlay" aria-label="Sampul Undangan">
+    <!-- Tirai Sisi Kiri -->
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-photo-inner" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1200&amp;q=85');"></div>
+      <div class="curtain-vignette-inner"></div>
+      <div class="curtain-glass-sheen"></div>
+    </div>
 
-    <div class="cover-content text-center px-4 pb-5">
-      <p class="cover-kicker text-uppercase mb-1">The Wedding of</p>
-      <h1 class="cover-editorial-title mb-3">Raka &amp; Nadya</h1>
+    <!-- Tirai Sisi Kanan -->
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-photo-inner" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1200&amp;q=85');"></div>
+      <div class="curtain-vignette-inner"></div>
+      <div class="curtain-glass-sheen"></div>
+    </div>
 
-      <div class="cover-guest-block mb-4">
-        <p class="cover-dear mb-1">Kepada Yth.<br />Bapak/Ibu/Saudara/i</p>
-        <h4 class="cover-guest-name mb-0" id="guestNameDisplay">Tamu Undangan</h4>
+    <!-- Garis Pertemuan Tirai Champagne Gold -->
+    <div class="curtain-center-seam" aria-hidden="true"></div>
+
+    <!-- Konten Sampul: Judul Atas, Segel Lilin 3D di Tengah, Nama Tamu di Bawah -->
+    <div class="cover-stage container text-center px-4">
+      <!-- Bagian Atas: The Wedding of + Ketikan Raka & Nadya -->
+      <div class="cover-top-header">
+        <p class="cover-kicker text-uppercase mb-1">The Wedding of</p>
+        <h1 class="cover-editorial-title mb-0">Raka &amp; Nadya</h1>
       </div>
 
-      <button id="openInvitationBtn" class="btn-editorial-open">
-        <i class="bi bi-envelope-open me-2"></i>BUKA UNDANGAN
-      </button>
+      <!-- Bagian Tengah: Tombol Segel Lilin 3D (Wax Seal Monogram) -->
+      <div class="cover-seal-center">
+        <button id="openInvitationBtn" class="wax-seal-btn" type="button" aria-label="Buka Undangan">
+          <span class="wax-seal-pulse" aria-hidden="true"></span>
+          <span class="wax-seal-body">
+            <span class="wax-seal-ring">
+              <span class="wax-monogram">R<span class="wax-amp">&amp;</span>N</span>
+            </span>
+          </span>
+          <span class="wax-seal-caption">
+            <i class="bi bi-envelope-open me-1"></i>BUKA UNDANGAN
+          </span>
+        </button>
+      </div>
+
+      <!-- Bagian Bawah: Kartu Nama Tamu -->
+      <div class="cover-guest-block">
+        <p class="cover-dear mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <h4 class="cover-guest-name mb-0" id="guestNameDisplay">Tamu Undangan</h4>
+      </div>
     </div>
   </div>
 
@@ -111,6 +142,33 @@
             <small>Detik</small>
           </div>
         </div>
+
+        <!-- Tombol Simpan ke Kalender (Google & Apple/ICS) -->
+        <div class="dropdown d-inline-block mt-3 hero-stagger hero-delay-4">
+          <button
+            type="button"
+            class="btn-calendar-glass dropdown-toggle"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="bi bi-calendar2-plus me-2"></i>Simpan ke Kalender
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end calendar-glass-menu">
+            <li>
+              <a
+                class="dropdown-item"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Wedding+of+Raka+%26+Nadya&amp;dates=20261219T010000Z/20261219T073000Z&amp;details=Acara+Akad+Nikah+%26+Resepsi+Pernikahan+Raka+%26+Nadya.&amp;location=Masjid+Agung+Al-Azhar+%26+The+Glass+House+Hall,+Kebayoran+Baru,+Jakarta+Selatan"
+                target="_blank"
+                rel="noopener">
+                <i class="bi bi-google me-2 accent-text"></i>Google Calendar
+              </a>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item" id="downloadIcsBtn">
+                <i class="bi bi-apple me-2 accent-text"></i>Apple / Outlook (.ics)
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -118,36 +176,36 @@
     <div class="hero-filmstrip-bridge hero-stagger hero-delay-4">
       <div class="filmstrip-track" id="filmstripTrack">
         <!-- Set 1 -->
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter I — Awal dari selamanya dalam satu genggaman">
           <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 1" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter II — Dua hati melangkah menuju satu tujuan">
           <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 2" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter III — Janji suci di bawah restu keluarga">
           <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 3" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter IV — Setiap tawa yang selalu menemukan jalan pulang">
           <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 4" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Forevermore — Menua bersama dalam kasih, sabar, dan doa">
           <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 5" />
         </div>
 
         <!-- Set 2 -->
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter I — Awal dari selamanya dalam satu genggaman">
           <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 1" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter II — Dua hati melangkah menuju satu tujuan">
           <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 2" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter III — Janji suci di bawah restu keluarga">
           <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 3" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Chapter IV — Setiap tawa yang selalu menemukan jalan pulang">
           <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 4" />
         </div>
-        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
+        <div class="filmstrip-thumb gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" data-caption="Forevermore — Menua bersama dalam kasih, sabar, dan doa">
           <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Momen 5" />
         </div>
       </div>
@@ -428,7 +486,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       6. GALERI MOMEN KEDUA MEMPELAI
+       6. BENTO GRID GALLERY MOMEN MEMPELAI
        ========================================= -->
   <section id="gallery" class="container py-3">
     <div class="text-center mb-4 reveal">
@@ -437,31 +495,98 @@
       <div class="ornament-divider"><i class="bi bi-heart-fill" style="font-size: 0.68rem;"></i></div>
     </div>
 
-    <div class="liquid-glass editorial-section-card p-3 p-sm-4 mx-auto reveal" style="max-width: 860px;">
-      <div class="row g-3">
-        <div class="col-6 col-md-4 reveal-zoom reveal-delay-1">
-          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=600&amp;q=80" loading="lazy" alt="Prewedding 1" />
+    <div class="liquid-glass editorial-section-card p-3 p-sm-4 mx-auto reveal" style="max-width: 900px;">
+      <span class="corner-ornament top-left"></span>
+      <span class="corner-ornament top-right"></span>
+
+      <div class="bento-gallery-grid">
+        <!-- Tile 1: Potret Utama Kiri (Tinggi) -->
+        <div
+          class="bento-card bento-hero gallery-item reveal-zoom reveal-delay-1"
+          data-bs-toggle="modal"
+          data-bs-target="#galleryModal"
+          data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-caption="Chapter I — Awal dari selamanya dalam satu genggaman">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+            loading="lazy"
+            alt="Prewedding 1" />
+          <span class="bento-expand-badge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+          <div class="bento-caption-overlay">
+            <span class="bento-kicker">Chapter I</span>
+            <p class="bento-quote mb-0">Awal dari selamanya</p>
           </div>
         </div>
-        <div class="col-6 col-md-4 reveal-zoom reveal-delay-2">
-          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
-            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=600&amp;q=80" loading="lazy" alt="Prewedding 2" />
+
+        <!-- Tile 2: Lanskap Lebar Kanan Atas -->
+        <div
+          class="bento-card bento-wide gallery-item reveal-zoom reveal-delay-2"
+          data-bs-toggle="modal"
+          data-bs-target="#galleryModal"
+          data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-caption="Chapter II — Dua hati melangkah menuju satu tujuan">
+          <img
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+            loading="lazy"
+            alt="Prewedding 2" />
+          <span class="bento-expand-badge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+          <div class="bento-caption-overlay">
+            <span class="bento-kicker">Chapter II</span>
+            <p class="bento-quote mb-0">Dua hati dalam satu langkah</p>
           </div>
         </div>
-        <div class="col-6 col-md-4 reveal-zoom reveal-delay-3">
-          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
-            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=600&amp;q=80" loading="lazy" alt="Prewedding 3" />
+
+        <!-- Tile 3: Kotak Tengah Kanan -->
+        <div
+          class="bento-card bento-square-1 gallery-item reveal-zoom reveal-delay-3"
+          data-bs-toggle="modal"
+          data-bs-target="#galleryModal"
+          data-img="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-caption="Chapter III — Janji suci di bawah restu keluarga">
+          <img
+            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+            loading="lazy"
+            alt="Prewedding 3" />
+          <span class="bento-expand-badge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+          <div class="bento-caption-overlay">
+            <span class="bento-kicker">Chapter III</span>
+            <p class="bento-quote mb-0">Janji di bawah restu</p>
           </div>
         </div>
-        <div class="col-6 col-md-6 reveal-zoom reveal-delay-4">
-          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
-            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=800&amp;q=80" loading="lazy" alt="Prewedding 4" />
+
+        <!-- Tile 4: Kotak Tengah Ujung Kanan -->
+        <div
+          class="bento-card bento-square-2 gallery-item reveal-zoom reveal-delay-4"
+          data-bs-toggle="modal"
+          data-bs-target="#galleryModal"
+          data-img="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-caption="Chapter IV — Setiap tawa yang selalu menemukan jalan pulang">
+          <img
+            src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+            loading="lazy"
+            alt="Prewedding 4" />
+          <span class="bento-expand-badge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+          <div class="bento-caption-overlay">
+            <span class="bento-kicker">Chapter IV</span>
+            <p class="bento-quote mb-0">Tawa yang selalu pulang</p>
           </div>
         </div>
-        <div class="col-12 col-md-6 reveal-zoom reveal-delay-5">
-          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1000&amp;q=80">
-            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=800&amp;q=80" loading="lazy" alt="Prewedding 5" />
+
+        <!-- Tile 5: Panorama Penuh Bawah -->
+        <div
+          class="bento-card bento-panoramic gallery-item reveal-zoom reveal-delay-5"
+          data-bs-toggle="modal"
+          data-bs-target="#galleryModal"
+          data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+          data-caption="Forevermore — Menua bersama dalam kasih, sabar, dan doa">
+          <img
+            src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+            loading="lazy"
+            alt="Prewedding 5" />
+          <span class="bento-expand-badge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+          <div class="bento-caption-overlay">
+            <span class="bento-kicker">Forevermore</span>
+            <p class="bento-quote mb-0">Menua bersama dalam kasih &amp; doa</p>
           </div>
         </div>
       </div>
@@ -571,7 +696,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       8. RSVP & UCAPAN DOA (FOTO PAS DI DALAM CARD)
+       8. RSVP, VIP GUEST E-PASS & UCAPAN DOA
        ========================================= -->
   <section id="rsvp" class="container py-3">
     <div class="text-center mb-4 reveal">
@@ -587,6 +712,48 @@
       <!-- Foto Kedua Mempelai Pas di Dalam Card -->
       <div class="card-couple-photo mx-auto mb-4">
         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Doa Restu untuk Raka &amp; Nadya" />
+      </div>
+
+      <!-- VIP Guest E-Pass Otomatis dari Parameter ?to=NamaTamu -->
+      <div class="vip-epass-card mx-auto mb-4" id="vipEpassCard">
+        <div class="vip-epass-foil" aria-hidden="true"></div>
+        <div class="vip-epass-top d-flex justify-content-between align-items-center">
+          <div class="text-start">
+            <span class="vip-badge-label">OFFICIAL E-INVITATION PASS</span>
+            <div class="vip-event-title">RAKA &amp; NADYA</div>
+          </div>
+          <span class="vip-tier-pill"><i class="bi bi-stars me-1"></i>VIP GUEST</span>
+        </div>
+
+        <div class="vip-epass-divider" aria-hidden="true"></div>
+
+        <div class="vip-epass-body d-flex align-items-center justify-content-between gap-3">
+          <div class="text-start">
+            <small class="vip-field-label d-block">NAMA TAMU UNDANGAN</small>
+            <div class="vip-guest-name" id="vipGuestName">Tamu Undangan</div>
+
+            <div class="d-flex flex-wrap gap-3 mt-2">
+              <div>
+                <small class="vip-field-label d-block">TANGGAL</small>
+                <span class="vip-field-value">19 DES 2026</span>
+              </div>
+              <div>
+                <small class="vip-field-label d-block">WAKTU</small>
+                <span class="vip-field-value">08.00 – 14.30 WIB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vip-qr-box flex-shrink-0 text-center">
+            <img
+              id="vipQrImage"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;margin=4&amp;data=VIP-GUEST%7CTamu%20Undangan%7CRAKA-NADYA-2026"
+              alt="QR Check-in Tamu"
+              width="74"
+              height="74" />
+            <span class="vip-qr-code-id d-block mt-1" id="vipPassCode">RN-VIP01</span>
+          </div>
+        </div>
       </div>
 
       <div class="row g-3 g-md-4">
@@ -700,7 +867,7 @@
   </footer>
 
   <!-- =========================================
-       FLOATING LIQUID GLASS DOCK + MUSIC PLAYER
+       FLOATING LIQUID GLASS DOCK + EQUALIZER
        ========================================= -->
   <nav class="floating-dock" aria-label="Navigasi Undangan">
     <a href="#home" class="dock-link active" title="Beranda"><i class="bi bi-house-heart"></i></a>
@@ -711,8 +878,13 @@
     <a href="#gift" class="dock-link" title="Wedding Gift"><i class="bi bi-gift"></i></a>
     <a href="#rsvp" class="dock-link" title="RSVP &amp; Ucapan"><i class="bi bi-chat-heart"></i></a>
     <div class="dock-divider"></div>
-    <button type="button" id="musicToggleBtn" class="dock-link" title="Putar / Hentikan Musik Latar">
-      <i class="bi bi-disc-fill fs-5" id="musicIcon"></i>
+    <button type="button" id="musicToggleBtn" class="dock-link" title="Putar / Hentikan Musik Latar" aria-label="Putar atau Hentikan Musik">
+      <span class="audio-equalizer" id="audioEqualizer" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
     </button>
   </nav>
 
@@ -786,7 +958,7 @@
         </div>
 
         <p class="small fw-semibold text-uppercase accent-text mb-2" style="letter-spacing: 1.5px;">
-          <i class="bi bi-gem me-1"></i>Template Gaya Modern Mewah
+          <i class="bi bi-gem me-1"></i>Template Gaya Modern &amp; Quiet Luxury
         </p>
         <div class="row g-2 mb-3">
           <div class="col-6 col-md-4">
@@ -809,13 +981,33 @@
             </button>
           </div>
 
-          <div class="col-12 col-md-4">
+          <div class="col-6 col-md-4">
             <button type="button" class="template-choice-card w-100 text-start" data-template="emerald">
               <div class="d-flex align-items-center gap-2 mb-1">
                 <span class="swatch-dot" style="background: linear-gradient(135deg, #34d399, #059669);"></span>
                 <strong class="small">Modern Emerald</strong>
               </div>
               <small class="d-block muted-text" style="font-size: 0.72rem;">Botanical Sage &bull; Segar</small>
+            </button>
+          </div>
+
+          <div class="col-6 col-md-6">
+            <button type="button" class="template-choice-card w-100 text-start" data-template="noir">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #d4af37, #0b0b0e);"></span>
+                <strong class="small">Editorial Noir</strong>
+              </div>
+              <small class="d-block muted-text" style="font-size: 0.72rem;">Quiet Luxury &bull; Obsidian Gold</small>
+            </button>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <button type="button" class="template-choice-card w-100 text-start" data-template="ivory">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="swatch-dot" style="background: linear-gradient(135deg, #e7dec8, #9c7a44);"></span>
+                <strong class="small">Ivory Silk</strong>
+              </div>
+              <small class="d-block muted-text" style="font-size: 0.72rem;">Quiet Luxury &bull; Champagne</small>
             </button>
           </div>
         </div>
@@ -833,10 +1025,11 @@
   <!-- Gallery Lightbox Modal -->
   <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content liquid-glass border-0 p-2">
-        <div class="modal-body p-0 position-relative">
+      <div class="modal-content liquid-glass border-0 p-2 p-sm-3">
+        <div class="modal-body p-0 position-relative text-center">
           <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white p-2 rounded-circle shadow" data-bs-dismiss="modal" aria-label="Close"></button>
-          <img id="modalPreviewImg" src="" class="w-100 rounded-4" style="max-height: 80vh; object-fit: contain;" alt="Preview Foto" />
+          <img id="modalPreviewImg" src="" class="w-100 rounded-4" style="max-height: 76vh; object-fit: contain;" alt="Preview Foto" />
+          <p id="modalPreviewCaption" class="font-serif fst-italic muted-text small mt-2 mb-1 px-2"></p>
         </div>
       </div>
     </div>
@@ -844,7 +1037,9 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lenis Smooth Inertia Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <!-- Custom JS -->
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
