@@ -2615,3 +2615,35 @@ body.locked .floating-dock {
   transition-delay: 0s !important;
   transition-duration: 0.25s !important;
 }
+/* =========================================================
+   PERBAIKAN SCROLL MODAL TEMPLATE & FLOATING DOCK DI MOBILE
+   ========================================================= */
+/* Sembunyikan floating dock saat modal terbuka agar tidak menutupi opsi bawah */
+body.modal-open .floating-dock {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate3d(-50%, 30px, 0) !important;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Pastikan seluruh isi modal bisa di-scroll mulus di layar HP (100dvh) */
+.modal .modal-dialog {
+  max-height: calc(100dvh - 1.5rem);
+  margin: 0.75rem auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal .modal-content {
+  max-height: calc(100dvh - 1.5rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal .modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 1.75rem;
+}
