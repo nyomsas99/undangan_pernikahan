@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
-  // 1. KONFIGURASI UTAMA (TANGGAL ACARA & GOOGLE SHEETS RSVP)
+  // 1. KONFIGURASI UTAMA (TANGGAL ACARA, AUDIO & GOOGLE SHEETS RSVP)
   // =========================================================
   const WEDDING_TARGET_DATE = new Date('2026-12-19T08:00:00+07:00').getTime();
 
@@ -18,52 +18,72 @@ document.addEventListener('DOMContentLoaded', () => {
     default: {
       label: 'Modern Blush',
       opening: '',
-      closing: ''
+      closing: '',
+      music: 'assets/audio/modern-blush.mp3',
+      musicTitle: 'A Thousand Years (Piano & Cello)'
     },
     jawa: {
       label: 'Adat Jawa',
       opening: 'Sugeng Rawuh • Rahayu Sagung Dumadi',
-      closing: 'Matur Nuwun Sanget'
+      closing: 'Matur Nuwun Sanget',
+      music: 'assets/audio/adat-jawa.mp3',
+      musicTitle: 'Ladrang Wilujeng (Gamelan Jawa)'
     },
     bali: {
       label: 'Adat Bali',
       opening: 'Om Swastiastu',
-      closing: 'Om Shanti, Shanti, Shanti Om'
+      closing: 'Om Shanti, Shanti, Shanti Om',
+      music: 'assets/audio/adat-bali.mp3',
+      musicTitle: 'Instrumen Rindik Bali'
     },
     minang: {
       label: 'Adat Minang',
       opening: 'Assalamu’alaikum Warahmatullahi Wabarakatuh',
-      closing: 'Wassalamu’alaikum Warahmatullahi Wabarakatuh'
+      closing: 'Wassalamu’alaikum Warahmatullahi Wabarakatuh',
+      music: 'assets/audio/adat-minang.mp3',
+      musicTitle: 'Saluang & Talempong Akustik'
     },
     sunda: {
       label: 'Adat Sunda',
       opening: 'Sampurasun • Wilujeng Sumping',
-      closing: 'Hatur Nuhun'
+      closing: 'Hatur Nuhun',
+      music: 'assets/audio/adat-sunda.mp3',
+      musicTitle: 'Kecapi Suling Parahyangan'
     },
     nusantara: {
       label: 'Adat Bugis / Nusantara',
       opening: 'Salama’ki Tapada Salama’',
-      closing: 'Kurru Sumange’ • Terima Kasih'
+      closing: 'Kurru Sumange’ • Terima Kasih',
+      music: 'assets/audio/adat-nusantara.mp3',
+      musicTitle: 'Anging Mammiri (Instrumen)'
     },
     midnight: {
       label: 'Midnight Gold',
       opening: '',
-      closing: ''
+      closing: '',
+      music: 'assets/audio/midnight-gold.mp3',
+      musicTitle: 'Canon in D (Strings & Piano)'
     },
     emerald: {
       label: 'Modern Emerald',
       opening: '',
-      closing: ''
+      closing: '',
+      music: 'assets/audio/modern-emerald.mp3',
+      musicTitle: 'Perfect (Acoustic Violin)'
     },
     noir: {
       label: 'Editorial Noir',
       opening: '',
-      closing: ''
+      closing: '',
+      music: 'assets/audio/editorial-noir.mp3',
+      musicTitle: 'Until I Found You (Piano)'
     },
     ivory: {
       label: 'Ivory Silk',
       opening: '',
-      closing: ''
+      closing: '',
+      music: 'assets/audio/ivory-silk.mp3',
+      musicTitle: 'Clair de Lune (Soft Piano)'
     }
   };
 
@@ -110,8 +130,87 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 3. MANAJEMEN TEMPLATE BUDAYA & MODERN
+  // 3. KONTROL AUDIO ADAPTIF & MANAJEMEN TEMPLATE BUDAYA
   // =========================================================
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const musicIcon = document.getElementById('musicIcon');
+  const audioEqualizer = document.getElementById('audioEqualizer');
+  const currentMusicTitleEl = document.getElementById('currentMusicTitle');
+
+  const defaultAudioSrc = bgMusic
+    ? (bgMusic.getAttribute('src') || bgMusic.querySelector('source')?.getAttribute('src') || '')
+    : '';
+
+  let isMusicPlaying = false;
+  let currentTrackPath = '';
+
+  function fadeInAudio(audioEl, targetVol = 1, duration = 650) {
+    if (!audioEl) return;
+    if (audioEl._fadeTimer) clearInterval(audioEl._fadeTimer);
+    audioEl.volume = 0.05;
+    const stepTime = 40;
+    const steps = Math.max(1, Math.round(duration / stepTime));
+    const stepVol = (targetVol - 0.05) / steps;
+
+    audioEl._fadeTimer = setInterval(() => {
+      if (audioEl.volume + stepVol >= targetVol) {
+        audioEl.volume = targetVol;
+        clearInterval(audioEl._fadeTimer);
+      } else {
+        audioEl.volume += stepVol;
+      }
+    }, stepTime);
+  }
+
+  function setMusicState(play, withFade = false) {
+    if (!bgMusic) return;
+    if (play) {
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        if (withFade) fadeInAudio(bgMusic);
+        if (musicIcon) musicIcon.classList.add('music-spinning');
+        if (musicToggleBtn) musicToggleBtn.classList.add('is-playing');
+        if (audioEqualizer) audioEqualizer.classList.add('is-playing');
+      }).catch(() => {
+        isMusicPlaying = false;
+      });
+    } else {
+      bgMusic.pause();
+      isMusicPlaying = false;
+      if (musicIcon) musicIcon.classList.remove('music-spinning');
+      if (musicToggleBtn) musicToggleBtn.classList.remove('is-playing');
+      if (audioEqualizer) audioEqualizer.classList.remove('is-playing');
+    }
+  }
+
+  function switchTemplateAudio(nextSrc) {
+    if (!bgMusic) return;
+    const resolvedSrc = nextSrc || defaultAudioSrc;
+    if (!resolvedSrc || currentTrackPath === resolvedSrc) return;
+
+    currentTrackPath = resolvedSrc;
+
+    // Otomatis kembali ke lagu bawaan jika file MP3 tema tertentu belum tersedia
+    bgMusic.onerror = () => {
+      if (defaultAudioSrc && currentTrackPath !== defaultAudioSrc) {
+        currentTrackPath = defaultAudioSrc;
+        bgMusic.src = defaultAudioSrc;
+        bgMusic.load();
+        if (isMusicPlaying) {
+          setMusicState(true, true);
+        }
+      }
+    };
+
+    bgMusic.src = resolvedSrc;
+    bgMusic.load();
+
+    if (isMusicPlaying) {
+      setMusicState(true, true);
+    }
+  }
+
   const activeThemeLabel = document.getElementById('activeThemeLabel');
   const openThemeStudioBtn = document.getElementById('openThemeStudioBtn');
   const culturalOpeningEl = document.getElementById('culturalOpeningGreeting');
@@ -129,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (activeThemeLabel) activeThemeLabel.textContent = meta.label;
+    if (currentMusicTitleEl && meta.musicTitle) currentMusicTitleEl.textContent = meta.musicTitle;
 
     if (culturalOpeningEl) {
       if (meta.opening) {
@@ -151,6 +251,8 @@ document.addEventListener('DOMContentLoaded', () => {
     templateCards.forEach((card) => {
       card.classList.toggle('active', card.dataset.template === validKey);
     });
+
+    switchTemplateAudio(meta.music);
 
     if (persist) {
       localStorage.setItem(TEMPLATE_STORAGE_KEY, validKey);
@@ -175,15 +277,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   const coverOverlay = document.getElementById('coverOverlay');
   const openInvitationBtn = document.getElementById('openInvitationBtn');
-  const bgMusic = document.getElementById('bgMusic');
-  const musicToggleBtn = document.getElementById('musicToggleBtn');
-  const musicIcon = document.getElementById('musicIcon');
-  const audioEqualizer = document.getElementById('audioEqualizer');
   const petalContainer = document.getElementById('petalContainer');
   const coverTitleEl = document.querySelector('.cover-editorial-title');
   const heroTitleEl = document.querySelector('.hero-editorial-title');
-
-  let isMusicPlaying = false;
 
   function prepareTypewriter(el) {
     if (!el) return '';
@@ -220,28 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, startDelay);
   }
 
+  // Jalankan ketikan perlahan pada sampul depan saat halaman dimuat
   if (coverTitleEl) {
     typeCoupleTitle(coverTitleEl, 155, 400);
-  }
-
-  function setMusicState(play) {
-    if (!bgMusic) return;
-    if (play) {
-      bgMusic.play().then(() => {
-        isMusicPlaying = true;
-        if (musicIcon) musicIcon.classList.add('music-spinning');
-        if (musicToggleBtn) musicToggleBtn.classList.add('is-playing');
-        if (audioEqualizer) audioEqualizer.classList.add('is-playing');
-      }).catch(() => {
-        isMusicPlaying = false;
-      });
-    } else {
-      bgMusic.pause();
-      isMusicPlaying = false;
-      if (musicIcon) musicIcon.classList.remove('music-spinning');
-      if (musicToggleBtn) musicToggleBtn.classList.remove('is-playing');
-      if (audioEqualizer) audioEqualizer.classList.remove('is-playing');
-    }
   }
 
   function spawnPetals(count = 16) {
@@ -281,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('locked');
       window.scrollTo(0, 0);
 
+      // Kosongkan dulu teks di bawah "The Wedding of" sebelum sampul terbuka
       prepareTypewriter(heroTitleEl);
 
       if (coverOverlay) coverOverlay.classList.add('opened');
@@ -288,10 +366,11 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(() => {
         document.body.classList.add('invitation-ready');
         initScrollChoreography();
+        // Mulai ketik perlahan tepat setelah sampul terbuka
         typeCoupleTitle(heroTitleEl, 155, 850);
       });
 
-      setMusicState(true);
+      setMusicState(true, true);
       spawnPetals(18);
     });
   }
@@ -306,6 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. KOREOGRAFI SCROLL BERULANG & CARD LOVE STORY SATU PER SATU
   // =========================================================
   function initScrollChoreography() {
+    // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
     if (typeof window.Lenis === 'function' && !window.weddingLenis) {
       const lenis = new window.Lenis({
         duration: 1.15,
@@ -322,6 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       requestAnimationFrame(lenisRaf);
 
+      // Sinkronkan klik navigasi Floating Dock dengan Lenis
       document.querySelectorAll('.dock-link[href^="#"]').forEach((link) => {
         link.addEventListener('click', (e) => {
           const targetId = link.getAttribute('href');
@@ -333,12 +414,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
+      // Hentikan inertia scroll saat modal terbuka tanpa memicu lompatan layout
       document.querySelectorAll('.modal').forEach((modalEl) => {
         modalEl.addEventListener('show.bs.modal', () => lenis.stop());
         modalEl.addEventListener('hidden.bs.modal', () => lenis.start());
       });
     }
 
+    // Gandakan item filmstrip otomatis agar menutup penuh layar laptop/monitor lebar
     const filmstripTrack = document.getElementById('filmstripTrack');
     if (filmstripTrack && filmstripTrack.children.length > 0) {
       const baseItems = Array.from(filmstripTrack.children).slice(0, 5);
@@ -383,6 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const enterBottomLimit = vh * 0.08;
       const exitBuffer = 45;
 
+      // 1. Transisi elemen umum
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
         const isVisible = el.classList.contains('visible');
@@ -396,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
+      // 2. Transisi card Love Story muncul berurutan satu per satu
       const newlyVisibleSteps = [];
       storySteps.forEach((step) => {
         const rect = step.getBoundingClientRect();
@@ -416,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
         step.classList.add('visible');
       });
 
+      // 3. Garis progres vertikal Love Story
       if (storyTimeline) {
         const rect = storyTimeline.getBoundingClientRect();
         const triggerPoint = vh * 0.68;
@@ -424,10 +510,12 @@ document.addEventListener('DOMContentLoaded', () => {
         storyTimeline.style.setProperty('--timeline-progress', `${clamped}%`);
       }
 
+      // 4. Parallax halus monogram watermark
       if (monogramWatermark) {
         monogramWatermark.style.setProperty('--watermark-y', `${scrollY * 0.08}px`);
       }
 
+      // 5. Sinkronisasi Floating Dock
       let currentId = 'home';
       sections.forEach((sec) => {
         const top = sec.offsetTop - vh * 0.35;
@@ -456,6 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollAnimations();
   }
 
+  // Efek sorot kaca lembut saat kursor bergerak di desktop
   document.querySelectorAll('.liquid-glass').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -464,6 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Kilau holografik pada VIP Guest E-Pass
   const vipEpassCard = document.querySelector('.vip-epass-card');
   if (vipEpassCard) {
     const updateFoil = (clientX, clientY) => {
