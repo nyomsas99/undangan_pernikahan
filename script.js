@@ -220,7 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, startDelay);
   }
 
-  // Jalankan ketikan perlahan pada sampul depan saat halaman dimuat
   if (coverTitleEl) {
     typeCoupleTitle(coverTitleEl, 155, 400);
   }
@@ -282,7 +281,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.remove('locked');
       window.scrollTo(0, 0);
 
-      // Kosongkan dulu teks di bawah "The Wedding of" sebelum sampul terbuka
       prepareTypewriter(heroTitleEl);
 
       if (coverOverlay) coverOverlay.classList.add('opened');
@@ -290,7 +288,6 @@ document.addEventListener('DOMContentLoaded', () => {
       requestAnimationFrame(() => {
         document.body.classList.add('invitation-ready');
         initScrollChoreography();
-        // Mulai ketik perlahan tepat setelah sampul terbuka
         typeCoupleTitle(heroTitleEl, 155, 850);
       });
 
@@ -306,13 +303,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 5. KOREOGRAFI SCROLL BERULANG (ATAS & BAWAH, ANTI-KEDIP)
-  // =========================================================
-  // =========================================================
   // 5. KOREOGRAFI SCROLL BERULANG & CARD LOVE STORY SATU PER SATU
   // =========================================================
   function initScrollChoreography() {
-    // Inisialisasi Lenis Smooth Inertia Scroll setelah sampul dibuka
     if (typeof window.Lenis === 'function' && !window.weddingLenis) {
       const lenis = new window.Lenis({
         duration: 1.15,
@@ -329,7 +322,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       requestAnimationFrame(lenisRaf);
 
-      // Sinkronkan klik navigasi Floating Dock dengan Lenis
       document.querySelectorAll('.dock-link[href^="#"]').forEach((link) => {
         link.addEventListener('click', (e) => {
           const targetId = link.getAttribute('href');
@@ -341,14 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
-      // Hentikan inertia scroll saat modal terbuka tanpa memicu lompatan layout
       document.querySelectorAll('.modal').forEach((modalEl) => {
         modalEl.addEventListener('show.bs.modal', () => lenis.stop());
         modalEl.addEventListener('hidden.bs.modal', () => lenis.start());
       });
     }
 
-    // Gandakan item filmstrip otomatis agar menutup penuh layar laptop/monitor lebar
     const filmstripTrack = document.getElementById('filmstripTrack');
     if (filmstripTrack && filmstripTrack.children.length > 0) {
       const baseItems = Array.from(filmstripTrack.children).slice(0, 5);
@@ -393,7 +383,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const enterBottomLimit = vh * 0.08;
       const exitBuffer = 45;
 
-      // 1. Transisi elemen umum
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
         const isVisible = el.classList.contains('visible');
@@ -407,7 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // 2. Transisi card Love Story muncul berurutan satu per satu
       const newlyVisibleSteps = [];
       storySteps.forEach((step) => {
         const rect = step.getBoundingClientRect();
@@ -428,7 +416,6 @@ document.addEventListener('DOMContentLoaded', () => {
         step.classList.add('visible');
       });
 
-      // 3. Garis progres vertikal Love Story
       if (storyTimeline) {
         const rect = storyTimeline.getBoundingClientRect();
         const triggerPoint = vh * 0.68;
@@ -437,12 +424,10 @@ document.addEventListener('DOMContentLoaded', () => {
         storyTimeline.style.setProperty('--timeline-progress', `${clamped}%`);
       }
 
-      // 4. Parallax halus monogram watermark
       if (monogramWatermark) {
         monogramWatermark.style.setProperty('--watermark-y', `${scrollY * 0.08}px`);
       }
 
-      // 5. Sinkronisasi Floating Dock
       let currentId = 'home';
       sections.forEach((sec) => {
         const top = sec.offsetTop - vh * 0.35;
@@ -470,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', requestScrollUpdate, { passive: true });
     updateScrollAnimations();
   }
-  // Efek sorot kaca lembut saat kursor bergerak di desktop
+
   document.querySelectorAll('.liquid-glass').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -479,7 +464,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Kilau holografik pada VIP Guest E-Pass
   const vipEpassCard = document.querySelector('.vip-epass-card');
   if (vipEpassCard) {
     const updateFoil = (clientX, clientY) => {
@@ -841,36 +825,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   checkDeviceLock();
   loadWishes();
-});
-/* =========================================================
-   AUTO SCROLL-DOWN BUTTON & LENIS BYPASS UNTUK MODAL
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
+
+  // =========================================================
+  // 9. SCROLL TOUCH & TOMBOL GULIR KE BAWAH OTOMATIS UNTUK MODAL
+  // =========================================================
   document.querySelectorAll('.modal').forEach((modalEl) => {
+    const modalDialog = modalEl.querySelector('.modal-dialog');
     const modalContent = modalEl.querySelector('.modal-content');
-    const modalBody = modalEl.querySelector('.modal-body');
-    if (!modalContent || !modalBody) return;
+    const scrollTarget = modalEl.querySelector('.modal-body') || modalContent;
+    if (!modalDialog || !modalContent || !scrollTarget) return;
 
-    // Izinkan native touch scroll di dalam modal tanpa tertahan Lenis
     modalEl.setAttribute('data-lenis-prevent', '');
-    modalBody.setAttribute('data-lenis-prevent', '');
+    modalDialog.setAttribute('data-lenis-prevent', '');
+    modalContent.setAttribute('data-lenis-prevent', '');
+    scrollTarget.setAttribute('data-lenis-prevent', '');
 
-    // Buat tombol gulir ke bawah otomatis
     const scrollBtn = document.createElement('button');
     scrollBtn.type = 'button';
     scrollBtn.className = 'modal-scroll-cue-btn';
     scrollBtn.innerHTML = '<i class="bi bi-arrow-down-circle-fill"></i><span>Gulir ke Bawah</span>';
-    modalContent.appendChild(scrollBtn);
+    modalDialog.appendChild(scrollBtn);
 
     const updateScrollBtn = () => {
-      const hasOverflow = modalBody.scrollHeight > modalBody.clientHeight + 8;
+      const hasOverflow = scrollTarget.scrollHeight > scrollTarget.clientHeight + 8;
+      modalContent.classList.toggle('has-scroll-cue', hasOverflow);
+
       if (!hasOverflow) {
         scrollBtn.classList.remove('is-visible');
         return;
       }
 
       scrollBtn.classList.add('is-visible');
-      const atBottom = modalBody.scrollTop + modalBody.clientHeight >= modalBody.scrollHeight - 12;
+      const atBottom = scrollTarget.scrollTop + scrollTarget.clientHeight >= scrollTarget.scrollHeight - 14;
 
       if (atBottom) {
         scrollBtn.dataset.dir = 'up';
@@ -882,16 +868,34 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     scrollBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       if (scrollBtn.dataset.dir === 'up') {
-        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollTarget.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        modalBody.scrollBy({ top: 260, behavior: 'smooth' });
+        const step = Math.max(280, Math.round(scrollTarget.clientHeight * 0.65));
+        scrollTarget.scrollBy({ top: step, behavior: 'smooth' });
       }
     });
 
-    modalBody.addEventListener('scroll', updateScrollBtn, { passive: true });
-    modalEl.addEventListener('shown.bs.modal', updateScrollBtn);
-    window.addEventListener('resize', updateScrollBtn);
+    scrollTarget.addEventListener('scroll', updateScrollBtn, { passive: true });
+    scrollTarget.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+
+    modalEl.addEventListener('show.bs.modal', () => {
+      scrollTarget.scrollTop = 0;
+      if (window.weddingLenis) window.weddingLenis.stop();
+    });
+
+    modalEl.addEventListener('shown.bs.modal', () => {
+      updateScrollBtn();
+      setTimeout(updateScrollBtn, 120);
+      setTimeout(updateScrollBtn, 320);
+    });
+
+    modalEl.addEventListener('hidden.bs.modal', () => {
+      if (window.weddingLenis) window.weddingLenis.start();
+    });
+
+    window.addEventListener('resize', updateScrollBtn, { passive: true });
   });
 });
