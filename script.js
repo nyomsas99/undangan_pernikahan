@@ -842,3 +842,56 @@ document.addEventListener('DOMContentLoaded', () => {
   checkDeviceLock();
   loadWishes();
 });
+/* =========================================================
+   AUTO SCROLL-DOWN BUTTON & LENIS BYPASS UNTUK MODAL
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.modal').forEach((modalEl) => {
+    const modalContent = modalEl.querySelector('.modal-content');
+    const modalBody = modalEl.querySelector('.modal-body');
+    if (!modalContent || !modalBody) return;
+
+    // Izinkan native touch scroll di dalam modal tanpa tertahan Lenis
+    modalEl.setAttribute('data-lenis-prevent', '');
+    modalBody.setAttribute('data-lenis-prevent', '');
+
+    // Buat tombol gulir ke bawah otomatis
+    const scrollBtn = document.createElement('button');
+    scrollBtn.type = 'button';
+    scrollBtn.className = 'modal-scroll-cue-btn';
+    scrollBtn.innerHTML = '<i class="bi bi-arrow-down-circle-fill"></i><span>Gulir ke Bawah</span>';
+    modalContent.appendChild(scrollBtn);
+
+    const updateScrollBtn = () => {
+      const hasOverflow = modalBody.scrollHeight > modalBody.clientHeight + 8;
+      if (!hasOverflow) {
+        scrollBtn.classList.remove('is-visible');
+        return;
+      }
+
+      scrollBtn.classList.add('is-visible');
+      const atBottom = modalBody.scrollTop + modalBody.clientHeight >= modalBody.scrollHeight - 12;
+
+      if (atBottom) {
+        scrollBtn.dataset.dir = 'up';
+        scrollBtn.innerHTML = '<i class="bi bi-arrow-up-circle-fill"></i><span>Ke Atas</span>';
+      } else {
+        scrollBtn.dataset.dir = 'down';
+        scrollBtn.innerHTML = '<i class="bi bi-arrow-down-circle-fill"></i><span>Gulir ke Bawah</span>';
+      }
+    };
+
+    scrollBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (scrollBtn.dataset.dir === 'up') {
+        modalBody.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        modalBody.scrollBy({ top: 260, behavior: 'smooth' });
+      }
+    });
+
+    modalBody.addEventListener('scroll', updateScrollBtn, { passive: true });
+    modalEl.addEventListener('shown.bs.modal', updateScrollBtn);
+    window.addEventListener('resize', updateScrollBtn);
+  });
+});
