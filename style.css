@@ -1087,12 +1087,26 @@ h1, h2, h3, .font-serif {
 /* =========================================
 3. PROFIL MEMPELAI EDITORIAL (GPU-SAFE CHOREOGRAPHY)
    ========================================= */
+/* =========================================
+3. PROFIL MEMPELAI EDITORIAL (GPU-SAFE CHOREOGRAPHY)
+   ========================================= */
 .editorial-couple-wrapper {
   max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.75rem 0 1.25rem;
 }
 
 .editorial-person {
   position: relative;
+}
+
+/* Memberi jarak lega di atas & bawah simbol "&" pemisah kedua mempelai */
+.editorial-couple-wrapper > :not(.editorial-person) {
+  margin-top: 0.45rem !important;
+  margin-bottom: 0.45rem !important;
+  padding: 0.25rem 0;
 }
 
 .editorial-top-row {
