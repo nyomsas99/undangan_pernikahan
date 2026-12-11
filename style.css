@@ -1087,26 +1087,25 @@ h1, h2, h3, .font-serif {
 /* =========================================
 3. PROFIL MEMPELAI EDITORIAL (GPU-SAFE CHOREOGRAPHY)
    ========================================= */
-/* =========================================
-3. PROFIL MEMPELAI EDITORIAL (GPU-SAFE CHOREOGRAPHY)
-   ========================================= */
 .editorial-couple-wrapper {
   max-width: 540px;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 0.75rem 0 1.25rem;
 }
 
-.editorial-person {
+.editorial-person,
+.groom-block,
+.bride-block {
   position: relative;
 }
 
-/* Memberi jarak lega di atas & bawah simbol "&" pemisah kedua mempelai */
-.editorial-couple-wrapper > :not(.editorial-person) {
-  margin-top: 0.45rem !important;
-  margin-bottom: 0.45rem !important;
-  padding: 0.25rem 0;
+/* Bobot selector lebih tinggi agar mengalahkan utility margin Bootstrap */
+.editorial-couple-wrapper .groom-block,
+.editorial-couple-wrapper > .editorial-person:first-of-type {
+  margin-bottom: 3.25rem !important;
+}
+
+.editorial-couple-wrapper .bride-block,
+.editorial-couple-wrapper > .editorial-person:last-of-type {
+  margin-top: 3.25rem !important;
 }
 
 .editorial-top-row {
@@ -1247,6 +1246,7 @@ h1, h2, h3, .font-serif {
   transform: translate3d(0, -2px, 0);
 }
 
+.editorial-couple-wrapper .editorial-ampersand,
 .editorial-ampersand {
   font-family: 'Great Vibes', 'Alex Brush', cursive;
   font-weight: 400;
@@ -1255,6 +1255,7 @@ h1, h2, h3, .font-serif {
   color: var(--accent-primary);
   opacity: 0.9;
   display: inline-block;
+  margin: 1rem 0 !important;
   animation: ampersandFloat 5.2s ease-in-out infinite;
 }
 
