@@ -1089,6 +1089,7 @@ h1, h2, h3, .font-serif {
    ========================================= */
 .editorial-couple-wrapper {
   max-width: 540px;
+  padding-inline: 14px;
 }
 
 .editorial-person,
@@ -1167,7 +1168,8 @@ h1, h2, h3, .font-serif {
 .editorial-info-box {
   position: relative;
   z-index: 3;
-  width: 84%;
+  width: 82%;
+  max-width: calc(100% - 28px);
   margin-top: -64px;
   padding: 1.65rem 1.5rem;
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.94) 0%, var(--accent-dark) 100%);
@@ -1203,11 +1205,13 @@ h1, h2, h3, .font-serif {
 
 .groom-info {
   margin-left: auto;
+  margin-right: 14px;
   text-align: left;
 }
 
 .bride-info {
   margin-right: auto;
+  margin-left: 14px;
   text-align: right;
 }
 

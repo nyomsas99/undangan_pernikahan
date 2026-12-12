@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>The Wedding of Raka &amp; Nadya</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b76e79'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23fff' text-anchor='middle'%3ER%26N%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b76e79'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23fff' text-anchor='middle'%3ER%26N%3C/text%3E%3C/svg%3E" />
+
   <!-- Anti-Flash: Terapkan Template & Kunci Layar Sebelum Halaman Dirender -->
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var tpl = params.get('template') || params.get('theme') || localStorage.getItem('wedding_luxury_template') || 'default';
+      if (params.has('reset')) {
+        localStorage.removeItem('wedding_luxury_template');
+      }
+      var htmlDefaultTpl = document.documentElement.getAttribute('data-template');
+      var tpl = params.get('template') || params.get('theme') || htmlDefaultTpl || localStorage.getItem('wedding_luxury_template') || 'default';
       if (tpl && tpl !== 'default') {
         document.documentElement.setAttribute('data-template', tpl);
+      } else {
+        document.documentElement.removeAttribute('data-template');
       }
       document.documentElement.classList.add('is-locked');
     })();
@@ -33,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Great+Vibes&amp;family=Parisienne&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css?v=13" />
+  <!-- Custom CSS (Cache-Busted v14) -->
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body class="locked">
 
@@ -42,7 +52,7 @@
   <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
 
   <!-- Tombol Floating Customizer Tema & Budaya -->
-  <button type="button" class="theme-customizer-trigger" id="openThemeStudioBtn" data-bs-toggle="modal" data-bs-target="#themeStudioModal" title="Pilih Template Budaya & Modern">
+  <button type="button" class="theme-customizer-trigger" id="openThemeStudioBtn" data-bs-toggle="modal" data-bs-target="#themeStudioModal" title="Pilih Template Budaya &amp; Modern">
     <i class="bi bi-stars accent-text"></i>
     <span class="small fw-semibold d-none d-sm-inline" id="activeThemeLabel">Modern Blush</span>
   </button>
@@ -247,7 +257,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       3. PROFIL MEMPELAI (TANPA FOTO TAMBAHAN DI ATAS)
+       3. PROFIL MEMPELAI
        ========================================= -->
   <section id="couple" class="container py-4">
     <div class="text-center mb-4 reveal">
@@ -317,7 +327,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       4. KISAH CINTA (FOTO MEMPELAI PAS DI DALAM CARD)
+       4. KISAH CINTA
        ========================================= -->
   <section id="story" class="container py-3">
     <div class="text-center mb-4 reveal">
@@ -330,7 +340,6 @@
       <span class="corner-ornament top-left"></span>
       <span class="corner-ornament top-right"></span>
 
-      <!-- Foto Kedua Mempelai Pas di Dalam Card -->
       <div class="card-couple-photo mx-auto mb-4">
         <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Perjalanan Cinta Raka &amp; Nadya" />
       </div>
@@ -394,7 +403,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       5. DETAIL ACARA & LOKASI (FOTO PAS DI DALAM CARD)
+       5. DETAIL ACARA & LOKASI
        ========================================= -->
   <section id="events" class="container py-3">
     <div class="text-center mb-4 reveal">
@@ -407,7 +416,6 @@
       <span class="corner-ornament top-left"></span>
       <span class="corner-ornament top-right"></span>
 
-      <!-- Foto Kedua Mempelai Pas di Dalam Card -->
       <div class="card-couple-photo mx-auto mb-4">
         <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Rangkaian Acara Raka &amp; Nadya" />
       </div>
@@ -597,7 +605,7 @@
   <div class="section-flow-connector reveal-connector" aria-hidden="true"></div>
 
   <!-- =========================================
-       7. WEDDING GIFT (FOTO PAS DI DALAM CARD + KLIK DISINI)
+       7. WEDDING GIFT
        ========================================= -->
   <section id="gift" class="container py-3">
     <div class="gift-editorial-wrapper mx-auto reveal" style="max-width: 780px;">
@@ -710,7 +718,6 @@
       <span class="corner-ornament top-left"></span>
       <span class="corner-ornament top-right"></span>
 
-      <!-- Foto Kedua Mempelai Pas di Dalam Card -->
       <div class="card-couple-photo mx-auto mb-4">
         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Doa Restu untuk Raka &amp; Nadya" />
       </div>
@@ -834,7 +841,7 @@
   </section>
 
   <!-- =========================================
-       FOOTER & FOTO PENUTUP (PAS DI DALAM CARD)
+       FOOTER & FOTO PENUTUP
        ========================================= -->
   <footer class="container text-center py-4 mt-3 reveal-curtain">
     <div class="liquid-glass editorial-section-card p-3 p-sm-4 p-md-5 mx-auto" style="max-width: 780px;">
@@ -893,7 +900,7 @@
        MODAL TEMPLATE STUDIO (BUDAYA & MODERN)
        ========================================= -->
   <div class="modal fade" id="themeStudioModal" tabindex="-1" aria-labelledby="themeStudioLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
       <div class="modal-content liquid-glass border-0 p-3 p-md-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <div>
@@ -1040,7 +1047,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Lenis Smooth Inertia Scroll -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <!-- Custom JS -->
-  <script src="script.js?v=12"></script>
+  <!-- Custom JS (Cache-Busted v14) -->
+  <script src="script.js?v=14"></script>
 </body>
 </html>
