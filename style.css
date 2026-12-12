@@ -1097,15 +1097,17 @@ h1, h2, h3, .font-serif {
   position: relative;
 }
 
-/* Bobot selector lebih tinggi agar mengalahkan utility margin Bootstrap */
+/* Padding + Margin anti-collapse agar card pria, simbol "&", dan card wanita terpisah lega */
 .editorial-couple-wrapper .groom-block,
-.editorial-couple-wrapper > .editorial-person:first-of-type {
-  margin-bottom: 3.25rem !important;
+.reveal-couple.groom-block {
+  padding-bottom: 3rem !important;
+  margin-bottom: 1.5rem !important;
 }
 
 .editorial-couple-wrapper .bride-block,
-.editorial-couple-wrapper > .editorial-person:last-of-type {
-  margin-top: 3.25rem !important;
+.reveal-couple.bride-block {
+  padding-top: 3rem !important;
+  margin-top: 1.5rem !important;
 }
 
 .editorial-top-row {
@@ -1254,8 +1256,10 @@ h1, h2, h3, .font-serif {
   line-height: 1;
   color: var(--accent-primary);
   opacity: 0.9;
-  display: inline-block;
-  margin: 1rem 0 !important;
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin: 1.5rem auto !important;
   animation: ampersandFloat 5.2s ease-in-out infinite;
 }
 
@@ -2357,7 +2361,7 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
 }
 
 /* =========================================
-   WEDDING GIFT EDITORIAL + MENU TERSEMBUNYI
+   WEDDING GIFT EDITORIAL + MENU TERSEMBUNYI (ANTI-FLICKER)
    ========================================= */
 .gift-editorial-title {
   font-family: 'Cormorant Garamond', serif;
@@ -2381,6 +2385,7 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.92) 0%, var(--accent-dark) 100%);
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.28);
+  backface-visibility: hidden;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
@@ -2399,25 +2404,60 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
   transform: scale3d(0.97, 0.97, 1);
 }
 
+/* Matikan re-sampling backdrop-filter saat kartu Gift berubah tinggi agar Chrome Android tidak flicker */
+.liquid-glass:has(.gift-reveal-wrapper) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--pill-bg) !important;
+}
+
+.liquid-glass:has(.gift-reveal-wrapper)::after {
+  display: none !important;
+}
+
 .gift-reveal-wrapper {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
   margin-top: 0;
+  backface-visibility: hidden;
   transition:
-    grid-template-rows 0.85s cubic-bezier(0.19, 1, 0.22, 1),
-    opacity 0.65s ease,
-    margin-top 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gift-reveal-wrapper.is-open {
   grid-template-rows: 1fr;
-  opacity: 1;
   margin-top: 1.75rem;
 }
 
 .gift-reveal-inner {
   overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  backface-visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-reveal-wrapper.is-open .gift-reveal-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.08s;
+}
+
+.gift-reveal-wrapper .inner-glass-card,
+.gift-reveal-wrapper .row > [class*="col-"] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.foil-sweep {
+  position: relative;
+  overflow: hidden;
+  backface-visibility: hidden;
 }
 
 .foil-sweep::after {
@@ -2427,13 +2467,19 @@ body.invitation-ready .hero-editorial-title.hero-stagger {
   left: 0;
   width: 60%;
   height: 100%;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.28), transparent);
   transform: translate3d(-165%, 0, 0) skewX(-20deg);
   pointer-events: none;
 }
 
 .gift-reveal-wrapper.is-open .foil-sweep::after {
-  animation: gpuFoilGlide 1.5s cubic-bezier(0.19, 1, 0.22, 1) 0.25s 1;
+  animation: gpuFoilGlide 1.35s cubic-bezier(0.19, 1, 0.22, 1) 0.2s 1;
+}
+
+@media (max-width: 768px) {
+  .foil-sweep::after {
+    display: none !important;
+  }
 }
 
 @keyframes gpuFoilGlide {
